@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "StableRigidity.pansuSphere_eq",
+    "StableRigidity.stable_rigidity",
+    "StableRigidity.stable_rigidity_radius",
+    "StableRigidity.pansu_stable",
+    "StableRigidity.isVolumePreservingStable_iff",
+    "StableRigidity.eq_transDil_pansuBall_of_frontier",
+    "StableRigidity.stable_iff_pansu"
+  ],
+  "definition_names": [
+    "StableRigidity.Heis",
+    "StableRigidity.herm",
+    "StableRigidity.heisMul",
+    "StableRigidity.heisDil",
+    "StableRigidity.horLift",
+    "StableRigidity.divergence",
+    "StableRigidity.IsAdmissibleField",
+    "StableRigidity.horizontalPerimeter",
+    "StableRigidity.HasC2Boundary",
+    "StableRigidity.IsVolumePreservingVariation",
+    "StableRigidity.perimeterAlong",
+    "StableRigidity.IsVolumePreservingStable",
+    "StableRigidity.pansuProfile",
+    "StableRigidity.pansuBall",
+    "StableRigidity.pansuSphere"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
