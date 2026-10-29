@@ -22,6 +22,8 @@ needs, with a Challenge surface a referee would accept as a faithful statement.
 - **T5** (optional) isoperimetric corollary for regions with C² boundary.
 - **T6** Jacobi spectrum of the unit Pansu sphere (CKL-JS Theorem 1.3), with multiplicities; see
   "T6 plan" below and `docs/statement-review.md` §2.
+- **T7** the kernel of the Jacobi operator of the unit Pansu sphere: exactly the normal speeds of the
+  Heisenberg translations (last sentence of CKL-JS Theorem 1.3); see "T7 plan" below.
 
 ## T0 design: the Challenge surface for CKL-RIG Theorem 1.1 ("Stability rigidity")
 
@@ -357,6 +359,114 @@ Jacobi expression on `T`):
 | S3 | **product basis**: `φ_{d,m,k,ℓ}` complete orthogonal in `X` |
 | S4 | **eigen-relations and approximation**: `Q(φ_{d,m,k,ℓ}, ψ) = µ⟨φ_{d,m,k,ℓ}, ψ⟩_X` for test `ψ` (integration by parts, `integral_crE_eq`); `Q[ψ] = ⟨ψ, Lψ⟩_X` on `T`; approximation of `φ_{d,m,k,ℓ}` by test functions (pole cut-offs, Hardy) |
 | S5 | assembly: `countBelow_eq`; counting of the index set at `s = 0` and `s = ε` |
+
+## T3 options: (ii) ⇔ (iii) of CKL-RIG Theorem 1.1 (written 2026-10-29; decision deferred)
+
+Source (CKL-RIG Theorem 1.1): (iii) "Σ is volume-preserving stationary and ind(B_h) = 1", where `h` is
+the multiplier supplied by stationarity, `B_h` the ambient Hessian of `P_H − hV`, and its index "the
+supremum of dimensions of negative-definite spaces of C² ambient fields". Proof in the source
+(CKL-RIG §3.1, §5): Lemma 3.1 (stationary ⇔ `H_Σ = h` with `h = (2n+1)P_H(Σ)/((2n+2)|Ω|)`; stable ⇔
+in addition `B_h(X, X) ≥ 0` on C² fields with `δV[X] = 0`), Proposition 3.2 (`B_h(D, X) = −h δV[X]`,
+`D` the dilation field), and the decomposition (3.2)–(3.3) `ind(B_h) = ind_vol(B_h) + 1`.
+
+Candidate surface (namespace `StableRigidity`, about 25 lines):
+
+```lean
+def IsVolumePreservingStationary (Ω : Set (Heis n)) : Prop :=
+  ∀ Ψ, IsVolumePreservingVariation Ω Ψ →
+    (∀ᶠ τ in 𝓝 0, DifferentiableAt ℝ (perimeterAlong Ω Ψ) τ) ∧ deriv (perimeterAlong Ω Ψ) 0 = 0
+/-- `s ↦ P_H((Id + sX)Ω) − h |(Id + sX)Ω|`. -/
+noncomputable def affineEnergy (Ω : Set (Heis n)) (h : ℝ) (X : Heis n → Heis n) (s : ℝ) : ℝ := …
+/-- `ind(B_h)`: sup of `dim F`, `F` finite-dimensional spaces of `C²` fields with
+`(d²/ds²)|₀ affineEnergy Ω h X < 0` for `X ∈ F ∖ 0` (the counting trick of `countBelow`). -/
+noncomputable def ambientIndex (Ω : Set (Heis n)) (h : ℝ) : ℕ∞ := …
+theorem stable_iff_stationary_index_one (hn : 2 ≤ n) … :
+    IsVolumePreservingStable Ω ↔ IsVolumePreservingStationary Ω ∧ ambientIndex Ω h_Ω = 1
+```
+
+Options to decide:
+
+1. **The multiplier.** (A) explicit `h_Ω = (2n+1)P_H(Ω)/((2n+2)|Ω|)` (Lemma 3.1; recommended:
+   for a stationary boundary it is the only multiplier); (B) `∃ h, (∀ X, δP[X] = h δV[X]) ∧ …`
+   (closer to the wording, needs a first-variation definition on the surface); (C) `∃ h,
+   ambientIndex Ω h = 1` — not faithful: for another `h'` the form `B_{h'}` differs by a multiple of
+   the volume Hessian and could have index one by accident, so (iii) would be weakened.
+2. **The field class of the index.** (A) `C²` fields, as in the source (recommended); needs second
+   differentiability of the affine family `Id + sX` for `C²` fields (the development's `Var` covers
+   jointly `C^∞` families; CKL-JS Theorem 1.1 (iii) covers affine `C^{1,1}` families). (B) `C^∞`
+   fields: a documented deviation; the indices agree by density and the `C¹` continuity of `B_h`
+   (CKL-JS Theorem 1.1, sketched), not proved.
+3. **Quadratic or bilinear `B_h`.** A negative-definite space only needs the quadratic form
+   `d²/ds²|₀ affineEnergy`, which is what the surface states (`B_h(X, X) = ∂_r∂_s F_h((Id + (r+s)X)Σ)`).
+   The proof needs the bilinear form (polarization, Proposition 3.2), from the chart model's `hessF`.
+4. **Placement.** On the surface now, or in a later version of the submission.
+
+Fidelity notes: junk values of `deriv` can only exclude fields from the index (deflate it), never
+add them; fields tangent to `Σ` or vanishing on `Σ` have `B_h(X, X) = 0` and are excluded, as in the
+source.
+
+Proof outline (sketched): (ii) ⇒ (iii): stationarity is part of stability; `ind ≥ 1` from
+`B_h(D, D) = −h δV[D] < 0` (Proposition 3.2); `ind ≤ 1` since a `B_h`-negative `F` with `dim F ≥ 2`
+meets `ker δV` (linear algebra), where `B_h ≥ 0` by Lemma 3.1 (smooth volume-preserving
+realization, `vpStable_of_stable`, plus the extension to `C²` fields by `C¹` continuity).
+(iii) ⇒ (ii): stationarity gives `H₀ ≡ h` (first variation formula); a `B_h`-negative `X ∈ ker δV`
+together with `D` would span a negative plane (`B_h(D, X) = 0`), so `B_h ≥ 0` on `ker δV`; then
+`Var.vp_derivs_of_HZeroEq`. New Lean work: second differentiability for `C²` affine families and the
+identification `d²/ds²|₀ affineEnergy = hessF(X, X)`; Proposition 3.2 for a general stationary
+boundary; "stationary ⇒ `H₀ ≡ h`" from the surface notion. Estimate (believed): 2–4k lines.
+`Challenge.lean` would exceed 300 lines unless the docstrings are tightened.
+
+## T7 plan: the kernel (written 2026-10-29; chosen: weak formulation with exactness)
+
+Source: CKL-JS Theorem 1.3, last sentence, and its proof in §6: `ker L = {c tan u + ⟨v, ζ⟩_{ℝ^{2n}} :
+c ∈ ℝ, v ∈ ℝ^{2n}}`, `dim = 2n + 1`, and `⟨K_a + cT, N⟩/|N_b| = Re⟨ζ, a⟩ + c tan u` for the left-translation
+generators `K_a` and `T`.
+
+Rotations: the rotations `(z, t) ↦ (Uz, t)`, `U ∈ U(n)`, are automorphisms and isometries of `ℍⁿ`
+preserving `𝒮`, so their generators are tangent to `𝒮` and have normal speed `0`; a rotation about
+another vertical axis is a rotation composed with a left translation, with the speed of a translation.
+The symmetry group of `ℍⁿ` modulo the stabilizer `U(n)` of `𝒮` has dimension `2n + 1`, the nullity.
+
+Candidate surface (namespace `JacobiSpectrum`, about 20 lines):
+
+```lean
+/-- `‖φ‖²_{𝓔_n}` of CKL-JS (4.1). -/
+noncomputable def energyNormSq (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
+  ∫ p, cos p.1 ^ (2 * n) * du φ (p.1, p.2) ^ 2 +
+    cos p.1 ^ (2 * n - 2) * (gradbNorm φ (p.1, p.2) ^ 2 + φ (p.1, p.2) ^ 2) ∂μ n
+/-- `Q(φ, ψ)` of CKL-JS (3.6), polarized. -/
+noncomputable def jacobiPair (n : ℕ) (φ ψ : ℝ × V n → ℝ) : ℝ := …
+/-- `φ ∈ ker L`: the `X`-limit of test functions `ψ_j`, Cauchy in the energy norm, with
+`Q(ψ_j, χ) → 0` for every test function `χ` (`E_n` is the energy closure of `C_c^∞`, CKL-JS Prop. 4.3;
+`Lφ = 0` weakly). -/
+def IsJacobiField (n : ℕ) (φ : ℝ × V n → ℝ) : Prop := …
+/-- The normal speed of the translation field `K_v + cT` in the coordinates `(u, ζ)`. -/
+noncomputable def transSpeed (n : ℕ) (c : ℝ) (v : V n) (p : ℝ × V n) : ℝ := c * tan p.1 + (⟪v, p.2⟫_ℂ).re
+theorem isJacobiField_iff (hn : 2 ≤ n) (φ : ℝ × V n → ℝ) :
+    IsJacobiField n φ ↔ ∃ c v, (fun p : ℝ × Sph n => φ (p.1, p.2)) =ᵐ[μ n] fun p => transSpeed n c v (p.1, p.2)
+```
+
+The formula of `transSpeed` is the source's computation; the geometric identification with
+`⟨K_a + cT, N⟩/|N_b| ∘ Ψ` would need the parametrization, the normal and `K_a` on the surface
+(option b2, deferred; possibly as an unadvertised lemma in the development).
+
+Proof plan (sketched; `e_i` = `prodBasis`, `χ_m` = `phiM`):
+
+| step | content | exists |
+|---|---|---|
+| K1 | `|Q(φ, ψ)| ≤ C_n ‖φ‖_E ‖ψ‖_E` on test functions; `Q(ψ, χ) = ⟨ψ, Lχ⟩_X` | the second: `jacobiForm_eq_inner` (diagonal) |
+| K2 | energy-norm approximation `χ_m → e_i`: the error `(1 − χ_δ) e_i` is `O(δ^{2n+2ℓ−1})` with `ℓ = ϱ − n ≥ −1` (CKL-JS (5.5)), → 0 for `n ≥ 2`; only first derivatives of the cut-off enter | X-convergence `tendsto_jT_phiM`, bounds `radFun_bounds`, `abs_d1_le`; the energy estimate is new |
+| K3 | for `φ` as in `IsJacobiField`: `Q(φ, e_i) := lim Q(ψ_j, e_i) = µ_i ⟨φ, e_i⟩_X` (double limit with K1, K2 and `inner_prodBasis_AT`) and `Q(φ, e_i) = lim_m Q(φ, χ_m) = 0` | new |
+| K4 | ⇒: `⟨φ, e_i⟩ = 0` unless `µ_i = 0`, so `φ ∈ span{e_{0,0,1}, e_{1,1,0,ℓ}}` (completeness of `prodBasis`, `eig_classify`) | mostly |
+| K5 | identification: `e_{0,0,1} ∝ tan u` (`ϱ_{0,0} = n − 1`, `C_1^{(ϱ)}(x) ∝ x`) and `span_ℓ angY (1,1,ℓ) = {ζ ↦ Re⟨ζ, v⟩}` | to check: how `angY` is built at level `(1,1)` |
+| K6 | ⇐: `transSpeed` is in the span of these `e_i`; `χ_m` give the approximating sequence (K2) and `Q(χ_m, χ) = ⟨χ_m, Lχ⟩ → µ_i ⟨e_i, χ⟩ = 0` | mostly |
+
+Risks: a weak solution alone is not enough (the singular second radial solution of the `k = 1` constant
+sector is also weak), hence the energy-closure condition in `IsJacobiField`; a counting-only
+formulation (for example `N` restricted to the `X`-complement of the speeds) does not characterize the
+kernel. In the `X`-norm the classical `Lχ_m` need not converge for `n = 2` and `ϱ = 1` (error of order
+`δ^{2ϱ−3}`), which is why K3 goes through the energy norm. Estimate (believed): 0.8–1.5k lines;
+`Challenge.lean` grows by about 20 lines.
 
 ## Status
 
