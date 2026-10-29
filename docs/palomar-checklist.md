@@ -45,9 +45,10 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       confirm — **CKL**.
 - [ ] `sources[*].contributors`, `related_formalizations` (now `[]`), people in
       `acknowledgements` — **CKL**, optional.
-- [ ] `review.status`, `review.reviewers` — **Dario** (was there a human check of the surface?) and
-      **CKL** (if they review).
-- [ ] `automation.methods[0].prompting_notes` — **Dario**.
+- [x] `review.status: agent-reviewed`, reviewers = the fresh model review passes (Dario, 2026-10-29); <!-- private-refs: ok -->
+      **CKL** to update if they review.
+- [ ] `automation.methods[0].prompting_notes` — **Dario**; deferred (the session logs before 2026-10-22
+      are on another machine).
 - [x] `project.*`, `msc2020` (the 6 printed codes), `sources[*].type: paper`, the CKL-JS
       relationship (`formalizes`) and note, `status`, `automation` (other fields; `wall_time` ≈ 40 h: ≈ 20 h from commits and session logs, doubled for the earlier Lean development, by its size), `fidelity`,
       `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),

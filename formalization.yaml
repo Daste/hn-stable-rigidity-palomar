@@ -174,13 +174,11 @@ fidelity:
     docs/statement-review.md.
 
 review:
-  # TODO(Dario): whether a human checked the statement surface against the
-  # preprints; then e.g. "human-reviewed" or "self-assessed".
   # TODO(CKL): if you review the statement surface, add yourselves to
-  # reviewers and say what was checked in notes.
-  status: "TEMPLATE: honest review status, for example self-assessed"
+  # reviewers, say what was checked in notes, and update status.
+  status: "agent-reviewed" # private-refs: ok
   reviewers:
-    - "TEMPLATE: reviewer name, or none"
+    - "fresh model review passes (Claude Opus 5.5) that saw only the statement surface, the README and the preprints" # private-refs: ok
   notes: >-
     The 36 definitions and 11 theorems of Challenge.lean were checked against
     CKL-RIG and CKL-JS (arXiv v1) by fresh review passes that saw only the
