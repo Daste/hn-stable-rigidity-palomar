@@ -49,6 +49,79 @@ The proof is organized in three layers:
 
 Informal sources: CKL-JS (arXiv:2610.03899) and CKL-RIG (arXiv:2610.03900).
 
+## The counting formulation of the Jacobi spectrum
+
+CKL-JS Theorem 1.3 is a statement about an unbounded operator: the Friedrichs Jacobi operator `L`
+of the closed form `Q` (CKL-JS (3.6)) on the energy space `E_n ⊂ X = L²(𝒮, dσ_H)` (CKL-JS
+Definition 4.1, Proposition 4.3). Mathlib has no spectrum of unbounded self-adjoint operators, no
+representation theorem for closed forms, no spherical harmonics and no Gegenbauer polynomials;
+building them only to state the theorem would put a large amount of new, unreviewed definitions on
+the statement surface. `Challenge.lean` instead uses only the form `Q` on test functions, in the
+coordinates `(u, ζ) ∈ I × S^{2n−1}` of CKL-JS §3–4 (`dσ_H = cos^{2n}u du dω`, CKL-JS Corollary 3.2):
+
+```text
+N(s) = sup { dim F : F ⊂ C_c^∞(I × S^{2n−1}) finite-dimensional,
+                     Q[φ] < s ‖φ‖²_X for every φ ∈ F ∖ {0} }        (s ∈ ℝ, N(s) ∈ ℕ ∪ {∞})
+```
+
+(`JacobiSpectrum.countBelow n s`; `jacobiForm` is `Q[φ]`, `normSqX` is `‖φ‖²_X`).
+
+**What it encodes.** Glazman lemma: for a self-adjoint operator `L` bounded below, with closed form
+`q` and a form core `D`, `sup{dim F : F ⊂ D, q[φ] < s‖φ‖² on F ∖ 0} = dim Ran 1_{(−∞,s)}(L)`, the
+number of eigenvalues `< s` counted with multiplicity, and `∞` when the spectral projection has
+infinite rank. Here `D = C_c^∞(I × S^{2n−1})` is a form core of `Q` (CKL-JS Proposition 4.3).
+Therefore:
+
+* `N(s) < ∞` for all `s` iff the spectrum is discrete (eigenvalues of finite multiplicity,
+  accumulating only at `+∞`), i.e. iff `L` has compact resolvent (`L` is bounded below);
+* then `N` is the step function `N(s) = Σ_{µ < s} mult(µ)`: `Spec(L)` is its set of jump points and
+  the multiplicity of `µ` is the jump `N(µ + δ) − N(µ)` for small `δ > 0`;
+* the Morse index on the energy space (the supremum of the dimensions of `Q`-negative subspaces of
+  `E_n`) is `N(0)`, since `C_c^∞` is dense in `E_n` and strict negativity on a finite-dimensional
+  space survives small perturbations in the energy norm; the nullity `dim ker L` is
+  `N(δ) − N(0)` for small `δ > 0`.
+
+**Why `countBelow_eq` is CKL-JS Theorem 1.3.** `countBelow_eq` says
+`N(s) = #{(d, m, k, ℓ) : 0 ≤ m ≤ d, d − m even, ℓ < M_{d,m}, (ϱ_{d,m} + k)² − n² < s}` for every
+`s ∈ ℝ`. Read through the three points above, this is: `L` has compact resolvent (the right side is
+finite, `PansuC2.Spectrum.countBelow_lt_top`); `Spec(L) = {(ϱ_{d,m} + k)² − n² : (d, m) ∈ 𝓘, k ∈ ℕ₀}`,
+which is CKL-JS (1.3) (every listed value is attained because `M_{d,m} ≥ 1`,
+`PansuC2.Spectrum.mult_pos`); and the eigenvalue `µ` has multiplicity `Σ_{µ_{d,m,k} = µ} M_{d,m}`, the
+multiplicities (6.3) of the eigenbasis of CKL-JS Proposition 6.1, which Theorem 1.3 does not print.
+`countBelow_zero` (`N(0) = 1`) is "the Morse index is one", and `exists_countBelow_pos`
+(`N(δ) = 2n + 2` for all `0 < δ ≤ ε`) is "the nullity is `2n + 1`"; in Lean both follow from
+`countBelow_eq` by counting indices. Not covered: the identification of the kernel with the
+translation speeds (only its dimension is stated).
+
+**The definitions against the source.** `eig n d m k = (ϱ_{d,m} + k)² − n²` is `µ_{d,m,k}` of CKL-JS
+Proposition 6.1, with `Λ_{d,m} = d(d + 2n − 2) − m²` and `ϱ(Λ) = (1 + √(1 + 4((n−1)(n−2) + Λ)))/2`
+of CKL-JS §1.1; `mult n d m` is the dimension formula of CKL-JS Proposition 4.2 (`a = (d+m)/2`,
+`b = (d−m)/2`, the binomial with lower entry `−1` being `0`); `IsIndex n (d, m, k, ℓ)` is
+`(d, m) ∈ 𝓘 = {0 ≤ m ≤ d, d − m even}`, `k ∈ ℕ₀`, `ℓ < M_{d,m}` (one index per eigenfunction
+`φ_{d,m,k,ℓ}` of Proposition 6.1, which numbers `1 ≤ ℓ ≤ M_{d,m}`). Points where a counting statement
+could silently go wrong, and how they are excluded:
+
+* test functions are smooth on `ℝ × ℂⁿ` and vanish for `|u| ≥ a`, some `a < π/2`; their
+  restrictions to `I × S^{2n−1}` are exactly `C_c^∞(I × S^{2n−1})`, and every finite-dimensional
+  space of `C_c^∞(I × S^{2n−1})` lifts to such a space (extend by `ψ(u, ζ/|ζ|) χ(|ζ|)`);
+* `Q` and `‖·‖_X` only see the restriction to `I × S^{2n−1}` (`∂_u`, `∇_b` are tangential), so a test
+  function vanishing there cannot lie in a counted space (`PansuC2.Spectrum.eq_zero_of_negDef`):
+  the ambient extension does not inflate `N`;
+* the integrands are bounded and compactly supported against a finite measure, so no junk value of
+  the Bochner integral occurs; rescaling `dω` multiplies `Q` and `‖·‖²_X` by the same constant and
+  does not change `N`;
+* sanity checks (`PansuC2/Spectrum/SurfaceSanity.lean`, `MainSanity.lean`): `M_{0,0} = 1`,
+  `M_{1,1} = 2n`, `ϱ(0) = n − 1`, `ϱ(Λ_{1,1}) = n`; `N` is monotone (`countBelow_mono`, from the
+  definition alone); `N(s) = 0` iff `s ≤ −(2n − 1)` (`countBelow_eq_zero_iff`: the bottom of the
+  spectrum is the simple eigenvalue `µ_{0,0,0} = −(2n − 1)`, eigenfunction `sec u`).
+
+**Quoted, not formalized:** the Glazman lemma, "discrete spectrum ⇔ compact resolvent" for operators
+bounded below, and CKL-JS Proposition 4.3 (`Q` is closed on `E_n` and `C_c^∞` is a form core). The
+Lean proof of `countBelow_eq` does not use them: it computes `N(s)` directly from an explicit
+orthogonal basis of `X` of eigenfunctions of `Q` (abstract counting lemma
+`PansuC2.Spectrum.iSup_finrank_eq_encard`). They are needed only to read `N` as the counting
+function of `L`. More detail: `docs/statement-review.md` §2–3.
+
 ## Status (2026-10-28)
 
 * **Jacobi spectrum, advertised and proved** (namespace `JacobiSpectrum`; `Challenge.lean` ↔
@@ -58,15 +131,11 @@ Informal sources: CKL-JS (arXiv:2610.03899) and CKL-RIG (arXiv:2610.03900).
     `#{(d, m, k, ℓ) : m ≤ d, d − m even, ℓ < M_{d,m}, (ϱ_{d,m} + k)² − n² < s}`;
   * `countBelow_zero` (Morse index one) and `exists_countBelow_pos` (nullity `2n + 1`).
 
-  The operator is encoded by its counting function `countBelow n s`, the supremum of the dimensions
-  of spaces of test functions in `C_c^∞(I × S^{2n−1})` on which `Q − s‖·‖²_X` is negative definite
-  (`Q` = CKL-JS (3.6), `X = L²(cos^{2n}u du dω)`). By the Glazman lemma (quoted, not formalized) and
-  CKL-JS Proposition 4.3 (`C_c^∞` is a form core), this is the number of eigenvalues `< s`; so
-  `countBelow_eq` says that the Friedrichs operator has compact resolvent, spectrum
-  `{(ϱ_{d,m} + k)² − n²}`, and the multiplicities (6.3). Design and checks:
-  `docs/statement-review.md` §2. Not formalized: the identification of the kernel with the normal
-  speeds of the Heisenberg translations, and CKL-JS Corollary 1.2 (`B_{2n} = Q`) on the surface (the
-  development proves it for fields vanishing near the poles, `MB.hessF_eq_Qmodel`).
+  The operator enters only through its eigenvalue counting function `countBelow n s`; see
+  "The counting formulation of the Jacobi spectrum" below. Not formalized: the identification of
+  the kernel with the normal speeds of the Heisenberg translations, and CKL-JS Corollary 1.2
+  (`B_{2n} = Q`) on the surface (the development proves it for fields vanishing near the poles,
+  `MB.hessF_eq_Qmodel`).
 
 * **Advertised and proved** (`Challenge.lean` ↔ `Solution.lean`; `./scripts/verify-comparator.sh`:
   Lean kernel, nanoda and con-ron accept, "Your solution is okay!"; axioms `propext`,

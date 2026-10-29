@@ -137,6 +137,7 @@ public import PansuC2.Spectrum.Jacobi
 public import PansuC2.Spectrum.JacobiEigen
 public import PansuC2.Spectrum.JacobiApprox
 public import PansuC2.Spectrum.Main
+public import PansuC2.Spectrum.MainSanity
 public import PansuC2.T2.SphereIBP
 public import PansuC2.T2.Slice
 public import PansuC2.T2.CRForms

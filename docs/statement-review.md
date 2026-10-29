@@ -1,10 +1,16 @@
-# Statement review (2026-10-28)
+# Statement review (2026-10-28, updated 2026-10-29)
 
-Scope: the statement surface `Challenge.lean` (15 definitions, 7 theorems, as listed in
-`comparator.json`), checked against CKL-RIG (arXiv:2610.03900) and CKL-JS (arXiv:2610.03899); and a
-proposed extension of the surface by the Jacobi spectrum of the unit Pansu sphere (CKL-JS
-Theorem 1.3). Proofs are not reviewed here; they are checked by `lake comparator` (Lean kernel,
-nanoda, con-ron; axioms `propext`, `Classical.choice`, `Quot.sound`).
+Scope: the statement surface `Challenge.lean`, i.e. the 32 definitions and 10 theorems listed in
+`comparator.json`, checked against CKL-RIG (arXiv:2610.03900) and CKL-JS (arXiv:2610.03899), v1:
+
+* §1: namespace `StableRigidity` (15 definitions, 7 theorems; CKL-RIG Theorem 1.1);
+* §2: the design record of the spectral part, written before it was formalized (kept for the
+  reasoning; its draft and plan are superseded by `Challenge.lean` and `PansuC2/Spectrum/`);
+* §3: namespace `JacobiSpectrum` (17 definitions, 3 theorems; CKL-JS Theorem 1.3);
+* §4: the re-check of 2026-10-29 (this file against the current surface and the preprints).
+
+Proofs are not reviewed here; they are checked by `lake comparator` (Lean kernel, nanoda, con-ron;
+axioms `propext`, `Classical.choice`, `Quot.sound`).
 
 Method: a fresh review pass that saw only `Challenge.lean`, `comparator.json`, the README and the two
 preprints (not the proofs, not the development history), plus our own checks of the points listed
@@ -18,7 +24,7 @@ not verified here.
 | `Heis`, `herm`, `heisMul` | CKL-RIG §2.1 | faithful: `(z,t)(w,s) = (z+w, t+s+Im⟨z,w⟩)`, `⟨z,w⟩ = Σ z_j w̄_j` |
 | `heisDil` | CKL-RIG §2.2 | faithful: `δ_r(z,t) = (rz, r²t)` |
 | `horLift`, `divergence` | CKL-RIG §2.2 | faithful: `(w, Im⟨z,w⟩) = Σ a_jX_j + b_jY_j`; Euclidean divergence = Riemannian divergence of `g_Θ` (volume `dz dt`) |
-| `IsAdmissibleField`, `horizontalPerimeter` | CKL-RIG §2.2 | faithful, documented deviation: De Giorgi definition; equals `∫_Σ |N_H| dσ` for `C²` boundaries (believed: standard, FSSC; proved in the development as `horizontalPerimeter_eq_Pc`); no normalization constant |
+| `IsAdmissibleField`, `horizontalPerimeter` | CKL-RIG §2.2 | faithful, documented deviation: De Giorgi definition; equals `∫_Σ |N_H| dσ` for `C²` boundaries (standard, FSSC; proved in the development in chart form, `horizontalPerimeter_eq_Pc`); no normalization constant |
 | `HasC2Boundary` | CKL-RIG §1 | faithful, documented equivalent (local sublevel sets with `df ≠ 0` ⇔ local `C²` graphs, by the implicit function theorem) |
 | `IsVolumePreservingVariation`, `perimeterAlong` | CKL-RIG §3.1 | faithful, documented: jointly `C^∞` families with `Ψ₀ = Id`; same germs at `τ = 0` as the source's families of diffeomorphisms of a neighbourhood |
 | `IsVolumePreservingStable` | CKL-RIG §1 | faithful, documented deviation: extra differentiability conjuncts (block `deriv`'s junk value), proved removable by `isVolumePreservingStable_iff` |
@@ -84,9 +90,10 @@ Checks of the statement before formalizing it:
   `1 + 2n`. For `n = 1` the formula would give `ϱ(0) = 1` and no negative eigenvalue; the source
   excludes `n = 1`.
 
-**Status (2026-10-28):** formalized as proposed below; the three theorems are on the surface
-(`Challenge.lean`, namespace `JacobiSpectrum`) and proved (`PansuC2/Spectrum/`). The statements
-still need a fresh review (§3).
+**Status:** formalized as proposed below, except that `exists_countBelow_pos` was strengthened
+after review (§3, issue 1); the three theorems are on the surface (`Challenge.lean`, namespace
+`JacobiSpectrum`) and proved (`PansuC2/Spectrum/`, 5.4k lines). The fresh review is §3. The draft
+below is the pre-formalization version; the authoritative text is `Challenge.lean`.
 
 ### Proposed formal statement
 
@@ -150,7 +157,7 @@ theorem countBelow_eq (hn : 2 ≤ n) (s : ℝ) :
     countBelow n s = {q : ℕ × ℕ × ℕ × ℕ | IsIndex n q ∧ eig n q.1 q.2.1 q.2.2.1 < s}.encard
 
 theorem countBelow_zero (hn : 2 ≤ n) : countBelow n 0 = 1                     -- index one
-theorem exists_countBelow_pos (hn : 2 ≤ n) : ∃ ε > 0, countBelow n ε = 2 * n + 2  -- nullity 2n+1
+theorem exists_countBelow_pos (hn : 2 ≤ n) : ∃ ε > 0, countBelow n ε = 2 * n + 2  -- superseded (§3)
 ```
 
 Points a reviewer should check in this design:
@@ -158,7 +165,8 @@ Points a reviewer should check in this design:
 * **Junk values.** The integrals are of bounded compactly supported functions against a finite
   measure, so no Bochner junk value `0` occurs on test functions. Test functions that vanish on
   `I × S^{2n−1}` but not elsewhere have `Q = ‖·‖_X = 0` and therefore cannot lie in a negative-definite
-  `F`; so `finrank F` is the dimension of the restrictions. `√` is applied to a number `≥ 1`. An
+  `F`; so `finrank F` is the dimension of the restrictions (now proved:
+  `PansuC2.Spectrum.eq_zero_of_negDef`). `√` is applied to a number `≥ 1`. An
   infinite-dimensional negative subspace would give `N(s) = ∞` through its finite-dimensional
   subspaces.
 * **`∇_b`.** For `ζ` on the sphere, `ξ_ζ` (real dimension `2n−2`) is tangent to `S^{2n−1}`, so the
@@ -184,7 +192,7 @@ Not covered by `countBelow_eq`:
    surface would anchor the coordinate statement to the geometry; it needs the parametrization
    `Ψ(u, ζ)` and the normal speed on the surface.
 
-### Proof plan and what exists
+### Proof plan (pre-formalization; all steps now done in `PansuC2/Spectrum/`)
 
 | step | content | in the development |
 |---|---|---|
@@ -196,9 +204,12 @@ Not covered by `countBelow_eq`:
 
 Rough size: 5–9k lines of Lean (T2 took about 9k). The largest uncertainty is step A (the dimension
 count of the `H_{d,m}`) and step C (completeness of products in `L²` of a product measure, little of
-which is in Mathlib).
+which is in Mathlib). Outcome: 5.4k lines; A in `AngularPoly`, `AngularL2`, `Angular`; B in
+`Gegenbauer`, `Radial`; C in `ProductL2`, `Product`; D in `Jacobi`, `JacobiEigen`, `JacobiApprox`;
+E in `Counting`, `Main`.
 
-### Decisions for the authors
+### Decisions for the authors (taken: counting formulation, with multiplicities, on the surface
+before submission; items 1–2 remain open)
 
 * Whether to advertise the counting formulation (recommended) or to build the Friedrichs operator
   as a `LinearPMap` and state `Spec(L)` literally (needs the representation theorem for closed forms
@@ -236,3 +247,63 @@ Issues and their resolution:
 Quoted, not formalized: the Glazman lemma (min-max for semibounded self-adjoint operators with a
 form core), the facts "discrete spectrum ⇔ compact resolvent" for semibounded operators, and CKL-JS
 Proposition 4.3 (the Friedrichs construction and the form core).
+
+Verdicts (2026-10-29, re-checked against CKL-JS v1; see §4):
+
+| declaration | source | verdict |
+|---|---|---|
+| `V`, `Sph`, `I` | CKL-JS §1.1 | faithful: `ℂⁿ`, `S^{2n−1} ⊂ ℂⁿ`, `I = (−π/2, π/2)` |
+| `sphereMeasure`, `μ` | CKL-JS §1.1, Cor 3.2 | faithful up to a constant factor of `dω` (irrelevant: `Q` and `‖·‖²_X` scale together) |
+| `IsTest` | CKL-JS §4.1 (`C_c^∞(I × S^{2n−1})`) | faithful through restriction to `I × S^{2n−1}` (restrictions are exactly `C_c^∞`, every finite-dimensional space lifts) |
+| `du`, `ξ`, `gradbNorm` | CKL-JS §3.1, (3.2), (3.5) | faithful: `∂_u`; `ξ_ζ = ζ^⊥ ∩ (iζ)^⊥ = ker ϑ` on `T_ζS`; `|∇_b φ|` for `g_{S^{2n−1}}` (tangential, so only the restriction enters: `jacobiForm_eq_zero_of_eqOn`) |
+| `jacobiForm`, `normSqX` | CKL-JS (3.6), Def 4.1, §4.1 | faithful: `Q[φ]` on the diagonal; `‖φ‖²_X = ∫ cos^{2n}u φ² du dω` |
+| `countBelow` | — (Glazman lemma) | faithful encoding of `dim Ran 1_{(−∞,s)}(L)` given the Glazman lemma and CKL-JS Prop 4.3 (quoted); not inflated (`eq_zero_of_negDef`), monotone (`countBelow_mono`) |
+| `bigΛ`, `ϱ`, `eig` | CKL-JS §1.1, Prop 6.1 | faithful: `Λ_{d,m}`, `ϱ(Λ)`, `µ_{d,m,k} = (ϱ_{d,m} + k)² − n²` (casts to `ℝ`; the subtractions agree with the integer ones for `n ≥ 2`) |
+| `mult` | CKL-JS Prop 4.2 | faithful: the binomial formula, the term with lower entry `−1` set to `0`; the natural-number subtraction does not truncate (`C(n+a−1,a) ≥ C(n+a−2,a−1)`); `M_{d,m} ≥ 1` on `𝓘` (`mult_pos`) |
+| `IsIndex` | CKL-JS Prop 6.1 | faithful: `(d,m) ∈ 𝓘`, `k ∈ ℕ₀`, `ℓ < M_{d,m}` (0-based; the source has `1 ≤ ℓ ≤ M_{d,m}`) |
+| `countBelow_eq` | CKL-JS Thm 1.3, (1.3), (6.3) | faithful, slightly stronger (multiplicities); equivalent to compact resolvent and `Spec(L) = (1.3)` through the quoted facts below; the kernel identification is not included |
+| `countBelow_zero` | CKL-JS Thm 1.3 (index one) | faithful: `N(0)` is the Morse index on `E_n`, by density of `C_c^∞` in `E_n` (CKL-JS Prop 4.3) |
+| `exists_countBelow_pos` | CKL-JS Thm 1.3 (nullity `2n + 1`) | faithful after issue 1: `N(δ) − N(0) = 2n + 1` for all `0 < δ ≤ ε`, which is `dim ker L` |
+
+New sanity lemmas (proved, `PansuC2/Spectrum/MainSanity.lean`, not advertised): `countBelow_mono`,
+`countBelow_lt_top` (discrete spectrum), `countBelow_eq_zero_iff` (`N(s) = 0 ⇔ s ≤ −(2n − 1)`: the
+bottom of the spectrum is `µ_{0,0,0}`), `jacobiForm_eq_zero_of_eqOn` and `eq_zero_of_negDef` (a test
+function vanishing on `I × S^{2n−1}` has `Q = ‖·‖²_X = 0` and lies in no counted space).
+
+## 4. Re-check of this file (2026-10-29)
+
+Checked against the current `Challenge.lean` (296 lines), `Solution.lean`, `comparator.json` and
+the preprints (CKL-JS §1.1, Thm 1.1, Cor 1.2, Thm 1.3, §3.3–4.3, §5.1, §6; CKL-RIG §1–3.1, §5):
+
+* Theorem names and statements quoted in §1–3 agree with `Challenge.lean` and `Solution.lean`,
+  except the draft of §2, which is the pre-formalization version (now marked superseded).
+* Fixed here: the scope line counted only the `StableRigidity` part although it cited
+  `comparator.json` (32 definitions, 10 theorems); §2 still listed the proof steps as "missing" and
+  the decisions as open; the `horizontalPerimeter` row said "believed" for a fact proved in the
+  development; §3 had no per-declaration verdicts.
+* Verified directly: the group law, `X_j`, `Y_j`, `T = ∂_t` and `g_Θ` (CKL-RIG §2.1–2.2; the frame
+  `X_j, Y_j, T` has determinant `1`, so the `g_Θ`-volume is `dz dt` and the Euclidean divergence is
+  the `g_Θ`-divergence); `h_P` and `𝔅` (CKL-RIG §2.1, CKL-JS §3.3); the definitions of stationarity
+  and stability (CKL-RIG §1) and the variations of CKL-RIG §3.1; Theorem 1.3 as quoted in §2
+  (verbatim); `µ_{d,m,k}` (Prop 6.1), `Λ`, `ϱ`, `𝓘` (§1.1), `M_{d,m}` (Prop 4.2).
+* Disagreements with the earlier text, none affecting a verdict:
+  1. §2 says that the single identity `N(s) = #…` "is equivalent to" compact resolvent, the spectrum
+     and the multiplicities. That is correct only through the quoted facts (Glazman lemma, CKL-JS
+     Prop 4.3); and the reading of `N(0) = 1` as "Morse index one *on the energy space*" uses in
+     addition the density of `C_c^∞` in `E_n` (also Prop 4.3). Both are now said in `Challenge.lean`
+     (`countBelow`) and in the README.
+  2. The row `IsVolumePreservingVariation` ("same germs at `τ = 0`") is right but short: a source
+     family `Φ_τ` of diffeomorphisms of a neighbourhood `U ⊇ Ω̄` becomes a Lean variation
+     `Id + χ(Φ_τ − Id)` (`χ = 1` near `Ω̄`, support in `U`) with the same images of `Ω`, provided the
+     source family is jointly smooth in `(τ, p)`, which CKL-RIG does not spell out ("smooth ambient
+     variation"). Conversely a Lean variation is a diffeomorphism near `Ω̄` for small `|τ|`
+     (proved in the development, `Var`). Sketched, not formalized as a statement.
+  3. `pansu_stable` is cited to CKL-JS Corollary 1.4, which covers jointly `C³` families and flows of
+     `C²` fields; the Lean statement uses `C^∞` families, i.e. the variations of CKL-RIG
+     Theorem 1.1 (ii). The Lean statement is therefore implied by, not equal to, Corollary 1.4.
+     This is the right target (CKL-RIG (i) ⇒ (ii)), but the citation should not be read as the full
+     corollary.
+
+Quoted, not formalized (unchanged): the Glazman lemma, "discrete spectrum ⇔ compact resolvent" for
+operators bounded below, CKL-JS Proposition 4.3 (closedness of `Q` on `E_n`, `C_c^∞` dense in `E_n`
+and a form core).

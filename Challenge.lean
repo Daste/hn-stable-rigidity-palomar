@@ -5,35 +5,28 @@ public import Mathlib
 @[expose] public section
 
 /-!
-# Statement surface: stable rigidity in the Heisenberg groups (CKL-RIG)
+# Statement surface: stable rigidity and Jacobi spectrum of the Pansu spheres (CKL-RIG, CKL-JS)
 
-Source: W.-C. Chen, W.-T. Kao, C.-K. Lien, *Stable rigidity in the Heisenberg groups*,
-arXiv:2610.03900 (CKL-RIG), Theorem 1.1 ("Stability rigidity"), with the second-variation framework of
-the companion paper arXiv:2610.03899 (CKL-JS, §2).
+Sources: W.-C. Chen, W.-T. Kao, C.-K. Lien, *Stable rigidity in the Heisenberg groups*,
+arXiv:2610.03900 (CKL-RIG), Theorem 1.1; *The Jacobi spectrum and global second variation of Pansu
+spheres*, arXiv:2610.03899 (CKL-JS), Theorem 1.3 and the second-variation framework of its §2.
 
-The definitions below use only Mathlib notions: `ℍⁿ = ℂⁿ × ℝ` with Lebesgue measure `dz dt`, the
-De Giorgi horizontal perimeter, `C²` boundaries as local sublevel sets, and smooth exactly
-volume-preserving variations.
+Only Mathlib notions are used: `ℍⁿ = ℂⁿ × ℝ` with Lebesgue measure `dz dt`, the De Giorgi
+horizontal perimeter, `C²` boundaries as local sublevel sets, smooth exactly volume-preserving
+variations; for the spectrum, integrals of smooth compactly supported functions and
+finite-dimensional subspaces.
 
-**Advertised.** `pansuSphere_eq` (sanity check: the unit Pansu sphere as a set), `stable_rigidity`
-(CKL-RIG Theorem 1.1, direction (ii) ⇒ (i): a stable `C²` boundary is a Pansu sphere up to left
-translation and Heisenberg dilation), `stable_rigidity_radius` (the same with the radius
-`2n(2n+2)|Ω|/((2n+1)P_H(Ω))`), `pansu_stable` (CKL-RIG Theorem 1.1, direction (i) ⇒ (ii), with CKL-JS
-Cor. 1.4, stated for the bounded side: every left translate `a · δ_r(𝔅)` of a Heisenberg dilate of
-the unit Pansu ball is open, bounded, nonempty, has `C²` boundary and is volume-preserving stable),
-and `isVolumePreservingStable_iff` (the differentiability conjuncts of `IsVolumePreservingStable`
-are automatic for bounded open sets with `C²` boundary), `eq_transDil_pansuBall_of_frontier`
-(separation: a bounded nonempty open `Ω` with `∂Ω = a · δ_r(𝒮)` is `a · δ_r(𝔅)`), and
-`stable_iff_pansu` (CKL-RIG Theorem 1.1, (i) ⇔ (ii): for `n ≥ 2` and a bounded nonempty open `Ω` with
-`C²` boundary, `Ω` is volume-preserving stable iff `∂Ω = a · δ_r(𝒮)` for some `a`, `r > 0`).
+**Advertised** (namespace `StableRigidity`): `stable_iff_pansu` (CKL-RIG Theorem 1.1, (i) ⇔ (ii)),
+its directions `stable_rigidity` ((ii) ⇒ (i)) and `pansu_stable` ((i) ⇒ (ii), for the bounded side
+`a · δ_r(𝔅)`), `stable_rigidity_radius` (the radius `2n/h` of the addendum),
+`isVolumePreservingStable_iff` (the differentiability conjuncts of stability are automatic),
+`eq_transDil_pansuBall_of_frontier` (separation) and `pansuSphere_eq` (sanity check). Not
+formalized: (ii) ⇔ (iii) (stationary with index one) and `H_Σ = h` in the addendum.
 
-Not formalized: the equivalence (ii) ⇔ (iii) (stationary with index one), and the mean-curvature
-part `H_Σ = h` of the addendum.
-
-**Jacobi spectrum** (namespace `JacobiSpectrum`; CKL-JS Theorem 1.3): `countBelow_eq` (spectrum of
-the Friedrichs Jacobi operator of the unit Pansu sphere with multiplicities, through its counting
-function, see `countBelow`), `countBelow_zero` (index one), `exists_countBelow_pos` (nullity
-`2n + 1`). Not formalized: the kernel as normal speeds of translations, and CKL-JS Corollary 1.2.
+**Jacobi spectrum** (namespace `JacobiSpectrum`; CKL-JS Theorem 1.3): `countBelow_eq` (the spectrum
+with multiplicities), `countBelow_zero` (index one), `exists_countBelow_pos` (nullity `2n + 1`). The
+Friedrichs Jacobi operator enters only through its eigenvalue counting function, see `countBelow`.
+Not formalized: the kernel as normal speeds of Heisenberg translations, CKL-JS Corollary 1.2.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -250,9 +243,12 @@ noncomputable def jacobiForm (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
 noncomputable def normSqX (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
   ∫ p, cos p.1 ^ (2 * n) * φ (p.1, p.2) ^ 2 ∂μ n
 
-/-- The counting function: the supremum of the dimensions of finite-dimensional spaces of test
-functions on which `Q − s‖·‖²_X` is negative definite (= number of eigenvalues `< s` of the
-Friedrichs Jacobi operator, with multiplicity). -/
+/-- The eigenvalue counting function `N(s)`: the supremum of `dim F` over finite-dimensional spaces
+`F` of test functions with `Q[φ] < s‖φ‖²_X` for `φ ∈ F ∖ 0`. By the Glazman lemma (`C_c^∞` is a form
+core of `Q`, CKL-JS Prop. 4.3), `N(s)` is the number of eigenvalues `< s` of the Friedrichs Jacobi
+operator `L`, with multiplicity (`⊤` iff the spectrum below `s` is not finitely many eigenvalues of
+finite multiplicity). So `N` gives `Spec L` (its jump points), the multiplicities (the jumps), the
+Morse index `N(0)` and the nullity `N(0⁺) − N(0)`, without unbounded operators (not in Mathlib). -/
 noncomputable def countBelow (n : ℕ) (s : ℝ) : ℕ∞ :=
   ⨆ (F : Submodule ℝ (ℝ × V n → ℝ)) (_ : FiniteDimensional ℝ F) (_ : ∀ φ ∈ F, IsTest φ)
     (_ : ∀ φ ∈ F, φ ≠ 0 → jacobiForm n φ < s * normSqX n φ), (Module.finrank ℝ F : ℕ∞)

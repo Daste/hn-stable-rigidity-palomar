@@ -1,8 +1,8 @@
 /-
 Statement surface of the Jacobi spectrum of the unit Pansu sphere (CKL-JS Theorem 1.3), target T6 of
-`PLAN.md`: the definitions of the counting formulation. They are to be copied verbatim into
-`Challenge.lean` when the theorems `countBelow_eq`, `countBelow_zero`, `exists_countBelow_pos`
-(stated in `PLAN.md`) are proved.
+`PLAN.md`: the definitions of the counting formulation, copied verbatim in `Challenge.lean`
+(namespace `JacobiSpectrum`; `lake comparator` checks that they agree). Sanity checks:
+`PansuC2/Spectrum/SurfaceSanity.lean`, `PansuC2/Spectrum/MainSanity.lean`.
 
 Coordinates of CKL-JS §3–4: the regular part of the unit Pansu sphere is parametrized by
 `(u, ζ) ∈ I × S^{2n−1}`, `I = (−π/2, π/2)`, with `dσ_H = cos^{2n}u du dω` (CKL-JS Corollary 3.2); the
@@ -64,9 +64,12 @@ noncomputable def jacobiForm (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
 noncomputable def normSqX (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
   ∫ p, cos p.1 ^ (2 * n) * φ (p.1, p.2) ^ 2 ∂μ n
 
-/-- The counting function: the supremum of the dimensions of finite-dimensional spaces of test
-functions on which `Q − s‖·‖²_X` is negative definite (= number of eigenvalues `< s` of the
-Friedrichs Jacobi operator, with multiplicity). -/
+/-- The eigenvalue counting function `N(s)`: the supremum of `dim F` over finite-dimensional spaces
+`F` of test functions with `Q[φ] < s‖φ‖²_X` for `φ ∈ F ∖ 0`. By the Glazman lemma (`C_c^∞` is a form
+core of `Q`, CKL-JS Prop. 4.3), `N(s)` is the number of eigenvalues `< s` of the Friedrichs Jacobi
+operator `L`, with multiplicity (`⊤` iff the spectrum below `s` is not finitely many eigenvalues of
+finite multiplicity). So `N` gives `Spec L` (its jump points), the multiplicities (the jumps), the
+Morse index `N(0)` and the nullity `N(0⁺) − N(0)`, without unbounded operators (not in Mathlib). -/
 noncomputable def countBelow (n : ℕ) (s : ℝ) : ℕ∞ :=
   ⨆ (F : Submodule ℝ (ℝ × V n → ℝ)) (_ : FiniteDimensional ℝ F) (_ : ∀ φ ∈ F, IsTest φ)
     (_ : ∀ φ ∈ F, φ ≠ 0 → jacobiForm n φ < s * normSqX n φ), (Module.finrank ℝ F : ℕ∞)
