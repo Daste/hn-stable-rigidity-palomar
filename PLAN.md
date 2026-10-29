@@ -468,6 +468,13 @@ kernel. In the `X`-norm the classical `Lχ_m` need not converge for `n = 2` and 
 `δ^{2ϱ−3}`), which is why K3 goes through the energy norm. Estimate (believed): 0.8–1.5k lines;
 `Challenge.lean` grows by about 20 lines.
 
+**Status (2026-10-29):** proved, not yet on the statement surface: `PansuC2.Spectrum.isJacobiField_iff`
+(`PansuC2/Spectrum/Kernel.lean`; definitions in `KernelSurface.lean`; helpers `KernelAbstract`,
+`KernelEnergy`, `KernelBasis`; 1.3k lines; axioms `propext`, `Classical.choice`, `Quot.sound`).
+Deviation from the table: K2 was not needed. Weighted Parseval (`w_i = µ_i + 2n ≥ 1`) and the Gram
+convergence of the existing approximants give convergence in the form norm, which controls the
+energy norm up to the term `∫ cos^{2n−2}u φ²`, handled by dominated convergence.
+
 ## Status
 
 - **T6 done (2026-10-28)**: `JacobiSpectrum.countBelow_eq`, `countBelow_zero`,
