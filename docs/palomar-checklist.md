@@ -47,11 +47,9 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       `acknowledgements` — **CKL**, optional.
 - [ ] `review.status`, `review.reviewers` — **Dario** (was there a human check of the surface?) and
       **CKL** (if they review).
-- [ ] `automation.methods[0].prompting_notes`; whether `cost.wall_time` (≈ 20 h, from commits and
-      session logs, 2026-10-18 to 2026-10-29) should include the earlier stage (LaTeX note, the
-      earlier Lean development ported on 2026-10-18) — **Dario**.
+- [ ] `automation.methods[0].prompting_notes` — **Dario**.
 - [x] `project.*`, `msc2020` (the 6 printed codes), `sources[*].type: paper`, the CKL-JS
-      relationship (`formalizes`) and note, `status`, `automation` (other fields), `fidelity`,
+      relationship (`formalizes`) and note, `status`, `automation` (other fields; `wall_time` ≈ 40 h: ≈ 20 h from commits and session logs, doubled for the earlier Lean development, by its size), `fidelity`,
       `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),
       `acknowledgements` (tools). (2026-10-29)
 - [x] `project.license: "Apache-2.0"` matches `LICENSE`. (2026-10-29)

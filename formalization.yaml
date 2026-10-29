@@ -129,15 +129,15 @@ automation:
       framework: "Claude Code" # private-refs: ok
       tool_setup: >-
         Interactive command-line coding assistant with shell access, Lake and
-        the Lean language server; parallel subagents for independent proofs;
+        the Lean language server; occasional subagents for independent proofs;
         separate fresh review passes for the statement surface.
       cost:
-        # TODO(Dario): add the time of the earlier stage (the LaTeX note and
-        # the earlier Lean development ported on 2026-10-18), if it counts.
         wall_time: >-
-          About 20 hours of interactive sessions between 2026-10-18 and
-          2026-10-29 (one to two working days), estimated from commit
-          timestamps and session logs.
+          About 40 hours of interactive, mostly sequential sessions: about 20
+          hours between 2026-10-18 and 2026-10-29 (estimated from commit
+          timestamps and session logs) and about as much for an earlier Lean
+          development, ported into this repository on 2026-10-18 (estimated
+          from its size, about 36,000 of the 57,000 lines of Lean).
         spend_usd: "subscription-based (Claude Max)" # private-refs: ok
         hardware: "local Linux workstation for Lean builds (2 cores); model hosted by the provider"
       # TODO(Dario): representative prompting notes.
