@@ -2,7 +2,7 @@
 **CKL-RIG Lemma 4.2** for `C²` hypersurfaces (the `C²` route).
 
 The source (CKL-RIG Lemma 4.2) mollifies the chart and invokes the Codazzi contraction for C³ hypersurfaces, which rests on the
-quoted Codazzi equation q:GPV. Here the identity is proved directly in each chart: the field
+symmetrized Codazzi identity of Giovannardi–Pinamonti–Verzellesi (arXiv:2409.20359v2, Cor. 3.15; see CKL-RIG Appendix A). Here the identity is proved directly in each chart: the field
 `Y = (E_𝔖 − (H₀ − 2n)Id)Z` has the chart flux `codYFlux = c|N_H| lift Y`; when `ν̃∘φ ∈ C²` its divergence
 is `−(2n − 2) c N_T (H₀ − 2n)` (`CodazziFlux.lean`), and for `C²` hypersurfaces (`ν̃∘φ ∈ C¹` only) the
 part `colVec2 b ν̃ Z̃ ν̃ φ` of the flux is integrated by parts weakly by approximating its column field
@@ -529,7 +529,7 @@ lemma integrable_alpha_H0_test (hV : 0 < Module.finrank ℂ V) (h : Module.finra
 `Y = (E_𝔖 − (H₀ − 2n)Id)Z` satisfies `div^H_Σ Y = −(2n − 2)α(H₀ − 2n)` weakly:
 `∫_Σ ⟨Y, ∇^H_Σ ψ⟩ dσ_H = (2n − 2) ∫_Σ α(H₀ − 2n) ψ dσ_H` for every `ψ ∈ C¹_c(Σ_reg)`.
 
-The source's proof mollifies the chart and invokes the Codazzi contraction for C³ hypersurfaces (quoted q:GPV); here the identity is
+The source's proof mollifies the chart and invokes the Codazzi contraction for C³ hypersurfaces (the symmetrized Codazzi identity, arXiv:2409.20359v2, Cor. 3.15); here the identity is
 proved in chart form (`integral_codazzi_chart`) with only the column field `ν̃` approximated in `C¹`. -/
 theorem weak_codazzi (hV : 0 < Module.finrank ℂ V) (h : Module.finrank ℝ E = 𝔪)
     (hN : IsUnitNormal S c N) {ψ : V × ℝ → ℝ} (hψ : IsRegTest c N ψ) :

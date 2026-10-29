@@ -7,7 +7,7 @@ any atlas of `∂𝔅` with a partition of unity and any basis, and a smooth fie
 `{|z| < ε}`:
 * `hessF_eq_Qmodel`, `deltaV_eq_volModel`: `Hess_{2n}(U, U) = Q(φ̃)` and `δV[U] = ∫∫ cos^{2n}u φ̃`,
   where `φ̃(u, ζ) = φ_U(ι(u, ζ))` is the normal speed in the coordinates `(u, ζ)` (CKL-JS
-  CKL-JS Corollary 1.2 on `C¹_c(𝒮_reg)`, CKL-JS (3.6); proof: chart independence
+  Corollary 1.2 on `C¹_c(𝒮_reg)`, CKL-JS (3.6); proof: chart independence
   (`Var.hessF_indep`), the partition `ballPart`, the local pairing (`HPerimeterData.localPairing`,
    CKL-JS Proposition 2.9), the first variation formula, and the meridian chart densities);
 * `hessF_nonneg_of_vanishing`: if moreover `δV[U] = 0` then `Hess_{2n}(U, U) ≥ 0`

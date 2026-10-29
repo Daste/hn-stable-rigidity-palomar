@@ -1,10 +1,11 @@
-# C2lean: stable rigidity of Pansu spheres in Lean (CKL-JS, CKL-RIG)
+# hn-stable-rigidity-palomar: stable rigidity of Pansu spheres in Lean (CKL-JS, CKL-RIG)
 
 Lean 4 + Mathlib formalization, intended for submission to the
 [Palomar registry](https://palomar-registry.org/), of
 
 - W.-C. Chen, W.-T. Kao, C.-K. Lien, *The Jacobi spectrum and global second variation of Pansu
-  spheres*, arXiv:2610.03899 (**CKL-JS**);
+  spheres*, arXiv:2610.03899 (**CKL-JS**): in particular Theorem 1.3, the Jacobi spectrum of the unit
+  Pansu sphere (with multiplicities, index one, nullity 2n + 1);
 - W.-C. Chen, W.-T. Kao, C.-K. Lien, *Stable rigidity in the Heisenberg groups*, arXiv:2610.03900
   (**CKL-RIG**): for n ≥ 2, the C² boundary of a bounded nonempty open set in ℍⁿ is volume-preserving
   stable iff it is a Pansu sphere up to left translation and dilation (and iff it is stationary with
@@ -25,6 +26,8 @@ keep their own licences.
   theorem; `PansuC2/SurfaceSanity.lean` sanity checks of the surface definitions; `PansuC2/T1/` the
   bridge from the surface definitions to the chart model (Gauss–Green, perimeter and volume
   identities, diffeomorphisms, stability) and the main theorem (`PansuC2/T1/Main.lean`).
+- `PansuC2/Spectrum/Surface.lean`: the definitions of the spectral part of `Challenge.lean`
+  (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems.
 - `comparator.json`, `formalization.yaml`: Palomar metadata (`formalization.yaml` still has `TEMPLATE` values).
 - `PLAN.md`: targets, decisions, status.
 
@@ -37,11 +40,33 @@ The proof is organized in three layers:
   (`PansuC2.C2_rigidity_general`, direction stable ⇒ Pansu sphere);
 * a **bridge** (`PansuC2/T1/`) from the ordinary definitions of `Challenge.lean` (De Giorgi
   perimeter, Lebesgue volume, `C²` boundaries as sublevel sets, smooth variations) to the chart model;
-* the **converse direction** (`PansuC2/T2/`): the Pansu spheres are stable.
+* the **converse direction** (`PansuC2/T2/`): the Pansu spheres are stable;
+* the **Jacobi spectrum** (`PansuC2/Spectrum/`, target T6 of `PLAN.md`): an abstract counting lemma
+  (`Counting`), the radial Gegenbauer-type bases (`Gegenbauer`, `Radial`), the angular basis of
+  `L²(S^{2n−1})` by degree and Hopf frequency with its dimensions (`Angular*`), the product basis of
+  `X = L²(dσ_H)` (`Product*`), the eigen-relations and the approximation near the poles (`Jacobi*`),
+  and the assembly (`Main`).
 
 Informal sources: CKL-JS (arXiv:2610.03899) and CKL-RIG (arXiv:2610.03900).
 
-## Status (2026-10-21)
+## Status (2026-10-28)
+
+* **Jacobi spectrum, advertised and proved** (namespace `JacobiSpectrum`; `Challenge.lean` ↔
+  `Solution.lean`, comparator passes): **CKL-JS Theorem 1.3**, in the counting formulation.
+  * `countBelow_eq`: for `n ≥ 2` and every `s`, the number of eigenvalues `< s` (with multiplicity) of
+    the Friedrichs Jacobi operator of the unit Pansu sphere equals
+    `#{(d, m, k, ℓ) : m ≤ d, d − m even, ℓ < M_{d,m}, (ϱ_{d,m} + k)² − n² < s}`;
+  * `countBelow_zero` (Morse index one) and `exists_countBelow_pos` (nullity `2n + 1`).
+
+  The operator is encoded by its counting function `countBelow n s`, the supremum of the dimensions
+  of spaces of test functions in `C_c^∞(I × S^{2n−1})` on which `Q − s‖·‖²_X` is negative definite
+  (`Q` = CKL-JS (3.6), `X = L²(cos^{2n}u du dω)`). By the Glazman lemma (quoted, not formalized) and
+  CKL-JS Proposition 4.3 (`C_c^∞` is a form core), this is the number of eigenvalues `< s`; so
+  `countBelow_eq` says that the Friedrichs operator has compact resolvent, spectrum
+  `{(ϱ_{d,m} + k)² − n²}`, and the multiplicities (6.3). Design and checks:
+  `docs/statement-review.md` §2. Not formalized: the identification of the kernel with the normal
+  speeds of the Heisenberg translations, and CKL-JS Corollary 1.2 (`B_{2n} = Q`) on the surface (the
+  development proves it for fields vanishing near the poles, `MB.hessF_eq_Qmodel`).
 
 * **Advertised and proved** (`Challenge.lean` ↔ `Solution.lean`; `./scripts/verify-comparator.sh`:
   Lean kernel, nanoda and con-ron accept, "Your solution is okay!"; axioms `propext`,
@@ -250,7 +275,7 @@ Informal sources: CKL-JS (arXiv:2610.03899) and CKL-RIG (arXiv:2610.03900).
 
 ## How this formalization was made
 
-The formalization was produced with Claude Opus 5.5 (Anthropic) in two stages. First, a single
+The formalization was produced with Claude Opus 5.5 (Anthropic) in two stages. First, a single <!-- private-refs: ok -->
 detailed LaTeX note working out the arguments of CKL-JS and CKL-RIG was written with the model, with
 editorial guidance by Dario Sterzi. Then the Lean development was autoformalized from that note. The
 note is not part of this repository; the docstrings cite the preprints CKL-JS and CKL-RIG directly.

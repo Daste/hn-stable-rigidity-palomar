@@ -387,7 +387,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
   [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure]
 
 /-- **Stability inequality of the unit Pansu sphere in the coordinates `(u, ζ)`** (CKL-JS
-CKL-JS Corollary 1.4 for `φ ∈ C¹(ℝ × V)`, `n = dim_ℂ V ≥ 2`): if `∫ φ dσ_H = 0`, i.e.
+Corollary 1.4 for `φ ∈ C¹(ℝ × V)`, `n = dim_ℂ V ≥ 2`): if `∫ φ dσ_H = 0`, i.e.
 `∫_I ∫_S cos^{2n}u φ dω du = 0`, then
 `Q(φ) = ∫_I ∫_S [cos^{2n}u (∂_uφ)² + cos^{2n−2}u (|∇_bφ|² − (2n−2)φ²)] dω du ≥ 0`. -/
 theorem pansu_model_stability (hn : 2 ≤ Module.finrank ℂ V) {φ : ℝ → V → ℝ}

@@ -20,6 +20,8 @@ needs, with a Challenge surface a referee would accept as a faithful statement.
 - **T3** stable ⇔ stationary with index one.
 - **T4** single-field criterion (CKL-RIG).
 - **T5** (optional) isoperimetric corollary for regions with C² boundary.
+- **T6** Jacobi spectrum of the unit Pansu sphere (CKL-JS Theorem 1.3), with multiplicities; see
+  "T6 plan" below and `docs/statement-review.md` §2.
 
 ## T0 design: the Challenge surface for CKL-RIG Theorem 1.1 ("Stability rigidity")
 
@@ -328,7 +330,41 @@ A0, assembly. The highest remaining risk is R4b (identification of the chart sec
 * Done (2026-10-21): `stable_iff_pansu`, via the separation statement `∂Ω = a·δ_r𝒮 ⇒ Ω = a·δ_r𝔅`
   (`PansuC2/T2/Separation.lean`: star-shapedness of `𝔅`, `cl 𝔅` and a ray argument; ~150 lines).
 
+## T6 plan: the Jacobi spectrum of the unit Pansu sphere (written 2026-10-28)
+
+Target statements (definitions in `PansuC2/Spectrum/Surface.lean`, namespace `JacobiSpectrum`;
+design and its justification in `docs/statement-review.md` §2):
+
+```lean
+theorem countBelow_eq (hn : 2 ≤ n) (s : ℝ) :
+    countBelow n s = {q : ℕ × ℕ × ℕ × ℕ | IsIndex n q ∧ eig n q.1 q.2.1 q.2.2.1 < s}.encard
+theorem countBelow_zero (hn : 2 ≤ n) : countBelow n 0 = 1                          -- index one
+theorem exists_countBelow_pos (hn : 2 ≤ n) : ∃ ε > 0, countBelow n ε = 2 * n + 2     -- nullity 2n+1
+```
+
+Later, optional: the kernel (`c tan u + ⟨v, ζ⟩` are weak null solutions and are the normal speeds of
+the Heisenberg translations), and the link `B_{2n} = Q` to the second variation of `𝒮` (CKL-JS
+Corollary 1.2) on the surface.
+
+Steps (`X = L²(I × S^{2n−1}, cos^{2n}u du dω)`, test functions `T` as in `IsTest`, `L` the classical
+Jacobi expression on `T`):
+
+| step | content |
+|---|---|
+| S0 | **abstract counting lemma** (Hilbert space, no geometry): eigenbasis `e_i` of `X` with `⟪e_i, Aφ⟫ = µ_i⟪e_i, jφ⟫` on `T`, `{µ_i < s}` finite, `e_i` approximable by elements of `T` (Gram matrices of `j` and of `Q`) ⇒ sup of dims of negative-definite subspaces of `T` = `#{µ_i < s}` |
+| S1 | **radial basis**: orthogonal polynomials for `(1−x²)^{ϱ−1/2}` on `(−1,1)` solving `(1−x²)v'' − (2ϱ+1)xv' = −k(k+2ϱ)v`, complete (triangular symmetric operator on polynomials + Weierstrass, as in `CRSpectral`) |
+| S2 | **angular basis**: `L²(S^{2n−1})` = ⊕ `H_{d,m}`, `−Δ_b = Λ_{d,m}` on `H_{d,m}`, `dim H_{d,m} = M_{d,m}` (from `CRPoly`, `CRSpectral`; Fischer decomposition for the dimensions) |
+| S3 | **product basis**: `φ_{d,m,k,ℓ}` complete orthogonal in `X` |
+| S4 | **eigen-relations and approximation**: `Q(φ_{d,m,k,ℓ}, ψ) = µ⟨φ_{d,m,k,ℓ}, ψ⟩_X` for test `ψ` (integration by parts, `integral_crE_eq`); `Q[ψ] = ⟨ψ, Lψ⟩_X` on `T`; approximation of `φ_{d,m,k,ℓ}` by test functions (pole cut-offs, Hardy) |
+| S5 | assembly: `countBelow_eq`; counting of the index set at `s = 0` and `s = ε` |
+
 ## Status
+
+- **T6 done (2026-10-28)**: `JacobiSpectrum.countBelow_eq`, `countBelow_zero`,
+  `exists_countBelow_pos` advertised and proved (`PansuC2/Spectrum/`, ~5.2k lines; comparator passes).
+  S4b used a cut-off of the eigenfunction (equal to 1 on the support of the test function) instead
+  of integrating by parts against the singular radial factor; S4c used dominated convergence with a
+  constant dominant instead of explicit rates.
 
 - Repository created from the Palomar template; package renamed `PansuC2`.
 - T0 design written (above); option A (De Giorgi perimeter) chosen.

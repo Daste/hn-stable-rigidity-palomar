@@ -61,3 +61,18 @@ theorem stable_iff_pansu {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsO
   PansuC2.Sep.stable_iff_pansu hn hΩ hb hne hC2
 
 end StableRigidity
+
+namespace JacobiSpectrum
+
+theorem countBelow_eq {n : ℕ} (hn : 2 ≤ n) (s : ℝ) :
+    countBelow n s = {q : ℕ × ℕ × ℕ × ℕ | IsIndex n q ∧ eig n q.1 q.2.1 q.2.2.1 < s}.encard :=
+  PansuC2.Spectrum.countBelow_eq hn s
+
+theorem countBelow_zero {n : ℕ} (hn : 2 ≤ n) : countBelow n 0 = 1 :=
+  PansuC2.Spectrum.countBelow_zero hn
+
+theorem exists_countBelow_pos {n : ℕ} (hn : 2 ≤ n) :
+    ∃ ε > 0, ∀ δ ∈ Set.Ioc 0 ε, countBelow n δ = 2 * n + 2 :=
+  PansuC2.Spectrum.exists_countBelow_pos hn
+
+end JacobiSpectrum

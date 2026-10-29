@@ -72,7 +72,7 @@ non-differentiable `f`) from satisfying the condition vacuously. For the sets of
 are automatic, and this is proved in Lean: by `isVolumePreservingStable_iff` (proof
 `PansuC2.MB.isVolumePreservingStable_iff`), for `n ≥ 2` and a
 bounded open `Ω` with `C²` boundary, `IsVolumePreservingStable Ω` is equivalent to `P'(0) = 0` and
-`P''(0) ≥ 0` along every volume-preserving variation (the regularity part of CKL-JS
+`P''(0) ≥ 0` along every volume-preserving variation (the regularity part of
 CKL-JS Theorem 1.1 / CKL-JS Proposition 2.6 for smooth families). -/
 def IsVolumePreservingStable (Ω : Set (Heis n)) : Prop :=
   ∀ Ψ, IsVolumePreservingVariation Ω Ψ →

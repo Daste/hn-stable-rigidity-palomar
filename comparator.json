@@ -8,7 +8,10 @@
     "StableRigidity.pansu_stable",
     "StableRigidity.isVolumePreservingStable_iff",
     "StableRigidity.eq_transDil_pansuBall_of_frontier",
-    "StableRigidity.stable_iff_pansu"
+    "StableRigidity.stable_iff_pansu",
+    "JacobiSpectrum.countBelow_eq",
+    "JacobiSpectrum.countBelow_zero",
+    "JacobiSpectrum.exists_countBelow_pos"
   ],
   "definition_names": [
     "StableRigidity.Heis",
@@ -25,7 +28,24 @@
     "StableRigidity.IsVolumePreservingStable",
     "StableRigidity.pansuProfile",
     "StableRigidity.pansuBall",
-    "StableRigidity.pansuSphere"
+    "StableRigidity.pansuSphere",
+    "JacobiSpectrum.V",
+    "JacobiSpectrum.I",
+    "JacobiSpectrum.Sph",
+    "JacobiSpectrum.sphereMeasure",
+    "JacobiSpectrum.μ",
+    "JacobiSpectrum.IsTest",
+    "JacobiSpectrum.du",
+    "JacobiSpectrum.ξ",
+    "JacobiSpectrum.gradbNorm",
+    "JacobiSpectrum.jacobiForm",
+    "JacobiSpectrum.normSqX",
+    "JacobiSpectrum.countBelow",
+    "JacobiSpectrum.bigΛ",
+    "JacobiSpectrum.ϱ",
+    "JacobiSpectrum.eig",
+    "JacobiSpectrum.mult",
+    "JacobiSpectrum.IsIndex"
   ],
   "permitted_axioms": [
     "propext",

@@ -29,6 +29,11 @@ are automatic for bounded open sets with `C²` boundary), `eq_transDil_pansuBall
 
 Not formalized: the equivalence (ii) ⇔ (iii) (stationary with index one), and the mean-curvature
 part `H_Σ = h` of the addendum.
+
+**Jacobi spectrum** (namespace `JacobiSpectrum`; CKL-JS Theorem 1.3): `countBelow_eq` (spectrum of
+the Friedrichs Jacobi operator of the unit Pansu sphere with multiplicities, through its counting
+function, see `countBelow`), `countBelow_zero` (index one), `exists_countBelow_pos` (nullity
+`2n + 1`). Not formalized: the kernel as normal speeds of translations, and CKL-JS Corollary 1.2.
 -/
 
 open MeasureTheory Set Filter Topology
@@ -93,7 +98,7 @@ The differentiability conjuncts prevent Mathlib's junk value `deriv f 0 = 0` (fo
 non-differentiable `f`) from satisfying the condition vacuously. For the sets of the source they
 are automatic, and this is proved in Lean: by `isVolumePreservingStable_iff`, for `n ≥ 2` and a
 bounded open `Ω` with `C²` boundary, `IsVolumePreservingStable Ω` is equivalent to `P'(0) = 0` and
-`P''(0) ≥ 0` along every volume-preserving variation (the regularity part of CKL-JS
+`P''(0) ≥ 0` along every volume-preserving variation (the regularity part of
 CKL-JS Theorem 1.1 / CKL-JS Proposition 2.6 for smooth families). -/
 def IsVolumePreservingStable (Ω : Set (Heis n)) : Prop :=
   ∀ Ψ, IsVolumePreservingVariation Ω Ψ →
@@ -125,7 +130,7 @@ volume), then `Σ` is a left translate of a Heisenberg dilation of the unit Pans
 
 Not formalized: the addendum of the theorem ("`H_Σ = h > 0` on `Σ*` and the sphere has radius
 `2n/h`"), which involves the horizontal mean curvature, not defined here. The radius is stated without
-mean curvature in `stable_rigidity_radius`, through `h = (2n+1) P_H(Σ)/((2n+2)|Ω|)` of CKL-RIG
+mean curvature in `stable_rigidity_radius`, through `h = (2n+1) P_H(Σ)/((2n+2)|Ω|)` of
 CKL-RIG Lemma 3.1. -/
 theorem stable_rigidity {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (hC2 : HasC2Boundary Ω)
@@ -199,3 +204,97 @@ theorem stable_iff_pansu {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsO
   sorry
 
 end StableRigidity
+
+namespace JacobiSpectrum
+open Real
+
+/-- `ℂⁿ`. -/
+abbrev V (n : ℕ) : Type := EuclideanSpace ℂ (Fin n)
+
+/-- The meridian interval `I = (−π/2, π/2)`. -/
+def I : Set ℝ := Ioo (-(π / 2)) (π / 2)
+
+/-- The unit sphere `S^{2n−1} ⊂ ℂⁿ`. -/
+abbrev Sph (n : ℕ) : Type := Metric.sphere (0 : V n) 1
+
+/-- The round measure `dω` on `S^{2n−1}` (surface measure, `toSphere` of Lebesgue measure; the
+counting function does not depend on the normalization). -/
+noncomputable def sphereMeasure (n : ℕ) : Measure (Sph n) := (volume : Measure (V n)).toSphere
+
+/-- `du dω` on `I × S^{2n−1}`. -/
+noncomputable def μ (n : ℕ) : Measure (ℝ × Sph n) := (volume.restrict I).prod (sphereMeasure n)
+
+variable {n : ℕ}
+
+/-- Test functions: smooth on `ℝ × ℂⁿ` and vanishing for `|u| ≥ a`, some `a < π/2`. Their
+restrictions to `I × S^{2n−1}` are exactly `C_c^∞(I × S^{2n−1})`. -/
+def IsTest (φ : ℝ × V n → ℝ) : Prop :=
+  ContDiff ℝ ∞ φ ∧ ∃ a < π / 2, ∀ u ζ, a ≤ |u| → φ (u, ζ) = 0
+
+/-- `∂_u φ`. -/
+noncomputable def du (φ : ℝ × V n → ℝ) (p : ℝ × V n) : ℝ := fderiv ℝ φ p (1, 0)
+
+/-- The contact distribution `ξ_ζ = {w : ⟨w, ζ⟩_ℂ = 0}` of `S^{2n−1}` at `ζ`, as a real subspace. -/
+noncomputable def ξ (ζ : V n) : Submodule ℝ (V n) := ((ℂ ∙ ζ)ᗮ).restrictScalars ℝ
+
+/-- `|∇_b φ|` at `(u, ζ)`: the norm of the derivative of `φ(u, ·)` on `ξ_ζ`. -/
+noncomputable def gradbNorm (φ : ℝ × V n → ℝ) (p : ℝ × V n) : ℝ :=
+  ‖(fderiv ℝ φ p).comp ((ContinuousLinearMap.inr ℝ ℝ (V n)).comp (ξ p.2).subtypeL)‖
+
+/-- The Jacobi form CKL-JS (3.6), `Q[φ] = ∫∫ cos^{2n}u (∂_uφ)² + cos^{2n−2}u (|∇_bφ|² − (2n−2)φ²)`. -/
+noncomputable def jacobiForm (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
+  ∫ p, cos p.1 ^ (2 * n) * du φ (p.1, p.2) ^ 2 +
+    cos p.1 ^ (2 * n - 2) * (gradbNorm φ (p.1, p.2) ^ 2 - (2 * n - 2) * φ (p.1, p.2) ^ 2) ∂μ n
+
+/-- `‖φ‖²_X = ∫ φ² dσ_H`. -/
+noncomputable def normSqX (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
+  ∫ p, cos p.1 ^ (2 * n) * φ (p.1, p.2) ^ 2 ∂μ n
+
+/-- The counting function: the supremum of the dimensions of finite-dimensional spaces of test
+functions on which `Q − s‖·‖²_X` is negative definite (= number of eigenvalues `< s` of the
+Friedrichs Jacobi operator, with multiplicity). -/
+noncomputable def countBelow (n : ℕ) (s : ℝ) : ℕ∞ :=
+  ⨆ (F : Submodule ℝ (ℝ × V n → ℝ)) (_ : FiniteDimensional ℝ F) (_ : ∀ φ ∈ F, IsTest φ)
+    (_ : ∀ φ ∈ F, φ ≠ 0 → jacobiForm n φ < s * normSqX n φ), (Module.finrank ℝ F : ℕ∞)
+
+/-- `Λ_{d,m} = d(d + 2n − 2) − m²`. -/
+def bigΛ (n d m : ℕ) : ℝ := d * (d + 2 * n - 2) - m ^ 2
+
+/-- `ϱ(Λ) = (1 + √(1 + 4((n − 1)(n − 2) + Λ)))/2`. -/
+noncomputable def ϱ (n : ℕ) (L : ℝ) : ℝ := (1 + √(1 + 4 * ((n - 1) * (n - 2) + L))) / 2
+
+/-- `µ_{d,m,k} = (ϱ_{d,m} + k)² − n²`. -/
+noncomputable def eig (n d m k : ℕ) : ℝ := (ϱ n (bigΛ n d m) + k) ^ 2 - n ^ 2
+
+/-- `M_{d,m} = dim_ℝ H_{d,m}` (CKL-JS Proposition 4.2), `a = (d+m)/2`, `b = (d−m)/2`. -/
+def mult (n d m : ℕ) : ℕ :=
+  let a := (d + m) / 2
+  let b := (d - m) / 2
+  (if m = 0 then 1 else 2) *
+    (Nat.choose (n + a - 1) a * Nat.choose (n + b - 1) b -
+      if a = 0 ∨ b = 0 then 0 else Nat.choose (n + a - 2) (a - 1) * Nat.choose (n + b - 2) (b - 1))
+
+/-- The index set of the eigenbasis `φ_{d,m,k,ℓ}`: `0 ≤ m ≤ d`, `d − m` even, `ℓ < M_{d,m}`. -/
+def IsIndex (n : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
+  q.2.1 ≤ q.1 ∧ Even (q.1 - q.2.1) ∧ q.2.2.2 < mult n q.1 q.2.1
+
+/-- **Jacobi spectrum of the unit Pansu sphere** (CKL-JS Theorem 1.3, with the multiplicities (6.3)).
+For `n ≥ 2` and `s ∈ ℝ`, the number of eigenvalues `< s` (with multiplicity) of the Friedrichs Jacobi
+operator `L` is the number of `(d, m, k, ℓ)` with `m ≤ d`, `d − m` even, `ℓ < M_{d,m}`,
+`(ϱ_{d,m} + k)² − n² < s`. Equivalently (Glazman lemma; `C_c^∞` is a form core, CKL-JS Prop. 4.3):
+`L` has compact resolvent and `Spec(L) = {(ϱ_{d,m} + k)² − n²}`, the eigenvalue `µ` having
+multiplicity `Σ_{µ_{d,m,k} = µ} M_{d,m}`. -/
+theorem countBelow_eq {n : ℕ} (hn : 2 ≤ n) (s : ℝ) :
+    countBelow n s = {q : ℕ × ℕ × ℕ × ℕ | IsIndex n q ∧ eig n q.1 q.2.1 q.2.2.1 < s}.encard := by
+  sorry
+
+/-- **Morse index one** (CKL-JS Theorem 1.3): for `n ≥ 2` exactly one negative eigenvalue. -/
+theorem countBelow_zero {n : ℕ} (hn : 2 ≤ n) : countBelow n 0 = 1 := by
+  sorry
+
+/-- **Nullity `2n + 1`** (CKL-JS Theorem 1.3): for `n ≥ 2`, `N(δ) = 1 + (2n + 1)` for all small `δ > 0`. -/
+theorem exists_countBelow_pos {n : ℕ} (hn : 2 ≤ n) :
+    ∃ ε > 0, ∀ δ ∈ Set.Ioc 0 ε, countBelow n δ = 2 * n + 2 := by
+  sorry
+
+end JacobiSpectrum

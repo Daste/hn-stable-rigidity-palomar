@@ -1,6 +1,6 @@
 /-
 T2, step R3: **the radial (constant angular sector) part of the stability inequality of the Pansu
-sphere** (CKL-JS, CKL-JS Corollary 1.4 restricted to the sector `(d,m) = (0,0)` of
+sphere** (CKL-JS Corollary 1.4 restricted to the sector `(d,m) = (0,0)` of
 CKL-JS Proposition 6.1, with the dilation pairing CKL-JS (5.7)).
 
 In the meridian coordinate `u ∈ I = (−π/2, π/2)` of the unit Pansu sphere (`dσ_H = cos^{2n}u du dω`,
