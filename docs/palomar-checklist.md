@@ -36,46 +36,24 @@ mechanical and need the people named.
 
 ## 3. `formalization.yaml`
 
-The validator reports every value matching `TEMPLATE` or `TEMPLATE: …`. At 2026-10-29 there are
-**30** such values:
+Filled on 2026-10-29. The file validates against `schema/v0.4.schema.json` (Python `jsonschema`)
+except for the two `author_endorsement` placeholders. `TODO(CKL)` and `TODO(Dario)` comments in the
+file mark what is left; those values stay `TEMPLATE` so that the validator keeps reporting them.
 
-- [ ] `project.name`, `project.description`
-- [ ] `project.authors[0]`, `project.responsible_maintainers[0]` — **decision, agreed with
-      Chen–Kao–Lien**: Dario Sterzi is author and responsible maintainer of this formalization of
-      CKL-JS and CKL-RIG. Palomar reserves both fields for humans; AI contributions go in
-      `automation`, not here.
-- [ ] `classification.arxiv[0]`, `classification.msc2020[0]` (1–2 arXiv codes, 1–8 MSC2020 codes).
-      Printed MSC2020: CKL-RIG "Primary 53C17, 53C24; Secondary 49Q10, 53C42", CKL-JS "Primary
-      53C17, 49Q10; Secondary 35P15, 32V20" (union: 6 codes, within the limit of 8). arXiv
-      categories still to choose (math.DG, and math.MG or math.SP?).
-- [ ] `sources[0].author_endorsement`, `sources[1].author_endorsement` — **decision** with
-      Chen–Kao–Lien (one of participated, endorsed, no-response, not-contacted, declined, n/a, other).
-- [ ] `related_formalizations[0].{id, relationship, note}`: remove the field or set `[]` if none.
-      (Other formalizations of the same series of preprints may count as related once public.)
-- [ ] `status.scope`
-- [ ] `status.sorry_count` (`0`), `status.sorry_in_definitions` (`0`), `status.axioms` (`[]`), as
-      unquoted values.
-- [ ] `automation.methods[0].{method, models[0], framework, tool_setup, cost.wall_time,
-      cost.spend_usd, cost.hardware, prompting_notes}`, `automation.spend_usd`, `automation.notes`
-      (8 + 2 values): "record each material automated method and model role honestly"; `method` takes
-      one of the five values listed in the template comment.
-- [ ] `fidelity.divergences` (from the README "Deviations" and `docs/statement-review.md`).
-- [ ] `review.status`, `review.reviewers[0]`, `review.notes` (the statement reviews in
-      `docs/statement-review.md`).
-- [ ] `acknowledgements`.
-
-Other items in the file:
-
-- [ ] `sources[*].type`: currently `"article (preprint)"`; to be `paper` (Dario's requirement; the
-      v0.4 schema itself only asks for a free-text string).
-- [ ] `sources[1]` (CKL-JS): `relationship: adapts` and its `note` predate the spectral part; CKL-JS
-      Theorem 1.3 is now formalized (`formalizes`), Corollary 1.4 adapted, Corollary 1.2 not
-      formalized. Update both.
-- [ ] `alignment`: add the four `JacobiSpectrum` theorems (`countBelow_eq`, `countBelow_zero`,
-      `exists_countBelow_pos`, `isJacobiField_iff`, with the counting-function reading, the
-      operator-free kernel and their quoted inputs);
-      `alignment.namespace` is a single string (`StableRigidity`) while the surface has two
-      namespaces (the schema leaves `alignment` free-form).
+- [ ] `sources[0].author_endorsement`, `sources[1].author_endorsement` — **CKL**.
+- [ ] `classification.arxiv`: `math.DG` entered; primary category and a possible second one to
+      confirm — **CKL**.
+- [ ] `sources[*].contributors`, `related_formalizations` (now `[]`), people in
+      `acknowledgements` — **CKL**, optional.
+- [ ] `review.status`, `review.reviewers` — **Dario** (was there a human check of the surface?) and
+      **CKL** (if they review).
+- [ ] `automation.methods[0].prompting_notes`; whether `cost.wall_time` (≈ 20 h, from commits and
+      session logs, 2026-10-18 to 2026-10-29) should include the earlier stage (LaTeX note, the
+      earlier Lean development ported on 2026-10-18) — **Dario**.
+- [x] `project.*`, `msc2020` (the 6 printed codes), `sources[*].type: paper`, the CKL-JS
+      relationship (`formalizes`) and note, `status`, `automation` (other fields), `fidelity`,
+      `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),
+      `acknowledgements` (tools). (2026-10-29)
 - [x] `project.license: "Apache-2.0"` matches `LICENSE`. (2026-10-29)
 - [ ] `ruby scripts/validate-formalization.rb` reports no sentinel: Ruby is not installed on the
       working machine; never run.

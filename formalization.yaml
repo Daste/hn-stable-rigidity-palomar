@@ -4,67 +4,60 @@
 # lists described as required must remain nonempty.
 version: "v0.4"
 
+# TODO markers: "TODO(CKL)" are for W.-C. Chen, W.-T. Kao and C.-K. Lien to
+# fill in; "TODO(Dario)" are for the formalizer. Their values are left as
+# TEMPLATE on purpose, so that the validator keeps reporting them.
+
 project:
-  name: "TEMPLATE: name of the formalization"
+  name: "Stable rigidity and Jacobi spectrum of Pansu spheres in the Heisenberg groups"
   description: >-
-    TEMPLATE: concise public account of the mathematical content and principal
-    results of the formalization
+    Lean 4 + Mathlib formalization of two preprints of Chen, Kao and Lien on
+    the Heisenberg group H^n, n >= 2. From CKL-RIG (arXiv:2610.03900): the
+    boundary of a bounded nonempty open set with C2 boundary is
+    volume-preserving stable for the horizontal perimeter if and only if it
+    is a left translate of a Heisenberg dilate of the unit Pansu sphere, with
+    the radius 2n/h. From CKL-JS (arXiv:2610.03899): the Jacobi spectrum of
+    the unit Pansu sphere with multiplicities, in a counting formulation
+    (Morse index one, nullity 2n+1), and the identification of the kernel
+    with the normal speeds of the infinitesimal Heisenberg translations.
   # Required nonempty list of name strings or mappings with a nonempty name.
+  # Agreed with Chen-Kao-Lien: Dario Sterzi is author and responsible
+  # maintainer of this formalization; the source papers keep their authors in
+  # sources[*].authors.
   authors:
-    - "TEMPLATE: formalizer name"
+    - "Dario Sterzi"
   # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
   license: "Apache-2.0"
   # Required nonempty list of name strings or mappings with a nonempty name.
-  # For a thin wrapper, name people responsible for this submitted wrapper;
-  # submission authorization separately covers the underlying formalization.
   responsible_maintainers:
-    - "TEMPLATE: person responsible for this formalization"
-
-# Omit repository for an ordinary project: Palomar treats this submitted
-# repository as the substantive proof development. If this repository is only
-# a thin Comparator wrapper, uncomment and pin the actual formalization in this
-# exact shape:
-# repository:
-#   substantive_formalization:
-#     id: "TEMPLATE: owner/repository or https://github.com/owner/repository"
-#     revision: "TEMPLATE: full 40-character lowercase commit SHA"
+    - "Dario Sterzi"
 
 classification:
   # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
   # MSC 2020 identifiers such as 03B35.
-  arxiv: ["TEMPLATE: official arXiv identifier such as math.LO"]
-  msc2020: ["TEMPLATE: five-character MSC 2020 identifier such as 03B35"]
+  # TODO(CKL): confirm the arXiv categories (the primary category of both
+  # preprints, and whether a second one such as math.SP or math.AP fits).
+  arxiv: ["math.DG"]
+  # Union of the codes printed in the two preprints: CKL-RIG "Primary 53C17,
+  # 53C24; Secondary 49Q10, 53C42", CKL-JS "Primary 53C17, 49Q10; Secondary
+  # 35P15, 32V20".
+  msc2020: ["53C17", "53C24", "49Q10", "53C42", "35P15", "32V20"]
 
 sources:
   # Sources must be nonempty. Every source needs a title and relationship; the
   # relationship must be exactly formalizes, adapts, independently-proves,
   # background, or other.
-  # Choose one result origin:
-  # - For a theorem first presented by this formalization, set one source to
-  #   type: original-proof and relationship: other. All additional source
-  #   relationships must be background or other.
-  # - Otherwise, omit type: original-proof and give at least one source a
-  #   formalizes, adapts, or independently-proves relationship. A new proof of
-  #   a known published result is source-based and uses independently-proves.
-  # Type, authors, contributors, id, location, note, license, and
-  # author_endorsement are optional; remove them when genuinely inapplicable.
   # Authors are bibliographic authors. Contributors record other source roles,
   # with one name and free-form role such as editor or problem-proposer.
-  # Type is a concise free-text
-  # description such as article, paper, book, formalization, web post, folklore,
-  # conversation, or other. The exact value original-proof is reserved for the
-  # result-origin declaration described above.
-  # Original-result example:
-  # - title: "TEMPLATE: describe the result first presented here"
-  #   type: original-proof
-  #   relationship: other
+  # TODO(CKL): add `contributors` to either source if you want other roles
+  # recorded (otherwise leave the field out).
   - title: "Stable Rigidity in the Heisenberg Groups"
     authors:
       - "Wei-Chun Chen"
       - "Wei-Ting Kao"
       - "Chun-Kai Lien"
     id: "arXiv:2610.03900v1"
-    type: "article (preprint)"
+    type: "paper"
     location: "https://arxiv.org/abs/2610.03900v1"
     relationship: "formalizes"
     note: >-
@@ -72,6 +65,8 @@ sources:
       radius of its addendum; (ii) <=> (iii) and the mean-curvature part of the
       addendum are not formalized. Cited as CKL-RIG in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
+    # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
+    # declined, n/a, other.
     author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
   - title: "The Jacobi Spectrum and Global Second Variation of Pansu Spheres"
     authors:
@@ -79,63 +74,123 @@ sources:
       - "Wei-Ting Kao"
       - "Chun-Kai Lien"
     id: "arXiv:2610.03899v1"
-    type: "article (preprint)"
+    type: "paper"
     location: "https://arxiv.org/abs/2610.03899v1"
-    relationship: "adapts"
+    relationship: "formalizes"
     note: >-
-      Corollary 1.4 (stability of Pansu spheres), used by CKL-RIG Theorem 1.1
-      (i) => (ii), and the regularity part of Theorem 1.1 / Proposition 2.6
-      (differentiation of horizontal perimeter). Corollary 1.4 is proved by a
+      Theorem 1.3 (Jacobi spectrum of the unit Pansu sphere) is formalized in
+      a counting formulation: for every s, the largest dimension of a space of
+      test functions on which the Jacobi form is below s times the X-norm
+      equals the number of listed eigenvalues below s, with multiplicities;
+      this encodes the spectrum, the multiplicities, index one and nullity
+      2n+1 (via the Glazman lemma and Proposition 4.3, quoted, not
+      formalized). The kernel is identified as the normal speeds of the
+      Heisenberg translations, without operators (via Proposition 4.3).
+      Corollary 1.4 (stability of Pansu spheres) is adapted: proved by a
       different route (slice decomposition of the Jacobi form (3.6), a CR
       Poincare inequality equivalent to the eigenvalue bound of Proposition
       4.2, and a radial Poincare inequality with the dilation pairing (5.7)),
-      not through the Friedrichs form and the full spectrum of Theorem 1.3.
-      Cited as CKL-JS in the Lean sources.
+      not through Theorem 1.3. The regularity part of Theorem 1.1 /
+      Proposition 2.6 is formalized for jointly smooth families. Corollary 1.2
+      (the Jacobi form is the second variation of P_H - 2nV) is not
+      formalized. Cited as CKL-JS in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
+    # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
+    # declined, n/a, other.
     author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
 
-related_formalizations:
-  # Remove this field or use [] when none are known.
-  - id: "TEMPLATE: stable URL or identifier for earlier formalization"
-    relationship: "TEMPLATE: builds-on, adapts, independent, supersedes, or other"
-    note: "TEMPLATE: explain the relationship"
+# None public at submission time. TODO(CKL): add the formalizations of the
+# other preprints of the series here once they are public (relationship:
+# independent or other).
+related_formalizations: []
 
 status:
   scope: >-
-    TEMPLATE: state exactly what is and is not formalized, including any weaker
-    theorem, changed hypotheses, or omitted material.
+    Formalized and proved (n >= 2): CKL-RIG Theorem 1.1 (i) <=> (ii) for
+    bounded nonempty open sets with C2 boundary in H^n, with the radius 2n/h
+    of its addendum stated through the multiplier h of CKL-RIG Lemma 3.1;
+    CKL-JS Theorem 1.3 in a counting formulation (spectrum with
+    multiplicities, index one, nullity 2n+1) and the identification of the
+    kernel; the automatic differentiability of perimeter and volume along
+    smooth variations (CKL-JS Theorem 1.1 (i), Proposition 2.6). Not
+    formalized: CKL-RIG Theorem 1.1 (iii) (stationary with index one), the
+    identity H = h > 0 of its addendum, CKL-JS Corollary 1.2, and the
+    operator-theoretic inputs of the counting formulation (Glazman lemma,
+    CKL-JS Proposition 4.3), which are quoted.
   # Count the proof development, excluding Challenge.lean's deliberate sorry.
-  # Replace each count with an unquoted nonnegative integer, for example 0.
-  sorry_count: "TEMPLATE: unquoted nonnegative integer"
-  sorry_in_definitions: "TEMPLATE: unquoted nonnegative integer"
-  axioms: ["TEMPLATE: declaration names, or replace this list with []"]
-  # status.main_results is optional. Add it only when a short curated
-  # project-level list is useful; it need not mirror Comparator declarations.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
 
 automation:
   methods:
-    - method: "TEMPLATE: manual, copilot, agent, autonomous, or other"
-      models: ["TEMPLATE: model names, or replace this list with []"]
-      framework: "TEMPLATE: framework name, or n/a"
-      tool_setup: "TEMPLATE: exact detail, such as AI-assisted, editors, tactics, agents, or other tools used"
+    - method: "agent" # private-refs: ok
+      models: ["Claude Opus 5.5 (Anthropic)"] # private-refs: ok
+      framework: "Claude Code" # private-refs: ok
+      tool_setup: >-
+        Interactive command-line coding assistant with shell access, Lake and
+        the Lean language server; parallel subagents for independent proofs;
+        separate fresh review passes for the statement surface.
       cost:
-        wall_time: "TEMPLATE: approximate elapsed effort"
-        spend_usd: "TEMPLATE: amount, subscription-based, or not tracked"
-        hardware: "TEMPLATE: local machine, API-only, or other"
+        # TODO(Dario): add the time of the earlier stage (the LaTeX note and
+        # the earlier Lean development ported on 2026-10-18), if it counts.
+        wall_time: >-
+          About 20 hours of interactive sessions between 2026-10-18 and
+          2026-10-29 (one to two working days), estimated from commit
+          timestamps and session logs.
+        spend_usd: "subscription-based (Claude Max)" # private-refs: ok
+        hardware: "local Linux workstation for Lean builds (2 cores); model hosted by the provider"
+      # TODO(Dario): representative prompting notes.
       prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
-  spend_usd: "TEMPLATE: total amount, subscription-based, or not tracked"
-  notes: "TEMPLATE: describe the overall human and automation workflow"
+  spend_usd: "subscription-based (Claude Max)" # private-refs: ok
+  notes: >-
+    Two stages. First, a detailed LaTeX note working out the arguments of
+    CKL-JS and CKL-RIG was written with the model, with editorial guidance by
+    Dario Sterzi. Then the Lean development was produced from that note by the
+    model, with Dario Sterzi choosing the targets, the statement surface and
+    the formulation of the results; the statement surface was checked by
+    separate review passes (docs/statement-review.md). The note is not part
+    of the repository; the Lean sources cite the preprints directly.
 
 fidelity:
-  divergences: "TEMPLATE: all known divergences from the cited source, or none known"
+  divergences: >-
+    (1) Stability includes differentiability conjuncts (perimeter along a
+    variation differentiable near 0, derivative differentiable at 0), proved
+    to hold automatically (isVolumePreservingStable_iff). (2) Variations are
+    jointly C-infinity families of maps with Psi_0 = Id and exactly preserved
+    volume, rather than families of diffeomorphisms of a neighbourhood; the
+    germs at 0 are the same. (3) C2 boundary as local sublevel sets with
+    nonzero differential (equivalent to local C2 graphs). (4) Horizontal
+    perimeter is the De Giorgi total-variation definition. (5) The addendum of
+    CKL-RIG Theorem 1.1 is stated only for the radius, with h = (2n+1) P_H /
+    ((2n+2)|Omega|); H = h is not stated. (6) CKL-JS Theorem 1.3 is stated as
+    a counting function over finite-dimensional spaces of smooth compactly
+    supported test functions on the regular part, and the kernel through
+    energy-Cauchy approximating sequences, instead of through the Friedrichs
+    operator; the equivalence uses the Glazman lemma and CKL-JS Proposition
+    4.3, quoted. (7) pansu_stable is stated for the open set a . delta_r(unit
+    Pansu ball); every other open set with that boundary is covered by
+    eq_transDil_pansuBall_of_frontier. Details: README "Deviations" and
+    docs/statement-review.md.
 
 review:
+  # TODO(Dario): whether a human checked the statement surface against the
+  # preprints; then e.g. "human-reviewed" or "self-assessed".
+  # TODO(CKL): if you review the statement surface, add yourselves to
+  # reviewers and say what was checked in notes.
   status: "TEMPLATE: honest review status, for example self-assessed"
   reviewers:
     - "TEMPLATE: reviewer name, or none"
-  notes: "TEMPLATE: describe statement audits and mathematical review performed"
+  notes: >-
+    The 36 definitions and 11 theorems of Challenge.lean were checked against
+    CKL-RIG and CKL-JS (arXiv v1) by fresh review passes that saw only the
+    statement surface, the README and the preprints, plus targeted checks by
+    hand and sanity lemmas in Lean (docs/statement-review.md). Proofs are
+    checked by lake comparator (Lean kernel, nanoda, con-ron).
 
 alignment:
+  # The surface has two namespaces, StableRigidity and JacobiSpectrum; the
+  # declarations below are fully qualified.
   namespace: "StableRigidity"
   statements:
     - source: "CKL-RIG (arXiv:2610.03900) Section 2.1, the unit Pansu ball and sphere"
@@ -198,5 +253,41 @@ alignment:
         stable iff the boundary is a left translate of a Heisenberg dilate of
         the unit Pansu sphere. Condition (iii) (stationary with index one) is
         not formalized.
+    - source: "CKL-JS (arXiv:2610.03899) Theorem 1.3, spectrum with multiplicities"
+      lean: "JacobiSpectrum.countBelow_eq"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        n >= 2: for every s, countBelow n s (the largest dimension of a space
+        of test functions with Q < s ||.||_X^2) equals the number of
+        (d, m, k, l) with m <= d, d - m even, l < M_{d,m} and
+        (rho_{d,m} + k)^2 - n^2 < s. That this is the eigenvalue counting
+        function of the Friedrichs operator L uses the Glazman lemma and
+        CKL-JS Proposition 4.3 (quoted).
+    - source: "CKL-JS (arXiv:2610.03899) Theorem 1.3, Morse index one"
+      lean: "JacobiSpectrum.countBelow_zero"
+      module: "Challenge"
+      status: "proved"
+      note: "countBelow n 0 = 1."
+    - source: "CKL-JS (arXiv:2610.03899) Theorem 1.3, nullity 2n+1"
+      lean: "JacobiSpectrum.exists_countBelow_pos"
+      module: "Challenge"
+      status: "proved"
+      note: "countBelow n s = 2n + 2 for all small s > 0, i.e. index plus nullity."
+    - source: "CKL-JS (arXiv:2610.03899) Theorem 1.3, last sentence (the kernel)"
+      lean: "JacobiSpectrum.isJacobiField_iff"
+      module: "Challenge"
+      status: "proved"
+      note: >-
+        n >= 2: phi is in ker L (stated without operators: the X-limit of test
+        functions, Cauchy in the energy norm (4.1), whose pairing with every
+        test function tends to 0; by CKL-JS Proposition 4.3, quoted) iff
+        phi = c tan u + <v, zeta> almost everywhere, the normal speed of the
+        infinitesimal translation K_v + cT. Rotations about the t-axis have
+        speed 0.
 
-acknowledgements: "TEMPLATE: libraries, tools, and people to credit"
+# TODO(CKL): add people you want credited.
+acknowledgements: >-
+  Lean 4 and Mathlib; lake comparator with the nanoda and con-ron kernels;
+  the Palomar formalization template. W.-C. Chen, W.-T. Kao and C.-K. Lien
+  for the two preprints.
