@@ -17,18 +17,18 @@ mechanical and need the people named.
       `toolchains.json` in `PalomarRegistry/PalomarSubmission`. (2026-10-29)
 - [x] Every `.lean` file starts with `module`; the largest file has 935 lines (cap: 10,000 physical
       lines per file); `python3 scripts/check-lean-sources.py` passes. (2026-10-29)
-- [x] `lake build` succeeds (all targets, 9097 jobs); the only `sorry` are the 10 deliberate ones in
+- [x] `lake build` succeeds (all targets, 9103 jobs); the only `sorry` are the 11 deliberate ones in
       `Challenge.lean`; no `axiom`, `native_decide` or `implemented_by` in the development.
       (2026-10-29; re-run after every change to the sources)
-- [x] `Challenge.lean`: 296 lines, 17.5 KiB (preferred review surface: 300 lines and 32 KiB; hard
+- [x] `Challenge.lean`: 310 lines, 17.6 KiB (preferred review surface: 300 lines and 32 KiB; hard
       limits: 1,000 lines and 100 KiB). Imports only `Mathlib`. (2026-10-29)
 - [ ] `(cd docbuild && lake build PansuC2:docs)` has never been run locally.
 
 ## 2. Comparator and axioms
 
 - [x] `./scripts/verify-comparator.sh`: "Your solution is okay!" — the Lean kernel, nanoda and
-      con-ron accept the 10 theorems and 32 definitions of `comparator.json`. (2026-10-29)
-- [x] `#print axioms` on each of the 10 theorems of `comparator.json`: only `propext`,
+      con-ron accept the 11 theorems and 36 definitions of `comparator.json`. (2026-10-29)
+- [x] `#print axioms` on each of the 11 theorems of `comparator.json`: only `propext`,
       `Classical.choice`, `Quot.sound`. (2026-10-29)
 - [x] `comparator.json` has no `external_kernels` field (Palomar rejects it; `enable_nanoda` is
       ignored by Palomar). (2026-10-29)
@@ -71,8 +71,9 @@ Other items in the file:
 - [ ] `sources[1]` (CKL-JS): `relationship: adapts` and its `note` predate the spectral part; CKL-JS
       Theorem 1.3 is now formalized (`formalizes`), Corollary 1.4 adapted, Corollary 1.2 not
       formalized. Update both.
-- [ ] `alignment`: add the three `JacobiSpectrum` theorems (`countBelow_eq`, `countBelow_zero`,
-      `exists_countBelow_pos`, with the counting-function reading and its quoted inputs);
+- [ ] `alignment`: add the four `JacobiSpectrum` theorems (`countBelow_eq`, `countBelow_zero`,
+      `exists_countBelow_pos`, `isJacobiField_iff`, with the counting-function reading, the
+      operator-free kernel and their quoted inputs);
       `alignment.namespace` is a single string (`StableRigidity`) while the surface has two
       namespaces (the schema leaves `alignment` free-form).
 - [x] `project.license: "Apache-2.0"` matches `LICENSE`. (2026-10-29)

@@ -90,8 +90,26 @@ which is CKL-JS (1.3) (every listed value is attained because `M_{d,m} ≥ 1`,
 multiplicities (6.3) of the eigenbasis of CKL-JS Proposition 6.1, which Theorem 1.3 does not print.
 `countBelow_zero` (`N(0) = 1`) is "the Morse index is one", and `exists_countBelow_pos`
 (`N(δ) = 2n + 2` for all `0 < δ ≤ ε`) is "the nullity is `2n + 1`"; in Lean both follow from
-`countBelow_eq` by counting indices. Not covered: the identification of the kernel with the
-translation speeds (only its dimension is stated).
+`countBelow_eq` by counting indices. The identification of the kernel is a separate theorem,
+`isJacobiField_iff` (below).
+
+**Add-on: the kernel is exactly the translation speeds** (CKL-JS Theorem 1.3, last sentence;
+`JacobiSpectrum.isJacobiField_iff`, the last theorem of `Challenge.lean`). For `n ≥ 2`, a function
+`φ` on `I × S^{2n−1}` is a Jacobi field iff `φ = c tan u + ⟨v, ζ⟩_{ℝ^{2n}}` a.e. for some `c ∈ ℝ`,
+`v ∈ ℂⁿ`: the normalized normal speeds of the infinitesimal Heisenberg translations `K_v + cT`
+(CKL-JS §6). Here `IsJacobiField n φ` says, without operators, that `φ ∈ ker L`: `φ` is
+a.e. measurable and the `X`-limit of test functions `ψ_j`, Cauchy in the energy norm of CKL-JS (4.1)
+(`energyNormSq`), with `Q(ψ_j, χ) → 0` for every test function `χ` (`jacobiPair`, the polarization
+of `jacobiForm`). By CKL-JS Proposition 4.3 (quoted: `E_n` is complete and the energy closure of
+`C_c^∞`, and `Dom L = {ψ ∈ E_n : Q(·, ψ) = ⟨·, g⟩_X}`) this is `φ ∈ Dom L`, `Lφ = 0`. Points of design:
+the `X`-distance is a lower integral and `φ` must be a.e. measurable, so that no junk value `0` of the
+Bochner integral lets a function outside `X` pass; the energy condition is needed, since the singular
+second solution of the radial equation is also a weak solution. The rotations `(z, t) ↦ (Uz, t)`,
+`U ∈ U(n)`, preserve `𝒮`, so their generators are tangent and have speed `0`; modulo this stabilizer
+the symmetries of `ℍⁿ` form a `(2n + 1)`-dimensional family, the nullity. The geometric formula
+`c tan u + ⟨v, ζ⟩ = ⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is the source's computation and is not formalized.
+Proof: `PansuC2/Spectrum/Kernel*.lean` (weighted Parseval in the eigenbasis; the eigenvalue-`0`
+basis functions are `∝ tan u` and `Re⟨u_ℓ, ζ⟩`).
 
 **The definitions against the source.** `eig n d m k = (ϱ_{d,m} + k)² − n²` is `µ_{d,m,k}` of CKL-JS
 Proposition 6.1, with `Λ_{d,m} = d(d + 2n − 2) − m²` and `ϱ(Λ) = (1 + √(1 + 4((n−1)(n−2) + Λ)))/2`
@@ -131,9 +149,11 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
     `#{(d, m, k, ℓ) : m ≤ d, d − m even, ℓ < M_{d,m}, (ϱ_{d,m} + k)² − n² < s}`;
   * `countBelow_zero` (Morse index one) and `exists_countBelow_pos` (nullity `2n + 1`).
 
+  * add-on `isJacobiField_iff`: the kernel consists exactly of the translation speeds
+    `c tan u + ⟨v, ζ⟩`.
+
   The operator enters only through its eigenvalue counting function `countBelow n s`; see
-  "The counting formulation of the Jacobi spectrum" below. Not formalized: the identification of
-  the kernel with the normal speeds of the Heisenberg translations, and CKL-JS Corollary 1.2
+  "The counting formulation of the Jacobi spectrum" above. Not formalized: CKL-JS Corollary 1.2
   (`B_{2n} = Q`) on the surface (the development proves it for fields vanishing near the poles,
   `MB.hessF_eq_Qmodel`).
 

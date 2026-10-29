@@ -1,12 +1,13 @@
 # Statement review (2026-10-28, updated 2026-10-29)
 
-Scope: the statement surface `Challenge.lean`, i.e. the 32 definitions and 10 theorems listed in
+Scope: the statement surface `Challenge.lean`, i.e. the 36 definitions and 11 theorems listed in
 `comparator.json`, checked against CKL-RIG (arXiv:2610.03900) and CKL-JS (arXiv:2610.03899), v1:
 
 * §1: namespace `StableRigidity` (15 definitions, 7 theorems; CKL-RIG Theorem 1.1);
 * §2: the design record of the spectral part, written before it was formalized (kept for the
   reasoning; its draft and plan are superseded by `Challenge.lean` and `PansuC2/Spectrum/`);
-* §3: namespace `JacobiSpectrum` (17 definitions, 3 theorems; CKL-JS Theorem 1.3);
+* §3: namespace `JacobiSpectrum` (21 definitions, 4 theorems; CKL-JS Theorem 1.3, including the
+  kernel added on 2026-10-29);
 * §4: the re-check of 2026-10-29 (this file against the current surface and the preprints).
 
 Proofs are not reviewed here; they are checked by `lake comparator` (Lean kernel, nanoda, con-ron;
@@ -264,6 +265,11 @@ Verdicts (2026-10-29, re-checked against CKL-JS v1; see §4):
 | `countBelow_eq` | CKL-JS Thm 1.3, (1.3), (6.3) | faithful, slightly stronger (multiplicities); equivalent to compact resolvent and `Spec(L) = (1.3)` through the quoted facts below; the kernel identification is not included |
 | `countBelow_zero` | CKL-JS Thm 1.3 (index one) | faithful: `N(0)` is the Morse index on `E_n`, by density of `C_c^∞` in `E_n` (CKL-JS Prop 4.3) |
 | `exists_countBelow_pos` | CKL-JS Thm 1.3 (nullity `2n + 1`) | faithful after issue 1: `N(δ) − N(0) = 2n + 1` for all `0 < δ ≤ ε`, which is `dim ker L` |
+| `energyNormSq` | CKL-JS (4.1) | faithful on test functions (the only arguments it is applied to: differences of test functions) |
+| `jacobiPair` | CKL-JS (3.6) | faithful: the polarization of `jacobiForm`; bilinear on test functions since `gradbNorm²` is a quadratic form |
+| `IsJacobiField` | CKL-JS Prop 4.3, `Dom L` | faithful given Prop 4.3 (quoted): energy-Cauchy test functions converge in `E_n` (complete, `‖·‖_X ≤ ‖·‖_E`) to the `X`-limit `φ`, and `Q(φ, ·) = 0` on the dense `C_c^∞` means `φ ∈ Dom L`, `Lφ = 0`; conversely every element of `E_n` is such a limit. No junk value: the `X`-distance is a lower integral and `φ` is a.e. measurable |
+| `transSpeed` | CKL-JS §6 | faithful to the source's formula `c tan u + ⟨v, ζ⟩_{ℝ^{2n}}` (`⟨v, ζ⟩_{ℝ^{2n}} = Re⟨v, ζ⟩_ℂ`); the identification with `⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is quoted, not formalized |
+| `isJacobiField_iff` | CKL-JS Thm 1.3, last sentence | faithful (add-on): both directions; the `⇐` direction shows that `IsJacobiField` is not vacuous. Rotations about the `t`-axis give speed `0`, consistent with the statement |
 
 New sanity lemmas (proved, `PansuC2/Spectrum/MainSanity.lean`, not advertised): `countBelow_mono`,
 `countBelow_lt_top` (discrete spectrum), `countBelow_eq_zero_iff` (`N(s) = 0 ⇔ s ≤ −(2n − 1)`: the
@@ -272,7 +278,7 @@ function vanishing on `I × S^{2n−1}` has `Q = ‖·‖²_X = 0` and lies in n
 
 ## 4. Re-check of this file (2026-10-29)
 
-Checked against the current `Challenge.lean` (296 lines), `Solution.lean`, `comparator.json` and
+Checked against the then current `Challenge.lean` (296 lines, before the kernel was added), `Solution.lean`, `comparator.json` and
 the preprints (CKL-JS §1.1, Thm 1.1, Cor 1.2, Thm 1.3, §3.3–4.3, §5.1, §6; CKL-RIG §1–3.1, §5):
 
 * Theorem names and statements quoted in §1–3 agree with `Challenge.lean` and `Solution.lean`,

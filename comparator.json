@@ -2,16 +2,17 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "StableRigidity.pansuSphere_eq",
     "StableRigidity.stable_rigidity",
-    "StableRigidity.stable_rigidity_radius",
     "StableRigidity.pansu_stable",
+    "StableRigidity.stable_iff_pansu",
+    "StableRigidity.stable_rigidity_radius",
     "StableRigidity.isVolumePreservingStable_iff",
     "StableRigidity.eq_transDil_pansuBall_of_frontier",
-    "StableRigidity.stable_iff_pansu",
+    "StableRigidity.pansuSphere_eq",
     "JacobiSpectrum.countBelow_eq",
     "JacobiSpectrum.countBelow_zero",
-    "JacobiSpectrum.exists_countBelow_pos"
+    "JacobiSpectrum.exists_countBelow_pos",
+    "JacobiSpectrum.isJacobiField_iff"
   ],
   "definition_names": [
     "StableRigidity.Heis",
@@ -45,7 +46,11 @@
     "JacobiSpectrum.ϱ",
     "JacobiSpectrum.eig",
     "JacobiSpectrum.mult",
-    "JacobiSpectrum.IsIndex"
+    "JacobiSpectrum.IsIndex",
+    "JacobiSpectrum.energyNormSq",
+    "JacobiSpectrum.jacobiPair",
+    "JacobiSpectrum.IsJacobiField",
+    "JacobiSpectrum.transSpeed"
   ],
   "permitted_axioms": [
     "propext",

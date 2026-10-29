@@ -10,23 +10,25 @@ public import Mathlib
 Sources: W.-C. Chen, W.-T. Kao, C.-K. Lien, *Stable rigidity in the Heisenberg groups*,
 arXiv:2610.03900 (CKL-RIG), Theorem 1.1; *The Jacobi spectrum and global second variation of Pansu
 spheres*, arXiv:2610.03899 (CKL-JS), Theorem 1.3 and the second-variation framework of its §2.
-
 Only Mathlib notions are used: `ℍⁿ = ℂⁿ × ℝ` with Lebesgue measure `dz dt`, the De Giorgi
 horizontal perimeter, `C²` boundaries as local sublevel sets, smooth exactly volume-preserving
-variations; for the spectrum, integrals of smooth compactly supported functions and
-finite-dimensional subspaces.
+variations; for the spectrum, integrals of smooth compactly supported functions.
 
-**Advertised** (namespace `StableRigidity`): `stable_iff_pansu` (CKL-RIG Theorem 1.1, (i) ⇔ (ii)),
-its directions `stable_rigidity` ((ii) ⇒ (i)) and `pansu_stable` ((i) ⇒ (ii), for the bounded side
-`a · δ_r(𝔅)`), `stable_rigidity_radius` (the radius `2n/h` of the addendum),
-`isVolumePreservingStable_iff` (the differentiability conjuncts of stability are automatic),
-`eq_transDil_pansuBall_of_frontier` (separation) and `pansuSphere_eq` (sanity check). Not
-formalized: (ii) ⇔ (iii) (stationary with index one) and `H_Σ = h` in the addendum.
+**Main results**, in order (`n ≥ 2`, `Ω ⊆ ℍⁿ` bounded nonempty open with `C²` boundary):
+1. `stable_rigidity` (CKL-RIG Thm 1.1, (ii) ⇒ (i)): a volume-preserving stable `∂Ω` is a left
+   translate of a dilate of the unit Pansu sphere, `∂Ω = a · δ_r(𝒮)`;
+2. `pansu_stable` ((i) ⇒ (ii)) and `stable_iff_pansu` ((i) ⇔ (ii));
+3. `countBelow_eq` (CKL-JS Thm 1.3): the Jacobi spectrum of `𝒮` with multiplicities, hence
+   `countBelow_zero` (Morse index one) and `exists_countBelow_pos` (nullity `2n + 1`).
 
-**Jacobi spectrum** (namespace `JacobiSpectrum`; CKL-JS Theorem 1.3): `countBelow_eq` (the spectrum
-with multiplicities), `countBelow_zero` (index one), `exists_countBelow_pos` (nullity `2n + 1`). The
-Friedrichs Jacobi operator enters only through its eigenvalue counting function, see `countBelow`.
-Not formalized: the kernel as normal speeds of Heisenberg translations, CKL-JS Corollary 1.2.
+**Addenda and checks:** `stable_rigidity_radius` (the radius `2n/h`), `isVolumePreservingStable_iff`
+(the differentiability conjuncts of stability are automatic), `eq_transDil_pansuBall_of_frontier`
+(separation), `pansuSphere_eq` (sanity check of `pansuSphere`) and, last, the add-on
+`isJacobiField_iff`: the kernel of the Jacobi operator consists exactly of the normal speeds of
+the Heisenberg translations (CKL-JS Thm 1.3, last sentence).
+
+Not formalized: CKL-RIG Thm 1.1 (iii) (stationary with index one), `H_Σ = h` in its addendum, and
+CKL-JS Corollary 1.2 (the Jacobi form is the second variation of `P_H − 2nV` on `𝒮`).
 -/
 
 open MeasureTheory Set Filter Topology
@@ -87,12 +89,8 @@ volume-preserving variation, `τ ↦ P_H(Ψ_τ Ω)` is twice differentiable at `
 `0`, with derivative differentiable at `0`), its first derivative at `0` vanishes and its second
 derivative at `0` is nonnegative.
 
-The differentiability conjuncts prevent Mathlib's junk value `deriv f 0 = 0` (for a
-non-differentiable `f`) from satisfying the condition vacuously. For the sets of the source they
-are automatic, and this is proved in Lean: by `isVolumePreservingStable_iff`, for `n ≥ 2` and a
-bounded open `Ω` with `C²` boundary, `IsVolumePreservingStable Ω` is equivalent to `P'(0) = 0` and
-`P''(0) ≥ 0` along every volume-preserving variation (the regularity part of
-CKL-JS Theorem 1.1 / CKL-JS Proposition 2.6 for smooth families). -/
+The differentiability conjuncts block Mathlib's junk value `deriv f 0 = 0`; for the sets of the
+source they are automatic (`isVolumePreservingStable_iff`). -/
 def IsVolumePreservingStable (Ω : Set (Heis n)) : Prop :=
   ∀ Ψ, IsVolumePreservingVariation Ω Ψ →
     (∀ᶠ τ in 𝓝 0, DifferentiableAt ℝ (perimeterAlong Ω Ψ) τ) ∧
@@ -108,23 +106,9 @@ def pansuBall (n : ℕ) : Set (Heis n) := {p | ‖p.1‖ < 1 ∧ |p.2| < pansuPr
 /-- The unit Pansu sphere `𝒮 = ∂(unit Pansu ball)`. -/
 def pansuSphere (n : ℕ) : Set (Heis n) := frontier (pansuBall n)
 
-/-- **Sanity check of the definition** `pansuSphere` (defined as a frontier): the unit Pansu sphere
-`𝒮 = ∂{|z| < 1, |t| < h_P(|z|)}` (CKL-RIG §2.1) is the set `{(z,t) : |z| ≤ 1, |t| = h_P(|z|)}`, the
-two caps `t = ±h_P(|z|)` meeting at the equator `|z| = 1`. Not a result of the source. -/
-theorem pansuSphere_eq (n : ℕ) :
-    pansuSphere n = {p : Heis n | ‖p.1‖ ≤ 1 ∧ |p.2| = pansuProfile ‖p.1‖} := by
-  sorry
-
-/-- **Stability rigidity** (CKL-RIG, Theorem 1.1, direction (ii) ⇒ (i)). Let `n ≥ 2` and let
-`Ω ⊆ ℍⁿ` be a bounded nonempty open set with `C²` boundary `Σ = ∂Ω`. If `Σ` is volume-preserving
-stable (for the horizontal perimeter, along smooth ambient variations preserving the enclosed
-volume), then `Σ` is a left translate of a Heisenberg dilation of the unit Pansu sphere:
-`∂Ω = a · δ_r(𝒮)` for some `a ∈ ℍⁿ` and `r > 0`.
-
-Not formalized: the addendum of the theorem ("`H_Σ = h > 0` on `Σ*` and the sphere has radius
-`2n/h`"), which involves the horizontal mean curvature, not defined here. The radius is stated without
-mean curvature in `stable_rigidity_radius`, through `h = (2n+1) P_H(Σ)/((2n+2)|Ω|)` of
-CKL-RIG Lemma 3.1. -/
+/-- **Stability rigidity** (CKL-RIG Theorem 1.1, (ii) ⇒ (i)). For `n ≥ 2` and a bounded nonempty
+open `Ω ⊆ ℍⁿ` with `C²` boundary, if `Ω` is volume-preserving stable, then `∂Ω = a · δ_r(𝒮)` for some
+`a ∈ ℍⁿ`, `r > 0`. -/
 theorem stable_rigidity {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (hC2 : HasC2Boundary Ω)
     (hst : IsVolumePreservingStable Ω) :
@@ -132,13 +116,29 @@ theorem stable_rigidity {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOp
       frontier Ω = (fun q => heisMul a (heisDil r q)) '' pansuSphere n := by
   sorry
 
-/-- **Stability rigidity with the radius** (CKL-RIG, Theorem 1.1, (ii) ⇒ (i), with the radius of its
-addendum). Under the hypotheses of `stable_rigidity`, `∂Ω = a · δ_r(𝒮)` with
-`r = 2n(2n+2)|Ω| / ((2n+1) P_H(Ω))`. This is the source's radius `2n/h` with the multiplier
-`h = (2n+1) P_H(Σ)/((2n+2)|Ω|)` of CKL-RIG Lemma 3.1 (`P_H(Σ)` is the horizontal
-perimeter of `Ω`); the identification `h = H_Σ` of the addendum is not formalized. Consistency with
-the unit sphere (`r = 1`): `P_H(𝔅)/|𝔅| = 2n(2n+2)/(2n+1)` for the unit Pansu ball `𝔅`, i.e.
-`h = 2n`. -/
+/-- **Pansu balls are stable** (CKL-RIG Theorem 1.1, (i) ⇒ (ii); CKL-JS Cor. 1.4). For `n ≥ 2`,
+`a ∈ ℍⁿ`, `r > 0`, the set `a · δ_r(𝔅)` is open, bounded, nonempty, has `C²` boundary (so the
+hypotheses of `stable_rigidity` are satisfiable) and is volume-preserving stable. Any `Ω` with
+`∂Ω = a · δ_r(𝒮)` is this set (`eq_transDil_pansuBall_of_frontier`). -/
+theorem pansu_stable {n : ℕ} (hn : 2 ≤ n) (a : Heis n) {r : ℝ} (hr : 0 < r) :
+    IsOpen ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
+      Bornology.IsBounded ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
+      ((fun q => heisMul a (heisDil r q)) '' pansuBall n).Nonempty ∧
+      HasC2Boundary ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
+      IsVolumePreservingStable ((fun q => heisMul a (heisDil r q)) '' pansuBall n) := by
+  sorry
+
+/-- **Stable rigidity, (i) ⇔ (ii)** (CKL-RIG Theorem 1.1). For `n ≥ 2` and a bounded nonempty open
+`Ω` with `C²` boundary: `Ω` is volume-preserving stable iff `∂Ω = a · δ_r(𝒮)` for some `a`, `r > 0`. -/
+theorem stable_iff_pansu {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
+    (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (hC2 : HasC2Boundary Ω) :
+    IsVolumePreservingStable Ω ↔ ∃ a : Heis n, ∃ r : ℝ, 0 < r ∧
+      frontier Ω = (fun q => heisMul a (heisDil r q)) '' pansuSphere n := by
+  sorry
+
+/-- **The radius** (CKL-RIG Theorem 1.1, addendum). Under the hypotheses of `stable_rigidity`,
+`r = 2n(2n+2)|Ω| / ((2n+1) P_H(Ω))`, i.e. `2n/h` with `h = (2n+1)P_H(Σ)/((2n+2)|Ω|)` of
+CKL-RIG Lemma 3.1 (`r = 1` for `𝔅`). Not formalized: `H_Σ = h` (no mean curvature here). -/
 theorem stable_rigidity_radius {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (hC2 : HasC2Boundary Ω)
     (hst : IsVolumePreservingStable Ω) :
@@ -148,52 +148,27 @@ theorem stable_rigidity_radius {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ
         ((2 * n + 1) * (horizontalPerimeter Ω).toReal) := by
   sorry
 
-/-- **Translate-dilates of the Pansu ball are stable** (CKL-RIG, Theorem 1.1, direction
-(i) ⇒ (ii), for the bounded side; CKL-JS Cor. 1.4). Let `n ≥ 2`, `a ∈ ℍⁿ`, `r > 0`, and let
-`B = a · δ_r(𝔅)` be the left translate of the Heisenberg dilate of the unit Pansu ball `𝔅`. Then `B`
-is open, bounded, nonempty, has `C²` boundary, and is volume-preserving stable: along every smooth
-variation preserving its volume, `τ ↦ P_H(Ψ_τ B)` is twice differentiable at `0` with vanishing
-first and nonnegative second derivative. In particular all hypotheses of `stable_rigidity` are
-jointly satisfiable.
-
-This is stated for the open set `a · δ_r(𝔅)`; an arbitrary bounded nonempty open `Ω` with
-`∂Ω = a · δ_r(𝒮)` is that set by `eq_transDil_pansuBall_of_frontier`, and the two directions are
-combined in `stable_iff_pansu`. -/
-theorem pansu_stable {n : ℕ} (hn : 2 ≤ n) (a : Heis n) {r : ℝ} (hr : 0 < r) :
-    IsOpen ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
-      Bornology.IsBounded ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
-      ((fun q => heisMul a (heisDil r q)) '' pansuBall n).Nonempty ∧
-      HasC2Boundary ((fun q => heisMul a (heisDil r q)) '' pansuBall n) ∧
-      IsVolumePreservingStable ((fun q => heisMul a (heisDil r q)) '' pansuBall n) := by
-  sorry
-
-/-- **The differentiability conjuncts of `IsVolumePreservingStable` are automatic** (regularity
-part of CKL-JS Theorem 1.1 (i) and Proposition 2.6, for smooth families). For `n ≥ 2` and a bounded open `Ω` with `C²`
-boundary, `Ω` is volume-preserving stable iff along every volume-preserving variation the first
-derivative of `τ ↦ P_H(Ψ_τ Ω)` at `0` vanishes and the second is nonnegative. -/
+/-- **The differentiability conjuncts of stability are automatic** (CKL-JS Theorem 1.1 (i),
+Proposition 2.6, for smooth families): for `n ≥ 2` and bounded open `Ω` with `C²` boundary, stability
+is `P'(0) = 0`, `P''(0) ≥ 0` along every volume-preserving variation. -/
 theorem isVolumePreservingStable_iff {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hC2 : HasC2Boundary Ω) :
     IsVolumePreservingStable Ω ↔ ∀ Ψ, IsVolumePreservingVariation Ω Ψ →
       deriv (perimeterAlong Ω Ψ) 0 = 0 ∧ 0 ≤ deriv (deriv (perimeterAlong Ω Ψ)) 0 := by
   sorry
 
-/-- **Separation by the Pansu sphere** (used implicitly in CKL-RIG Theorem 1.1, where `Σ = ∂Ω` and
-the Pansu sphere bounds the Pansu ball). Let `Ω ⊆ ℍⁿ` be a bounded nonempty open set, `a ∈ ℍⁿ`,
-`r > 0`. If `∂Ω = a · δ_r(𝒮)`, then `Ω = a · δ_r(𝔅)`. Not a result of the source. -/
+/-- **Separation** (implicit in CKL-RIG Theorem 1.1): a bounded nonempty open `Ω` with
+`∂Ω = a · δ_r(𝒮)`, `r > 0`, is `a · δ_r(𝔅)`. Not a result of the source. -/
 theorem eq_transDil_pansuBall_of_frontier {n : ℕ} {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
     (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (a : Heis n) {r : ℝ} (hr : 0 < r)
     (hfr : frontier Ω = (fun q => heisMul a (heisDil r q)) '' pansuSphere n) :
     Ω = (fun q => heisMul a (heisDil r q)) '' pansuBall n := by
   sorry
 
-/-- **Stable rigidity, (i) ⇔ (ii)** (CKL-RIG, Theorem 1.1, equivalence of (i) and (ii)). Let `n ≥ 2`
-and let `Ω ⊆ ℍⁿ` be a bounded nonempty open set with `C²` boundary. Then `Ω` is volume-preserving
-stable iff `∂Ω` is a left translate of a Heisenberg dilate of the unit Pansu sphere:
-`∂Ω = a · δ_r(𝒮)` for some `a ∈ ℍⁿ` and `r > 0`. -/
-theorem stable_iff_pansu {n : ℕ} (hn : 2 ≤ n) {Ω : Set (Heis n)} (hΩ : IsOpen Ω)
-    (hb : Bornology.IsBounded Ω) (hne : Ω.Nonempty) (hC2 : HasC2Boundary Ω) :
-    IsVolumePreservingStable Ω ↔ ∃ a : Heis n, ∃ r : ℝ, 0 < r ∧
-      frontier Ω = (fun q => heisMul a (heisDil r q)) '' pansuSphere n := by
+/-- **Sanity check** of `pansuSphere` (a frontier): `𝒮 = {|z| ≤ 1, |t| = h_P(|z|)}`, the caps
+`t = ±h_P(|z|)` meeting at `|z| = 1` (CKL-RIG §2.1). Not a result of the source. -/
+theorem pansuSphere_eq (n : ℕ) :
+    pansuSphere n = {p : Heis n | ‖p.1‖ ≤ 1 ∧ |p.2| = pansuProfile ‖p.1‖} := by
   sorry
 
 end StableRigidity
@@ -275,22 +250,61 @@ def IsIndex (n : ℕ) (q : ℕ × ℕ × ℕ × ℕ) : Prop :=
   q.2.1 ≤ q.1 ∧ Even (q.1 - q.2.1) ∧ q.2.2.2 < mult n q.1 q.2.1
 
 /-- **Jacobi spectrum of the unit Pansu sphere** (CKL-JS Theorem 1.3, with the multiplicities (6.3)).
-For `n ≥ 2` and `s ∈ ℝ`, the number of eigenvalues `< s` (with multiplicity) of the Friedrichs Jacobi
-operator `L` is the number of `(d, m, k, ℓ)` with `m ≤ d`, `d − m` even, `ℓ < M_{d,m}`,
-`(ϱ_{d,m} + k)² − n² < s`. Equivalently (Glazman lemma; `C_c^∞` is a form core, CKL-JS Prop. 4.3):
-`L` has compact resolvent and `Spec(L) = {(ϱ_{d,m} + k)² − n²}`, the eigenvalue `µ` having
+For `n ≥ 2` and `s ∈ ℝ`, the number of eigenvalues `< s` of the Friedrichs Jacobi operator `L` is
+`#{(d, m, k, ℓ) : m ≤ d, d − m even, ℓ < M_{d,m}, (ϱ_{d,m} + k)² − n² < s}`. Equivalently (Glazman
+lemma, CKL-JS Prop. 4.3): `L` has compact resolvent, `Spec(L) = {(ϱ_{d,m} + k)² − n²}`, and `µ` has
 multiplicity `Σ_{µ_{d,m,k} = µ} M_{d,m}`. -/
 theorem countBelow_eq {n : ℕ} (hn : 2 ≤ n) (s : ℝ) :
     countBelow n s = {q : ℕ × ℕ × ℕ × ℕ | IsIndex n q ∧ eig n q.1 q.2.1 q.2.2.1 < s}.encard := by
   sorry
 
-/-- **Morse index one** (CKL-JS Theorem 1.3): for `n ≥ 2` exactly one negative eigenvalue. -/
+/-- **Morse index one** (CKL-JS Theorem 1.3): exactly one negative eigenvalue. -/
 theorem countBelow_zero {n : ℕ} (hn : 2 ≤ n) : countBelow n 0 = 1 := by
   sorry
 
-/-- **Nullity `2n + 1`** (CKL-JS Theorem 1.3): for `n ≥ 2`, `N(δ) = 1 + (2n + 1)` for all small `δ > 0`. -/
+/-- **Nullity `2n + 1`** (CKL-JS Theorem 1.3): `N(δ) = 1 + (2n + 1)` for all small `δ > 0`. -/
 theorem exists_countBelow_pos {n : ℕ} (hn : 2 ≤ n) :
     ∃ ε > 0, ∀ δ ∈ Set.Ioc 0 ε, countBelow n δ = 2 * n + 2 := by
+  sorry
+
+/-! ### Add-on: the kernel is exactly the translation speeds (CKL-JS Theorem 1.3, last sentence)
+
+`φ ∈ ker L` without operators: `φ` is the `X`-limit of test functions, Cauchy in the energy norm
+of `E_n` and asymptotically `Q`-orthogonal to all test functions. By CKL-JS Prop. 4.3 (`E_n` is
+complete and the energy closure of `C_c^∞`; `Dom L` as in its statement) this is `φ ∈ Dom L`,
+`Lφ = 0`. Rotations about the `t`-axis are tangent to `𝒮` and have speed `0`. -/
+
+/-- `‖φ‖²_{E_n} = ∫∫ cos^{2n}u (∂_uφ)² + cos^{2n−2}u (|∇_bφ|² + φ²) du dω`, CKL-JS (4.1). -/
+noncomputable def energyNormSq (n : ℕ) (φ : ℝ × V n → ℝ) : ℝ :=
+  ∫ p, cos p.1 ^ (2 * n) * du φ (p.1, p.2) ^ 2 +
+    cos p.1 ^ (2 * n - 2) * (gradbNorm φ (p.1, p.2) ^ 2 + φ (p.1, p.2) ^ 2) ∂μ n
+
+/-- `Q(φ, ψ)`, the polarization of the Jacobi form CKL-JS (3.6). -/
+noncomputable def jacobiPair (n : ℕ) (φ ψ : ℝ × V n → ℝ) : ℝ :=
+  (jacobiForm n (φ + ψ) - jacobiForm n (φ - ψ)) / 4
+
+/-- `φ ∈ ker L` (a Jacobi field of the unit Pansu sphere): `φ` is a.e. measurable on
+`I × S^{2n−1}` and is the `X`-limit of test functions `ψ_j`, Cauchy in the energy norm, with
+`Q(ψ_j, χ) → 0` for every test function `χ`. -/
+def IsJacobiField (n : ℕ) (φ : ℝ × V n → ℝ) : Prop :=
+  AEMeasurable (fun p : ℝ × Sph n => φ (p.1, p.2)) (μ n) ∧
+    ∃ ψ : ℕ → ℝ × V n → ℝ, (∀ j, IsTest (ψ j)) ∧
+      (∀ ε > 0, ∃ N, ∀ j ≥ N, ∀ k ≥ N, energyNormSq n (ψ j - ψ k) < ε) ∧
+      Tendsto (fun j => ∫⁻ p, ENNReal.ofReal (cos p.1 ^ (2 * n) *
+        (ψ j (p.1, p.2) - φ (p.1, p.2)) ^ 2) ∂μ n) atTop (nhds 0) ∧
+      ∀ χ, IsTest χ → Tendsto (fun j => jacobiPair n (ψ j) χ) atTop (nhds 0)
+
+/-- The normalized normal speed of the infinitesimal Heisenberg translation `K_v + cT` of the unit
+Pansu sphere in the coordinates `(u, ζ)`: `c tan u + ⟨v, ζ⟩_{ℝ^{2n}}` (CKL-JS §6). -/
+noncomputable def transSpeed (n : ℕ) (c : ℝ) (v : V n) (p : ℝ × V n) : ℝ :=
+  c * tan p.1 + (inner ℂ v p.2).re
+
+/-- **The kernel of the Jacobi operator** (CKL-JS Theorem 1.3, last sentence; add-on): for `n ≥ 2`,
+the Jacobi fields of the unit Pansu sphere are exactly the normal speeds `c tan u + ⟨v, ζ⟩` of the
+infinitesimal Heisenberg translations `K_v + cT`, a.e. on `I × S^{2n−1}`. -/
+theorem isJacobiField_iff {n : ℕ} (hn : 2 ≤ n) (φ : ℝ × V n → ℝ) :
+    IsJacobiField n φ ↔ ∃ (c : ℝ) (v : V n),
+      ∀ᵐ p ∂μ n, φ (p.1, p.2) = transSpeed n c v (p.1, p.2) := by
   sorry
 
 end JacobiSpectrum
