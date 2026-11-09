@@ -101,7 +101,11 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       its 30-minute timeout; metadata job fails on the `TEMPLATE` values). Must be green on the
       final commit. 2026-11-09: docs timeout raised to 360 min and comparator timeout to 120 min
       (local timings: docs 2 h 15 min, clean project build 14 min on 6 cores); the build job
-      (`lake exe cache get && lake build`) passes from a fresh clone locally.
+      (`lake exe cache get && lake build`) passes from a fresh clone locally. Run 42649884089: build,
+      comparator and README checks green; docs ran out of memory after 14 min while lake compiled
+      the project and ran doc-gen4 jobs together. The docs job now compiles the project in a
+      separate step and caps lake at 3 parallel jobs (`LEAN_NUM_THREADS=3`; checked locally that
+      this variable bounds lake's parallelism).
 - [ ] Make the repository public (Palomar fetches only public commits; the repository, the commit
       and the submission ID become public at verification). **Decision**: Dario.
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
