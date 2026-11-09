@@ -85,7 +85,11 @@ jobs:
   docs:
     name: Build API documentation
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The library imports all of Mathlib, so doc-gen4 documents about 9,500
+    # modules (Mathlib and its dependencies included): about 2 h 15 min on a
+    # 6-core machine with the project already compiled, which this job must
+    # also do (about 15 min there). 360 is the GitHub-hosted maximum.
+    timeout-minutes: 360
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -111,7 +115,9 @@ jobs:
   comparator:
     name: Check statement against solution
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    # Compiles the whole project inside the sandbox, then replays it through
+    # three kernels.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:

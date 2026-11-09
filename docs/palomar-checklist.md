@@ -22,7 +22,9 @@ mechanical and need the people named.
       (2026-10-29; re-run after every change to the sources)
 - [x] `Challenge.lean`: 310 lines, 17.6 KiB (preferred review surface: 300 lines and 32 KiB; hard
       limits: 1,000 lines and 100 KiB). Imports only `Mathlib`. (2026-10-29)
-- [ ] `(cd docbuild && lake build PansuC2:docs)` has never been run locally.
+- [x] `(cd docbuild && lake build PansuC2:docs)` with the CI environment (`MATHLIB_NO_CACHE_ON_UPDATE=1`,
+      `DISABLE_EQUATIONS=1`, `DOCGEN_SRC=github`) succeeds (27336 jobs, 2 h 15 min on 6 cores: doc-gen4
+      documents all of Mathlib, which the library imports). (2026-11-09)
 
 ## 2. Comparator and axioms
 
@@ -32,6 +34,7 @@ mechanical and need the people named.
       `Classical.choice`, `Quot.sound`. (2026-10-29)
 - [x] `comparator.json` has no `external_kernels` field (Palomar rejects it; `enable_nanoda` is
       ignored by Palomar). (2026-10-29)
+- [x] Re-run on `ba62525` (2026-11-09): "Your solution is okay!" (Lean kernel, nanoda, con-ron).
 - [ ] Re-run both on the final commit.
 
 ## 3. `formalization.yaml`
@@ -54,8 +57,10 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),
       `acknowledgements` (tools). (2026-10-29)
 - [x] `project.license: "Apache-2.0"` matches `LICENSE`. (2026-10-29)
-- [ ] `ruby scripts/validate-formalization.rb` reports no sentinel: Ruby is not installed on the
-      working machine; never run.
+- [ ] `ruby scripts/validate-formalization.rb` (Ruby 3.3.12, run in a container, 2026-11-09): passes
+      every check except the three deferred `TEMPLATE` values (`sources[0..1].author_endorsement`,
+      `automation.methods[0].prompting_notes`). The licence detection of CI (`licensee`) reports
+      exactly `Apache-2.0`.
 
 ## 4. Licence and repository contents
 
@@ -94,7 +99,9 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       `gh api -X PUT repos/Daste/hn-stable-rigidity-palomar/actions/permissions -F enabled=true`
       only after the local checks pass; it was red before (Lean step: cause unknown; docs job hit
       its 30-minute timeout; metadata job fails on the `TEMPLATE` values). Must be green on the
-      final commit.
+      final commit. 2026-11-09: docs timeout raised to 360 min and comparator timeout to 120 min
+      (local timings: docs 2 h 15 min, clean project build 14 min on 6 cores); the build job
+      (`lake exe cache get && lake build`) passes from a fresh clone locally.
 - [ ] Make the repository public (Palomar fetches only public commits; the repository, the commit
       and the submission ID become public at verification). **Decision**: Dario.
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
