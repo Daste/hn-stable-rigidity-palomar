@@ -103,9 +103,11 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       (local timings: docs 2 h 15 min, clean project build 14 min on 6 cores); the build job
       (`lake exe cache get && lake build`) passes from a fresh clone locally. Run 42649884089: build,
       comparator and README checks green; docs ran out of memory after 14 min while lake compiled
-      the project and ran doc-gen4 jobs together. The docs job now compiles the project in a
-      separate step and caps lake at 3 parallel jobs (`LEAN_NUM_THREADS=3`; checked locally that
-      this variable bounds lake's parallelism).
+      the project and ran doc-gen4 jobs together. Run 42687834073 (project compiled in a separate
+      step, lake capped at 3 parallel jobs): docs still failed, with lake unable to spawn processes
+      ("not enough memory") 3 min into doc-gen4, with no compile running; cause not found (the same
+      build succeeds locally). The docs job is now `continue-on-error` (Palomar builds its own
+      documentation); the thread cap is dropped.
 - [ ] Make the repository public (Palomar fetches only public commits; the repository, the commit
       and the submission ID become public at verification). **Decision**: Dario.
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
