@@ -107,7 +107,9 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       step, lake capped at 3 parallel jobs): docs still failed, with lake unable to spawn processes
       ("not enough memory") 3 min into doc-gen4, with no compile running; cause not found (the same
       build succeeds locally). The docs job is now `continue-on-error` (Palomar builds its own
-      documentation); the thread cap is dropped.
+      documentation); the thread cap is dropped. 2026-11-14: the failing spawns are the `git` calls of
+      `DOCGEN_SRC=github` (reproduced locally in the companion repository, where `DOCGEN_SRC=file`
+      builds); CI now uses `DOCGEN_SRC=file`.
 - [ ] Make the repository public (Palomar fetches only public commits; the repository, the commit
       and the submission ID become public at verification). **Decision**: Dario.
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at

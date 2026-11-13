@@ -109,7 +109,10 @@ jobs:
         env:
           MATHLIB_NO_CACHE_ON_UPDATE: "1"
           DISABLE_EQUATIONS: "1"
-          DOCGEN_SRC: github
+          # `github` makes lake spawn `git` per package for the source links;
+          # those spawns fail ("not enough memory", error 12) both on the
+          # runner and locally, while `file` builds the same pages.
+          DOCGEN_SRC: file
         run: lake build PansuC2:docs
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
