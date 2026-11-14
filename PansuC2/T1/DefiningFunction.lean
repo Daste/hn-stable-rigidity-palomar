@@ -28,7 +28,6 @@ open Heis
 
 variable {n : ℕ}
 
-
 /-- `ρ` is a global `C²` defining function of `Ω` near its boundary, on the open set `O ⊇ ∂Ω`. -/
 structure IsDefFun (Ω : Set (StableRigidity.Heis n)) (ρ : (StableRigidity.Heis n) → ℝ) (O : Set (StableRigidity.Heis n)) : Prop where
   contDiff : ContDiff ℝ 2 ρ
@@ -374,11 +373,7 @@ lemma mem_frontier_iff (h : IsDefFun Ω ρ O) (hΩ : IsOpen Ω) {x : (StableRigi
       simpa using hc.tendsto.mono_left nhdsWithin_le_nhds
     exact mem_closure_of_tendsto htend hev
 
-lemma eq_zero_of_mem_frontier (h : IsDefFun Ω ρ O) (hΩ : IsOpen Ω) {x : (StableRigidity.Heis n)}
-    (hx : x ∈ frontier Ω) : ρ x = 0 :=
-  (h.mem_frontier_iff hΩ (h.frontier_subset hx)).mp hx
-
-/-- Version of `eq_zero_of_mem_frontier` not needing `IsOpen Ω` (from `inter_eq`). -/
+/-- A defining function vanishes on the frontier, without assuming `IsOpen Ω` (from `inter_eq`). -/
 lemma eq_zero_of_mem_frontier' (h : IsDefFun Ω ρ O) {x : (StableRigidity.Heis n)}
     (hx : x ∈ frontier Ω) : ρ x = 0 := by
   have hxO := h.frontier_subset hx

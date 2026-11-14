@@ -160,18 +160,6 @@ theorem VPStationary.hZeroEq (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finra
   have := σ.integral_pos_of_chart hint hpt hk hx0 hpos
   linarith
 
-/-- **CKL-RIG Lemma 3.1, first part, `H₀` form, both directions** (`n ≥ 2`, `Σ` compact, `|Ω| > 0`):
-`Σ` is volume-preserving stationary iff `H₀ ≡ h` on `Σ_reg` for some constant `h`; then `h` is the
-constant of CKL-RIG Lemma 3.1. -/
-theorem vpStationary_iff_HZeroEq (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finrank ℝ E = 𝔪)
-    (hS : IsCompact S) (hN : IsUnitNormal S c N) (h0 : 0 < σ.Vc (σ.cbasis h) N id) :
-    σ.VPStationary (σ.cbasis h) N ↔ ∃ hh : ℝ, HZeroEq c N hh := by
-  constructor
-  · intro hst
-    exact ⟨_, hst.hZeroEq hn h hS hN h0⟩
-  · rintro ⟨hh, hH⟩
-    exact (vpStationary_of_HZeroEq hn hS hN h0 (σ.firstVariation hn h hN) hH).1
-
 /-- **`δV[X_F] = I_F`** (the forms δ𝓕_h, Hess_h on C¹ fields (bounds, locality) + CKL-RIG Lemma 3.4): for any `C¹` field `X` that agrees on `Σ`
 with the test field `X_F(p) = Dil_{𝒞(p)}(p)` (`XFExt`), `δV[X] = ∫_Σ F dσ_H`. This reduces the input
 `dV_XF` of the rigidity theorem to the existence of a `C¹` extension of `X_F` off `Σ` (CKL-RIG Lemma 3.4). -/

@@ -9,7 +9,7 @@ normal `N` and partition of unity `σ` to `δ_r S` with
   `dδ_r` multiplies horizontal frame components by `r` and the `T`-component by `r²`, so `(r N_H, N_T)`
   is `g₁`-orthogonal to `dδ_r(T_pΣ)`;
 * the partition `χ_i ∘ δ_r⁻¹` (`HPerimeterData.dilate`), same basis.
-Then `IsUnitNormal`, `IsC3Reg`, `VPStable` and `V_c(Id) > 0` are preserved, `P_c`, `V_c` of `δ_r S` are
+Then `IsUnitNormal`, `VPStable` and `V_c(Id) > 0` are preserved, `P_c`, `V_c` of `δ_r S` are
 those of `S` precomposed with `δ_r` (so `P₀(δ_rΣ) = r^{2n+1}P₀(Σ)`, `|δ_rΩ| = r^{2n+2}|Ω|`), and
 `H₀' (δ_r p) = H₀(p)/r` (`H0C_dilate`), i.e. `H₀ ∘ δ_r⁻¹ = r H₀'`. With `H₀ ≡ h > 0` (CKL-RIG Lemma 3.1,) the dilate by `r = h/(2n)` has `H₀ ≡ 2n` and `C2_rigidity_final` applies (`C2_rigidity_general`).
 -/
@@ -60,10 +60,6 @@ lemma dilNormal_unit {r : ℝ} (hr : r ≠ 0) {M : V × ℝ} (hM : ‖M.1‖ ^ 2
   rw [inv_pow, hs]
   unfold dilQ at hq ⊢
   field_simp
-
-lemma dilNormal_one {M : V × ℝ} (hM : ‖M.1‖ ^ 2 + M.2 ^ 2 = 1) : dilNormal 1 M = M := by
-  have : dilQ 1 M = 1 := by simp [dilQ, hM]
-  ext <;> simp [dilNormal, this]
 
 lemma dilNormal_eq {r s : ℝ} {M : V × ℝ} (hs : Real.sqrt (dilQ r M) = s) :
     dilNormal r M = ((s⁻¹ * r) • M.1, s⁻¹ * M.2) := by
@@ -215,33 +211,6 @@ theorem IsUnitNormal.dilate {S : Set (V × ℝ)} {ι : Type*} {c : ι → C2Char
     intro y hy
     exact (contDiffAt_dilNormal (dilQ_pos hr (hN.unit _ ((c i).mapsTo hy)))).comp_contDiffWithinAt
       y (hN.contDiff i y hy)
-
-lemma regSet_dilate {S : Set (V × ℝ)} {ι : Type*} {c : ι → C2Chart E S}
-    {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) {r : ℝ} (hr : 0 < r) (i : ι) :
-    {y | y ∈ (dilAtlas hr.ne' c i).U ∧ (dilN r N ((dilAtlas hr.ne' c i).φ y)).1 ≠ 0} =
-      {y | y ∈ (c i).U ∧ (N ((c i).φ y)).1 ≠ 0} := by
-  ext y
-  change y ∈ (c i).U ∧ (dilN r N (dilL r ((c i).φ y))).1 ≠ 0 ↔ _
-  rw [dilN_dilL hr.ne']
-  constructor
-  · rintro ⟨hy, h⟩; exact ⟨hy, (dilNormal_fst_ne_zero hr (hN.unit _ ((c i).mapsTo hy))).mp h⟩
-  · rintro ⟨hy, h⟩; exact ⟨hy, (dilNormal_fst_ne_zero hr (hN.unit _ ((c i).mapsTo hy))).mpr h⟩
-
-/-- **the normalization H₀ = 2n by a dilation: `C³` regularity on `Σ_reg` is preserved.** -/
-theorem IsC3Reg.dilate {S : Set (V × ℝ)} {ι : Type*} {c : ι → C2Chart E S}
-    {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) (h3 : IsC3Reg c N) {r : ℝ} (hr : 0 < r) :
-    IsC3Reg (dilAtlas hr.ne' c) (dilN r N) where
-  chart i := by
-    rw [regSet_dilate hN hr i]
-    exact (dilL r).contDiff.comp_contDiffOn (h3.chart i)
-  normal i := by
-    rw [regSet_dilate hN hr i]
-    have e : (fun y => dilN r N ((dilAtlas hr.ne' c i).φ y)) = dilNormal r ∘ fun y => N ((c i).φ y) := by
-      funext y; exact dilN_dilL hr.ne' N _
-    rw [e]
-    intro y hy
-    exact (contDiffAt_dilNormal (dilQ_pos hr.ne' (hN.unit _ ((c i).mapsTo hy.1)))).comp_contDiffWithinAt
-      y (h3.normal i y hy)
 
 local notation "𝔪" => Module.finrank ℝ V
 
@@ -416,12 +385,6 @@ theorem Vc_dilate {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) (hr : 0 
   rw [orientC_dilate hN hr b hy]
   rfl
 
-/-- Homogeneity: `P₀(δ_r Σ) = r^{2n+1} P₀(Σ)` (chart form, `r > 0`). -/
-theorem Pc_dilate_id (hr : 0 < r) (b : Module.Basis (Fin 𝔪) ℝ E) :
-    (σ.dilate hr.ne').Pc b id = r ^ (𝔪 + 1) * σ.Pc b id := by
-  rw [Pc_dilate, Function.id_comp, ← Function.comp_id (dilL r : V × ℝ → V × ℝ),
-    σ.Pc_dil b differentiable_id hr.le]
-
 /-- Homogeneity: `|δ_r Ω| = r^{2n+2} |Ω|` (chart form, `r > 0`). -/
 theorem Vc_dilate_id {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) (hr : 0 < r)
     (b : Module.Basis (Fin 𝔪) ℝ E) :
@@ -483,38 +446,6 @@ namespace HPerimeterData
 
 variable {S : Set (V × ℝ)} {ι : Type*} {c : ι → C2Chart E S} (σ : HPerimeterData S c)
 
-/-- **CKL-RIG Lemma 3.1 from `H₀ ≡ h`**: if `H₀ ≡ h` on `Σ_reg` then `h (2n+2)|Ω| = (2n+1) P₀(Σ)` (chart form),
-by CKL-JS Proposition 2.7 tested with `Dil` and the homogeneity `δP₀[Dil] = (2n+1)P₀`,
-`δV[Dil] = (2n+2)|Ω|` (`n ≥ 2`). -/
-theorem hStat_mul_Vc_of_HZeroEq (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finrank ℝ E = 𝔪)
-    {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) {hh : ℝ} (hH : HZeroEq c N hh) :
-    hh * (((𝔪 : ℝ) + 2) * σ.Vc (σ.cbasis h) N id) = ((𝔪 : ℝ) + 1) * σ.Pc (σ.cbasis h) id := by
-  have hFV := (σ.firstVariation hn h hN DilC contDiff_DilC hh).2
-  have h0 : σ.integral N (fun i y => (H0C (c i) N y - hh) * speedC (c i) N DilC y) = 0 := by
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [setIntegral_congr_fun (c i).isOpen.measurableSet (g := fun _ => (0 : ℝ)), integral_zero]
-    intro y hy
-    by_cases hreg : (N ((c i).φ y)).1 = 0
-    · simp [weight_eq_zero hreg]
-    · simp [hH i y hy hreg]
-  rw [h0, σ.deltaP_DilC _ (by omega) hN, σ.deltaV_DilC _ hN] at hFV
-  linarith
-
-/-- **Positive volume from positive horizontal mean curvature**: `H₀ ≡ h > 0` on `Σ_reg` (and `Σ ≠ ∅`)
-implies `V_c(Id) = |Ω| > 0` (`n ≥ 2`). -/
-theorem Vc_pos_of_HZeroEq (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finrank ℝ E = 𝔪)
-    {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) {hh : ℝ} (hH : HZeroEq c N hh) (hh0 : 0 < hh)
-    (hne : S.Nonempty) : 0 < σ.Vc (σ.cbasis h) N id := by
-  have hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V := by rw [h, finrank_real_of_complex]
-  have hP : 0 < σ.Pc (σ.cbasis h) id := by
-    rw [σ.Pc_id _ hN]
-    exact σ.P0_pos (by omega) hE hne hN (σ.integrable_one (by omega) h hN)
-  have key := σ.hStat_mul_Vc_of_HZeroEq hn h hN hH
-  have h1 : 0 < ((𝔪 : ℝ) + 1) * σ.Pc (σ.cbasis h) id := by positivity
-  rw [← key] at h1
-  have h2 : 0 < ((𝔪 : ℝ) + 2) * σ.Vc (σ.cbasis h) N id := pos_of_mul_pos_right h1 hh0.le
-  exact pos_of_mul_pos_right h2 (by positivity)
-
 end HPerimeterData
 
 /-! ### Left translates of dilates of the unit Pansu surface -/
@@ -525,36 +456,17 @@ def modelSetDil (a : Heis V) (r : ℝ) : Set (V × ℝ) := (fun q : Heis V => to
 /-- `M` is the outward unit normal of `a · δ_r 𝒮` at `p` (in frame coordinates): either
 `p = a · δ_r ι(u,ζ)` and `M` is the image `dilNormal r (N_𝒮(u,ζ))` of the outward normal of `𝒮` at
 `ι(u,ζ)`, or `p = a · δ_r(0, ±π/4)` is a pole and `M = ±T`. For `r = 1` this is
-`IsOutwardNormalAt` (`isOutwardNormalDilAt_one`). -/
+`IsOutwardNormalAt`. -/
 def IsOutwardNormalDilAt (a : Heis V) (r : ℝ) (p : V × ℝ) (M : V × ℝ) : Prop :=
   (∃ u ζ, |u| < Real.pi / 2 ∧ ‖ζ‖ = 1 ∧ Heis.ofProd p = a * dil r (ι u ζ) ∧
       M = dilNormal r (Nm u ζ)) ∨
   (Heis.ofProd p = a * dil r ⟨0, Real.pi / 4⟩ ∧ M = ((0 : V), (1 : ℝ))) ∨
   (Heis.ofProd p = a * dil r ⟨0, -(Real.pi / 4)⟩ ∧ M = ((0 : V), (-1 : ℝ)))
 
-/-- Sanity: `a · δ_1 𝒮 = 𝒮_a`. -/
-lemma modelSetDil_one (a : Heis V) : modelSetDil a 1 = modelSet a := by
-  simp [modelSetDil, modelSet, dil_one]
-
 lemma dilNormal_vert {r : ℝ} {s : ℝ} (hs : s ^ 2 = 1) :
     dilNormal r (((0 : V), s) : V × ℝ) = ((0 : V), s) := by
   have : dilQ r (((0 : V), s) : V × ℝ) = 1 := by simp [dilQ, hs]
   ext <;> simp [dilNormal, this]
-
-/-- Sanity: for `r = 1`, `IsOutwardNormalDilAt` is `IsOutwardNormalAt`. -/
-lemma isOutwardNormalDilAt_one (a : Heis V) (p M : V × ℝ) :
-    IsOutwardNormalDilAt a 1 p M ↔ IsOutwardNormalAt a p M := by
-  unfold IsOutwardNormalDilAt IsOutwardNormalAt
-  simp only [dil_one]
-  constructor
-  · rintro (⟨u, ζ, hu, hζ, hp, hM⟩ | h | h)
-    · exact Or.inl ⟨u, ζ, hu, hζ, hp, by rw [hM, dilNormal_one (Nm_unit hζ u)]⟩
-    · exact Or.inr (Or.inl h)
-    · exact Or.inr (Or.inr h)
-  · rintro (⟨u, ζ, hu, hζ, hp, hM⟩ | h | h)
-    · exact Or.inl ⟨u, ζ, hu, hζ, hp, by rw [hM, dilNormal_one (Nm_unit hζ u)]⟩
-    · exact Or.inr (Or.inl h)
-    · exact Or.inr (Or.inr h)
 
 lemma ofProd_dilL (r : ℝ) (p : V × ℝ) : Heis.ofProd (dilL r p) = dil r (Heis.ofProd p) := by
   rw [dilL_eq_dil, Heis.ofProd_toProd]
@@ -653,71 +565,11 @@ theorem C2_rigidity_general (hn : 2 ≤ Module.finrank ℂ V)
   obtain ⟨a, r, hr, h1, h2, h3, -, -⟩ := C2_rigidity_general_radius hn hE hS c hN σ hst h0
   exact ⟨a, r, hr, h1, h2, h3⟩
 
-/-- The `C³`-route form of `C2_rigidity_general` (historical statement, kept for reference): the extra
-hypothesis `IsC3Reg` is not needed. -/
-theorem C2_rigidity_C3_general (hn : 2 ≤ Module.finrank ℂ V)
-    (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) {S : Set (V × ℝ)} (hS : IsCompact S)
-    {ι : Type*} (c : ι → C2Chart E S) {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N)
-    (_h3 : IsC3Reg c N) (σ : HPerimeterData S c)
-    (hst : σ.VPStable (σ.cbasis (finrank_E_eq hE)) N)
-    (h0 : 0 < σ.Vc (σ.cbasis (finrank_E_eq hE)) N id) :
-    ∃ a : Heis V, ∃ r : ℝ, 0 < r ∧ S = modelSetDil a r ∧
-      (∀ p ∈ S, IsOutwardNormalDilAt a r p (N p)) ∧
-      HZeroEq c N (2 * (Module.finrank ℂ V : ℝ) / r) :=
-  C2_rigidity_general hn hE hS c hN σ hst h0
-
 /-! ### Non-vacuity on the model -/
 
 section Model
 
 variable [MeasurableSpace V] [BorelSpace V]
-
-/-- **`0 < V_c` on `𝒮_a`** (`n ≥ 2`): for every partition of unity on the model atlas of `𝒮_a`, with the
-outward normal, the enclosed chart volume is positive (`H₀ ≡ 2n > 0` on `𝒮_a`, `Vc_pos_of_HZeroEq`). -/
-theorem model_Vc_pos (hn : 2 ≤ Module.finrank ℂ V) (a : Heis V)
-    (σ : HPerimeterData (modelSet a) (modelAtlas a)) (h : Module.finrank ℝ V = 𝔪) :
-    0 < σ.Vc (σ.cbasis h) (modelNormal a) id := by
-  have hm : (0 : ℝ) < 2 * (Module.finrank ℂ V : ℝ) := by
-    have : (2 : ℝ) ≤ Module.finrank ℂ V := by exact_mod_cast hn
-    positivity
-  exact σ.Vc_pos_of_HZeroEq hn h (modelAtlas_isUnitNormal a) (model_HZeroEq a) hm
-    (isConnected_modelSet (by omega) a).nonempty
-
-/-- Non-vacuity of `C2_rigidity_final` / `C2_rigidity_general` (and of their `C³` forms): on `𝒮_a ⊂ ℍ²`
-every hypothesis except `VPStable` holds (`VPStable` for Pansu bubbles is not claimed by the source; it follows from
-the sharp isoperimetric inequality). -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) :
-    ∃ σ : HPerimeterData (modelSet a) (modelAtlas a),
-      IsCompact (modelSet a) ∧ IsUnitNormal (modelSet a) (modelAtlas a) (modelNormal a) ∧
-      IsC3Reg (modelAtlas a) (modelNormal a) ∧
-      0 < σ.Vc (σ.cbasis (finrank_E_eq (by simp [finrank_real_of_complex]))) (modelNormal a) id ∧
-      HZeroEq (modelAtlas a) (modelNormal a)
-        (2 * (Module.finrank ℂ (EuclideanSpace ℂ (Fin 2)) : ℝ)) := by
-  obtain ⟨σ⟩ := modelAtlas_hPerimeterData a
-  exact ⟨σ, isCompact_modelSet a, modelAtlas_isUnitNormal a, modelAtlas_isC3Reg a,
-    model_Vc_pos (by simp) a σ _, model_HZeroEq a⟩
-
-/-- Sanity check of the scaling law `H0C_dilate`: the dilate `δ_r 𝒮_a` has `H₀ ≡ 2n/r`, and it satisfies
-the hypotheses of `C2_rigidity_general` (and `IsC3Reg`) except `VPStable` (unit normal, compact,
-positive volume); `IsC3Reg` is also shown, though no longer needed. -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) {r : ℝ} (hr : 0 < r) :
-    HZeroEq (dilAtlas hr.ne' (modelAtlas a)) (dilN r (modelNormal a))
-        (2 * (Module.finrank ℂ (EuclideanSpace ℂ (Fin 2)) : ℝ) / r) ∧
-      IsUnitNormal (dilL r '' modelSet a) (dilAtlas hr.ne' (modelAtlas a)) (dilN r (modelNormal a)) ∧
-      IsC3Reg (dilAtlas hr.ne' (modelAtlas a)) (dilN r (modelNormal a)) ∧
-      IsCompact (dilL r '' modelSet a) ∧
-      ∃ σ : HPerimeterData (dilL r '' modelSet a) (dilAtlas hr.ne' (modelAtlas a)),
-        0 < σ.Vc (σ.cbasis (finrank_E_eq (by simp [finrank_real_of_complex])))
-          (dilN r (modelNormal a)) id := by
-  obtain ⟨σ⟩ := modelAtlas_hPerimeterData a
-  refine ⟨?_, (modelAtlas_isUnitNormal a).dilate hr.ne',
-    (modelAtlas_isC3Reg a).dilate (modelAtlas_isUnitNormal a) hr,
-    (isCompact_modelSet a).image (dilL r).continuous, σ.dilate hr.ne', ?_⟩
-  · have := (model_HZeroEq a).dilate (by simp [finrank_real_of_complex])
-      (modelAtlas_isUnitNormal a) hr
-    rwa [inv_mul_eq_div] at this
-  · rw [σ.Vc_dilate_id (modelAtlas_isUnitNormal a) hr]
-    exact mul_pos (pow_pos hr _) (model_Vc_pos (by simp) a σ _)
 
 end Model
 

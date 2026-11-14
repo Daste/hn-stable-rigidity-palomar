@@ -101,21 +101,6 @@ lemma vdensDeriv2_zero_eq (W : V × ℝ → V × ℝ) (y : E) :
   simp only [vdensDeriv2, vmix, zero_smul, add_zero, zero_mul]
   ring
 
-/-- Sanity check of the projected form of `b`: `b(U,W) = ⟨Π_GĠ_U, Π_GĠ_W⟩/|G| + ⟨Ĝ, G_{UW}⟩` with
-`Π_G X = X − ⟨Ĝ,X⟩Ĝ`, `Ĝ = G/|G|` (the second derivative of |G|). -/
-lemma hdensP_eq_proj (U W : V × ℝ → V × ℝ) (y : E) (h0 : gdens0 ch b y ≠ 0) :
-    hdensP ch b U W y =
-      rip (gdot ch b U y - (rip (gdens0 ch b y) (gdot ch b U y) / ‖gdens0 ch b y‖ ^ 2 : ℝ) •
-          gdens0 ch b y)
-        (gdot ch b W y - (rip (gdens0 ch b y) (gdot ch b W y) / ‖gdens0 ch b y‖ ^ 2 : ℝ) •
-          gdens0 ch b y) / ‖gdens0 ch b y‖ +
-      rip (gdens0 ch b y) (gmix ch b U W y) / ‖gdens0 ch b y‖ := by
-  have hp : 0 < ‖gdens0 ch b y‖ := norm_pos_iff.mpr h0
-  simp only [hdensP, rip_sub_left, rip_sub_right, rip_rsmul_left, rip_rsmul_right, rip_self,
-    rip_comm (gdot ch b U y) (gdens0 ch b y)]
-  field_simp
-  ring
-
 end Densities
 
 /-! ### Linearity, symmetry, continuity -/

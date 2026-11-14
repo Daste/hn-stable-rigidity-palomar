@@ -89,11 +89,6 @@ theorem norm_jX_sq {n : ℕ} (φ : ℝ × JacobiSpectrum.V n → ℝ) (hφ : Con
   filter_upwards [coeFn_jX φ hφ] with p hp
   rw [hp, real_inner_apply, sq]
 
-theorem IsTest.continuous {n : ℕ} {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ : JacobiSpectrum.IsTest φ) :
-    Continuous φ :=
-  hφ.1.continuous
-
-
 /-! ### The radial exponent `ϱ_{d,m}` -/
 
 /-- `Λ_{d,m} ≥ 0` for `m ≤ d`. -/
@@ -258,7 +253,6 @@ theorem encard_prodEig_lt (n : ℕ) (s : ℝ) :
       {q : ℕ × ℕ × ℕ × ℕ | JacobiSpectrum.IsIndex n q ∧
         JacobiSpectrum.eig n q.1 q.2.1 q.2.2.1 < s}.encard := by
   rw [← image_reidx, (reidx_injective n).injOn.encard_image]
-
 
 /-! ### Sanity check -/
 

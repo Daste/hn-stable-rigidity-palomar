@@ -49,11 +49,6 @@ instance : Group (Heis V) where
   mul_one p := by ext <;> simp [ω_zero_right]
   inv_mul_cancel p := by ext <;> simp [ω_neg_left, ω_self]
 
-/-- Sanity check: the group is not abelian, the commutator is vertical:
-`p q = q p · (0, 2 ω(p,q))`. -/
-lemma mul_comm_defect (p q : Heis V) : (p * q).t - (q * p).t = 2 * ω p.z q.z := by
-  simp [ω_antisymm q.z p.z]; ring
-
 /-- Dilations `δ_r(z,t) = (rz, r²t)`. -/
 def dil (r : ℝ) (p : Heis V) : Heis V := ⟨(r : ℂ) • p.z, r ^ 2 * p.t⟩
 
@@ -78,15 +73,6 @@ def Θ (p : Heis V) (v : V × ℝ) : ℝ := v.2 + rip (I • p.z) v.1
 
 /-- Frame coordinates `(horizontal part, T-component)` of a coordinate tangent vector. -/
 def frame (p : Heis V) (v : V × ℝ) : V × ℝ := (v.1, Θ p v)
-
-/-- Inverse of `frame`: the coordinate vector with given frame coordinates. -/
-def ofFrame (p : Heis V) (w : V × ℝ) : V × ℝ := (w.1, w.2 - rip (I • p.z) w.1)
-
-lemma frame_ofFrame (p : Heis V) (w : V × ℝ) : frame p (ofFrame p w) = w := by
-  simp [frame, ofFrame, Θ]
-
-lemma ofFrame_frame (p : Heis V) (v : V × ℝ) : ofFrame p (frame p v) = v := by
-  simp [frame, ofFrame, Θ]
 
 /-- The `g₁` pairing of a vector `N = (N_H, N_T)` given in frame coordinates with a coordinate
 tangent vector `v` at `p`. -/
@@ -134,104 +120,15 @@ lemma g1pair_dL (a p : Heis V) (N v : V × ℝ) : g1pair (a * p) N (dL a v) = g1
 section Frame
 variable {n : ℕ}
 
-/-- `X_j = ∂_{x_j} + y_j ∂_t` in coordinates (the conventions for ℍⁿ). -/
-def Xj (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) : EuclideanSpace ℂ (Fin n) × ℝ :=
-  (EuclideanSpace.single j 1, (p.z j).im)
-
-/-- `Y_j = ∂_{y_j} − x_j ∂_t` in coordinates (the conventions for ℍⁿ). -/
-def Yj (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) : EuclideanSpace ℂ (Fin n) × ℝ :=
-  (EuclideanSpace.single j I, -(p.z j).re)
-
-/-- `X_j` is the left-invariant field equal to `∂_{x_j}` at the origin. -/
-lemma Xj_leftInvariant (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) :
-    dL p (EuclideanSpace.single j 1, 0) = Xj j p := by
-  simp [dL, Xj, ω_euclidean_single]
-
-/-- `Y_j` is the left-invariant field equal to `∂_{y_j}` at the origin. -/
-lemma Yj_leftInvariant (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) :
-    dL p (EuclideanSpace.single j I, 0) = Yj j p := by
-  simp [dL, Yj, ω_euclidean_single]
-
-/-- `X_j, Y_j` are horizontal (`Θ = 0`), with frame coordinates `e_j` and `i e_j`:
-in the identification `𝒟 ≅ ℂⁿ`, `J X_j = Y_j`. -/
-lemma frame_Xj (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) :
-    frame p (Xj j p) = (EuclideanSpace.single j 1, 0) := by
-  rw [← Xj_leftInvariant]
-  have := frame_dL p 1 (EuclideanSpace.single j 1, 0)
-  simp only [mul_one] at this
-  rw [this]; simp [frame, Θ]
-
-lemma frame_Yj (j : Fin n) (p : Heis (EuclideanSpace ℂ (Fin n))) :
-    frame p (Yj j p) = (EuclideanSpace.single j I, 0) := by
-  rw [← Yj_leftInvariant]
-  have := frame_dL p 1 (EuclideanSpace.single j I, 0)
-  simp only [mul_one] at this
-  rw [this]; simp [frame, Θ]
-
 end Frame
 
 /-! ### Lie bracket of left-invariant horizontal fields -/
-
-/-- The left-invariant field with frame coordinates `(X, 0)`, in coordinates on `V × ℝ`. -/
-def liField (X : V) (q : V × ℝ) : V × ℝ := (X, ω q.1 X)
-
-/-- The Lie bracket of two vector fields on `V × ℝ`, `[A,B] = DB·A − DA·B`. -/
-def bracket (A B : V × ℝ → V × ℝ) (q : V × ℝ) : V × ℝ :=
-  fderiv ℝ B q (A q) - fderiv ℝ A q (B q)
-
-/-- The continuous ℝ-linear map `q ↦ (0, ω(q.1, X))`. -/
-def liLin (X : V) : (V × ℝ) →L[ℝ] (V × ℝ) :=
-  ContinuousLinearMap.prod 0
-    (Complex.imCLM.comp (((innerSL ℂ X).restrictScalars ℝ).comp (ContinuousLinearMap.fst ℝ V ℝ)))
-
-lemma liField_eq (X : V) : liField X = fun q => ((X, 0) : V × ℝ) + liLin X q := by
-  funext q; simp [liField, liLin, ω]
-
-lemma fderiv_liField (X : V) (q : V × ℝ) : fderiv ℝ (liField X) q = liLin X := by
-  rw [liField_eq]
-  rw [fderiv_const_add]
-  exact (liLin X).fderiv
-
-/-- `[X̃, Ỹ] = −2⟨JX,Y⟩ T` for left-invariant horizontal fields (proof of the horizontal shape operator of a level set). -/
-lemma bracket_liField (X Y : V) (q : V × ℝ) :
-    bracket (liField X) (liField Y) q = (0, -2 * rip (I • X) Y) := by
-  simp only [bracket, fderiv_liField]
-  simp only [liLin, ContinuousLinearMap.prod_apply, ContinuousLinearMap.coe_comp,
-    Function.comp_apply, liField, ContinuousLinearMap.coe_fst', ContinuousLinearMap.coe_restrictScalars',
-    innerSL_apply_apply, Complex.imCLM_apply, zero_apply, Prod.mk_sub_mk, sub_zero]
-  have h1 : (inner ℂ Y X).im = ω X Y := rfl
-  have h2 : (inner ℂ X Y).im = ω Y X := rfl
-  rw [h1, h2, ω_antisymm Y X, ω_eq_neg_rip_I]
-  ext <;> simp; ring
-
-/-- In particular `[X_j, Y_j] = −2T` (the conventions for ℍⁿ, "Conventions"). -/
-lemma bracket_Xj_Yj {n : ℕ} (j : Fin n) (q : EuclideanSpace ℂ (Fin n) × ℝ) :
-    bracket (liField (EuclideanSpace.single j 1)) (liField (EuclideanSpace.single j I)) q = (0, -2) := by
-  rw [bracket_liField]
-  simp [rip_smul_left, EuclideanSpace.inner_single_left]
-
-/-- The coordinate field `liField X` is the left translate of `X` (consistency with `dL`). -/
-lemma liField_eq_dL (X : V) (p : Heis V) : liField X (toProd p) = dL p (X, 0) := by
-  simp [liField, dL, toProd]
 
 /-! ### Dilation field -/
 
 /-- The dilation field `Dil = Σ (x_j ∂_{x_j} + y_j ∂_{y_j}) + 2t ∂_t` in coordinates
 (the dilation field D). -/
 def Dil (p : Heis V) : V × ℝ := (p.z, 2 * p.t)
-
-/-- `Dil` generates the dilations `δ_{e^τ}`. -/
-lemma hasDerivAt_dil_exp (p : Heis V) :
-    HasDerivAt (fun τ : ℝ => toProd (dil (Real.exp τ) p)) (Dil p) 0 := by
-  simp only [toProd, dil, Dil]
-  refine HasDerivAt.prodMk ?_ ?_
-  · have h1 : HasDerivAt (fun τ : ℝ => ((Real.exp τ : ℝ) : ℂ)) ((Real.exp 0 : ℝ) : ℂ) 0 :=
-      (Real.hasDerivAt_exp 0).ofReal_comp
-    have := h1.smul_const p.z
-    simpa using this
-  · have h1 := ((Real.hasDerivAt_exp 0).pow 2).mul_const p.t
-    refine HasDerivAt.congr_deriv h1 ?_
-    simp
 
 /-- The frame coordinates of `Dil` at `(z,t)` are `(z, 2t)`: horizontal part `z`, vertical part `2t`
 (the dilation field D). -/
@@ -240,36 +137,6 @@ lemma frame_Dil (p : Heis V) : frame p (Dil p) = (p.z, 2 * p.t) := by
 
 /-- The dilation field about `a`: generator of `τ ↦ a · δ_{e^τ}(a⁻¹ · x)` (the test field). -/
 def DilAt (a x : Heis V) : V × ℝ := dL a (Dil (a⁻¹ * x))
-
-lemma hasDerivAt_DilAt (a x : Heis V) :
-    HasDerivAt (fun τ : ℝ => toProd (a * dil (Real.exp τ) (a⁻¹ * x))) (DilAt a x) 0 := by
-  -- `a * q` is affine in the coordinates of `q`
-  have hq := hasDerivAt_dil_exp (a⁻¹ * x)
-  have h : (fun τ : ℝ => toProd (a * dil (Real.exp τ) (a⁻¹ * x))) =
-      fun τ => (fun w : V × ℝ => (a.z + w.1, a.t + w.2 + ω a.z w.1))
-        (toProd (dil (Real.exp τ) (a⁻¹ * x))) := by
-    funext τ; simp [toProd]
-  rw [h]
-  have hL : HasFDerivAt (fun w : V × ℝ => (a.z + w.1, a.t + w.2 + ω a.z w.1))
-      (ContinuousLinearMap.prod (ContinuousLinearMap.fst ℝ V ℝ)
-        (ContinuousLinearMap.snd ℝ V ℝ -
-          Complex.imCLM.comp (((innerSL ℂ a.z).restrictScalars ℝ).comp (ContinuousLinearMap.fst ℝ V ℝ))))
-      (toProd (dil (Real.exp 0) (a⁻¹ * x))) := by
-    have e : (fun w : V × ℝ => (a.z + w.1, a.t + w.2 + ω a.z w.1)) = fun w => (a.z, a.t) +
-        (ContinuousLinearMap.prod (ContinuousLinearMap.fst ℝ V ℝ)
-          (ContinuousLinearMap.snd ℝ V ℝ -
-            Complex.imCLM.comp (((innerSL ℂ a.z).restrictScalars ℝ).comp
-              (ContinuousLinearMap.fst ℝ V ℝ)))) w := by
-      funext w; ext
-      · simp
-      · simp [ω, im_inner_comm w.1 a.z]; ring
-    rw [e]
-    exact (ContinuousLinearMap.hasFDerivAt _).const_add _
-  refine HasDerivAt.congr_deriv (hL.comp_hasDerivAt (0 : ℝ) hq) ?_
-  have hn : ((‖a.z‖ : ℂ) ^ 2).im = 0 := by norm_cast
-  simp only [DilAt, dL, Dil, ω, mul_z, mul_t, inv_z, inv_t]
-  simp [im_inner_comm _ a.z, inner_add_right, inner_neg_right, inner_add_left, inner_neg_left]
-  rw [hn]; ring
 
 /-- The frame coordinates of `Dil_a` at `x` are those of `Dil` at `a⁻¹ x`. -/
 lemma frame_DilAt (a x : Heis V) : frame x (DilAt a x) = ((a⁻¹ * x).z, 2 * (a⁻¹ * x).t) := by

@@ -7,9 +7,6 @@ polynomial `F ∈ ℂ[z_1, …, z_N, z̄_1, …, z̄_N]` (`MvPolynomial (Var V) 
 `z_j ↦ (1, 0)`, `z̄_j ↦ (0, 1)` (`Hb V p q`); `Hs V a b = Hb a b ⊔ Hb b a` collects the bidegrees of
 total degree `a + b` and Hopf frequency `±(a − b)`.
 
-* `ev_injective`: a polynomial in `(z, z̄)` vanishing on `V` is zero (substitute `z = u + iv`,
-  `z̄ = u − iv`, an invertible change of variables, and use the combinatorial Nullstellensatz on a
-  grid of real points);
 * `finrank_Hb`: `dim_ℂ Hb a b = C(N+a−1, a) C(N+b−1, b)` (monomials ↔ `Sym(N, a) × Sym(N, b)`),
   `finrank_Hs`: `dim_ℂ Hs a b = (2 − δ_{ab}) C(N+a−1, a) C(N+b−1, b)`;
 * on bidegree `(p, q)` (from the inductive invariants `Good` of `CRPoly`): the Hopf field acts by
@@ -63,9 +60,6 @@ lemma ev_C (c : ℂ) : ev (MvPolynomial.C c : MvPolynomial (Var V) ℂ) = fun _ 
 lemma ev_zero : ev (0 : MvPolynomial (Var V) ℂ) = fun _ => 0 := by
   funext x; simp [ev]
 
-lemma ev_one : ev (1 : MvPolynomial (Var V) ℂ) = fun _ => 1 := by
-  funext x; simp [ev]
-
 lemma ev_X_inl (j : Fin (Module.finrank ℂ V)) :
     ev (MvPolynomial.X (Sum.inl j) : MvPolynomial (Var V) ℂ) = fun x => zr j x := by
   funext x; simp [ev, pt]
@@ -105,7 +99,6 @@ lemma Hb_induction {p q : ℕ} {P : MvPolynomial (Var V) ℂ → Prop} (h0 : P 0
   | zero => exact h0
   | add x y _ _ hx hy => exact hadd x y hx hy
   | smul c x _ hx => exact hsmul c x hx
-
 
 /-! ### Monomials -/
 
@@ -181,7 +174,6 @@ lemma prodX_mem_Hb {p q : ℕ} (s : Fin p → Fin (Module.finrank ℂ V))
   convert h3 using 1
   ext <;> simp
 
-
 lemma good_ev_monomial {p q : ℕ} {d : Var V →₀ ℕ} (hd : Finsupp.weight (bw V) d = (p, q)) :
     Good (V := V) (p + q) ((p : ℤ) - q) (ev (MvPolynomial.monomial d 1)) := by
   obtain ⟨p', q', s, t, hw, he⟩ := ev_monomial_eq_mono (V := V) d
@@ -212,10 +204,6 @@ theorem ev_mem_Poly {p q : ℕ} {F : MvPolynomial (Var V) ℂ} (hF : F ∈ Hb V 
   · intro F G hF hG; rw [ev_add]; exact (Poly V _).add_mem hF hG
   · intro c F hF; rw [ev_smul]; exact (Poly V _).smul_mem c hF
   · intro d hd; exact (good_ev_monomial hd).mem
-
-theorem contDiff_ev_of_mem {p q : ℕ} {F : MvPolynomial (Var V) ℂ} (hF : F ∈ Hb V p q) :
-    ContDiff ℝ ∞ (ev F) :=
-  contDiff_of_mem_Poly (ev_mem_Poly hF)
 
 theorem contDiff_ev (F : MvPolynomial (Var V) ℂ) : ContDiff ℝ ∞ (ev F) := by
   induction F using MvPolynomial.induction_on with
@@ -299,7 +287,6 @@ theorem ev_smul_apply {p q : ℕ} {F : MvPolynomial (Var V) ℂ} (hF : F ∈ Hb 
     simp only [mono, hzr, hzc, Finset.prod_mul_distrib, Finset.prod_const, Finset.card_univ,
       Fintype.card_fin]
     ring
-
 
 /-! ### `|x|²` -/
 
@@ -415,15 +402,6 @@ theorem ev_eq_zero {F : MvPolynomial (Var V) ℂ} (hF : ∀ x : V, ev F x = 0) :
   rw [map_zero] at this
   rw [← this]
   exact (congrArg (fun φ => φ F) realSubInv_comp).symm
-
-
-theorem ev_injective : Function.Injective (ev : MvPolynomial (Var V) ℂ → V → ℂ) := by
-  intro F G h
-  rw [← sub_eq_zero]
-  refine ev_eq_zero fun x => ?_
-  have := congrFun h x
-  simp only [ev, map_sub] at this ⊢
-  rw [this, sub_self]
 
 /-! ### Dimensions -/
 

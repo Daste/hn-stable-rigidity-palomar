@@ -1,7 +1,7 @@
 /-
 CKL-RIG Lemma B.1 with a chart-wise right side (used in CKL-RIG Proposition 4.6, where the weak
 divergence `−α LF` of `α²∇^H_Σ a` is given chart by chart): `divergence_extension_cut_chart`, the
-proof of `divergence_extension_cut` with `ψ f` replaced by a chart-wise integrand `F`.
+one-function proof of CKL-RIG Lemma B.1 with `ψ f` replaced by a chart-wise integrand `F`.
 -/
 module
 
@@ -33,8 +33,8 @@ variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {ι : Type
   {c : ι → C2Chart E S} (σ : HPerimeterData S c) {N : V × ℝ → V × ℝ}
 
 /-- CKL-RIG Lemma B.1 for one `C¹` function `ψ`, with a chart-wise right side `F` (in the
-source `F = ψ f`; here `f` need not be a function on the ambient space): the proof of
-`divergence_extension_cut` verbatim. For the record, the original docstring: the proof for one `ψ`: if `ψ f ∈ L¹(σ_H)` and the weak
+source `F = ψ f`; here `f` need not be a function on the ambient space): the one-function
+proof of CKL-RIG Lemma B.1: if `ψ f ∈ L¹(σ_H)` and the weak
 identity holds for the cut-off functions `ψ ψ_τ` (`ψ_τ = cutoff N τ`, zero on `{|N_H| ≤ τ}`), then it holds
 for `ψ`. -/
 theorem divergence_extension_cut_chart (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finrank ℝ E = 𝔪)

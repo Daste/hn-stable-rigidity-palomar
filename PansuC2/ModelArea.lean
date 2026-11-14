@@ -35,22 +35,6 @@ def gramChart (u : ℝ) (ζ : V) {m : ℕ} (w : Fin m → V) : Matrix (Fin 2 ⊕
   fun i j => g1 (ι u ζ) (Xc u (chartDir ζ w i).1 ζ (chartDir ζ w i).2)
     (Xc u (chartDir ζ w j).1 ζ (chartDir ζ w j).2)
 
-/-- The chart directions are orthonormal in `ℝ × V` (`ℝ × T_ζ𝕊^{2n−1}`). -/
-lemma chartDir_orthonormal {ζ : V} (hζ : ‖ζ‖ = 1) {m : ℕ} {w : Fin m → V}
-    (hw : ∀ k l, rip (w k) (w l) = if k = l then 1 else 0) (hwζ : ∀ k, inner ℂ ζ (w k) = 0)
-    (i j : Fin 2 ⊕ Fin m) :
-    (chartDir ζ w i).1 * (chartDir ζ w j).1 + rip (chartDir ζ w i).2 (chartDir ζ w j).2 =
-      if i = j then 1 else 0 := by
-  have hwζ' : ∀ k, inner ℂ (w k) ζ = 0 := fun k => inner_w_zeta (hwζ k)
-  have hIζ : rip (I • ζ) (I • ζ) = 1 := by rw [rip_I_I, rip_self, hζ]; norm_num
-  have hIw : ∀ k, rip (I • ζ) (w k) = 0 := fun k => by simp [rip, inner_smul_left, hwζ]
-  have hwI : ∀ k, rip (w k) (I • ζ) = 0 := fun k => by rw [rip_comm]; exact hIw k
-  rcases i with i | i <;> rcases j with j | j
-  · fin_cases i <;> fin_cases j <;> simp [chartDir, hIζ]
-  · fin_cases i <;> simp [chartDir, hIw]
-  · fin_cases j <;> simp [chartDir, hwI]
-  · simp only [chartDir, zero_mul, zero_add, hw, Sum.inr.injEq]
-
 /-- `|cos u e^{−iu}|² = cos²u`. -/
 lemma conj_chart_coeff_mul (u : ℝ) :
     (starRingEnd ℂ) ((Real.cos u : ℂ) * eJ (-u)) * ((Real.cos u : ℂ) * eJ (-u)) =
@@ -176,20 +160,5 @@ def sphereFrame {ζ : V} (hζ : ‖ζ‖ = 1) {m : ℕ} (w : Fin m → V)
     simp only [Fin.cons_zero, Fin.cons_succ]
     rw [← e, ← Complex.coe_smul]
     abel
-
-/-- CKL-JS Corollary 3.2 with `m = 2n − 2` forced: if `(w_k)` is an orthonormal basis of `ζ^{⊥_ℂ}`, then
-`m + 2 = 2n` and the densities are `ι^*σ₁ = cos^{2n−1}u` and `ι^*σ_H = cos^{2n}u`
-(`n = dim_ℂ V`). -/
-theorem area_density_model_basis [FiniteDimensional ℂ V] {u : ℝ} (hu : |u| < Real.pi / 2) {ζ : V}
-    (hζ : ‖ζ‖ = 1) {m : ℕ} {w : Fin m → V} (hw : ∀ k l, rip (w k) (w l) = if k = l then 1 else 0)
-    (hwζ : ∀ k, inner ℂ ζ (w k) = 0) (hspan : ∀ v, inner ℂ ζ v = 0 → v = ∑ k, rip v (w k) • w k) :
-    m + 2 = 2 * Module.finrank ℂ V ∧
-    Real.sqrt (gramChart u ζ w).det = Real.cos u ^ (2 * Module.finrank ℂ V - 1) ∧
-    Real.cos u * Real.sqrt (gramChart u ζ w).det = Real.cos u ^ (2 * Module.finrank ℂ V) := by
-  have hm := (sphereFrame hζ w hw hwζ hspan).card_eq hζ
-  obtain ⟨_, h2, h3⟩ := area_density_model hu hζ hw hwζ
-  refine ⟨hm, ?_, ?_⟩
-  · rw [h2, show 2 * Module.finrank ℂ V - 1 = m + 1 by omega]
-  · rw [h3, show 2 * Module.finrank ℂ V = m + 2 by omega]
 
 end PansuC2

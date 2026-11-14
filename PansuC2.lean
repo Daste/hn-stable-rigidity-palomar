@@ -9,10 +9,8 @@ public import PansuC2.Gauss
 public import PansuC2.Dilation
 public import PansuC2.Centre
 public import PansuC2.CentreDifferential
-public import PansuC2.LocalIdentity
 public import PansuC2.Critical
 public import PansuC2.Boundary
-public import PansuC2.Shape
 public import PansuC2.Regularity
 public import PansuC2.CharInterior
 public import PansuC2.ModelArea
@@ -50,7 +48,6 @@ public import PansuC2.FluxIdentity
 public import PansuC2.EnergyIntegrable
 public import PansuC2.NormalExtension
 public import PansuC2.DivergenceExtension
-public import PansuC2.LFAlgebra
 public import PansuC2.WeakCalculus
 public import PansuC2.DivergenceLocal
 public import PansuC2.RigidityC3
@@ -78,7 +75,6 @@ public import PansuC2.PairingApprox
 public import PansuC2.TangentialChart
 public import PansuC2.TangentialGlobal
 public import PansuC2.VerticalHessian
-public import PansuC2.ModelC3
 public import PansuC2.HPerimeterExists
 public import PansuC2.TranslationC3
 public import PansuC2.WeakLF
@@ -89,7 +85,6 @@ public import PansuC2.DivergenceChartwise
 public import PansuC2.HessianXFLemmas
 public import PansuC2.HessianXFField
 public import PansuC2.HessianXF
-public import PansuC2.ModelPotential
 public import PansuC2.RigidityC3XF
 public import PansuC2.Step2
 public import PansuC2.RigidityC3Final

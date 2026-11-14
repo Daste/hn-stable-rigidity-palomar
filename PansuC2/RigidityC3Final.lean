@@ -3,8 +3,6 @@
 `C2_rigidity_C3_step2` with its last analytic hypothesis `step2` (CKL-RIG Theorem 4.1 Step 2)
 discharged by `HPerimeterData.step2` (CKL-RIG Proposition 3.3 tested with `u cos²u ψ`, CKL-RIG Lemma 4.2 tested with
 `ωψ`, the chart form of CKL-RIG (2.9), and CKL-RIG Lemma B.1 for `Y_ω + u∇^H_Σ u`).
-
-Non-vacuity: the hypotheses of `weak_codazzi` and of `step2` hold on `𝒮_a ⊂ ℍ²` (`example`s).
 -/
 module
 
@@ -49,41 +47,5 @@ theorem C2_rigidity_final (hn : 2 ≤ Module.finrank ℂ V)
     ∃ a : Heis V, S = modelSet a ∧ ∀ p ∈ S, IsOutwardNormalAt a p (N p) :=
   C2_rigidity_C3_step2 hn hE hS c hN σ hst h0 hH0
     fun _ => σ.step2 hn (finrank_E_eq hE) hS hN hH0
-
-/-- The `C³`-route form of `C2_rigidity_final` (historical statement, kept for reference): the extra
-hypothesis `IsC3Reg` (charts `C³`, `N∘φ ∈ C²` on `Σ_reg`) is not needed. -/
-theorem C2_rigidity_C3_final (hn : 2 ≤ Module.finrank ℂ V)
-    (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hS : IsCompact S) {ι : Type*}
-    (c : ι → C2Chart E S) {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N) (_h3 : IsC3Reg c N)
-    (σ : HPerimeterData S c)
-    (hst : σ.VPStable (σ.cbasis (finrank_E_eq hE)) N)
-    (h0 : 0 < σ.Vc (σ.cbasis (finrank_E_eq hE)) N id)
-    (hH0 : HZeroEq c N (2 * (Module.finrank ℂ V : ℝ))) :
-    ∃ a : Heis V, S = modelSet a ∧ ∀ p ∈ S, IsOutwardNormalAt a p (N p) :=
-  C2_rigidity_final hn hE hS c hN σ hst h0 hH0
-
-/-- Non-vacuity of CKL-RIG Lemma 4.2 (`weak_codazzi`): on `𝒮_a ⊂ ℍ²` all hypotheses hold. -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) :
-    ∃ σ : HPerimeterData (modelSet a) (modelAtlas a), ∀ ψ, IsRegTest (modelAtlas a) (modelNormal a) ψ →
-      σ.integral (modelNormal a) (fun i y => codazziPair (modelAtlas a i) (modelNormal a) ψ y) =
-        (2 * (Module.finrank ℂ (EuclideanSpace ℂ (Fin 2)) : ℝ) - 2) *
-          σ.integral (modelNormal a) (fun i y => alphaC (modelAtlas a i) (modelNormal a) y *
-            (H0C (modelAtlas a i) (modelNormal a) y -
-              2 * (Module.finrank ℂ (EuclideanSpace ℂ (Fin 2)) : ℝ)) *
-            ψ ((modelAtlas a i).φ y)) := by
-  obtain ⟨σ⟩ := modelAtlas_hPerimeterData a
-  exact ⟨σ, fun ψ hψ => σ.weak_codazzi (by simp) (by simp [finrank_real_of_complex])
-    (modelAtlas_isUnitNormal a) hψ⟩
-
-/-- Non-vacuity of CKL-RIG Theorem 4.1 Step 2 (`step2`): on `𝒮_a ⊂ ℍ²` all hypotheses hold. -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) :
-    ∃ σ : HPerimeterData (modelSet a) (modelAtlas a),
-      σ.integral (modelNormal a) (fun i y => FC (modelAtlas a i) (modelNormal a) y *
-          LFC (modelAtlas a i) (modelNormal a) y) =
-        -σ.cEnergy (modelNormal a) - σ.IgradU (modelNormal a) -
-          2 * (Module.finrank ℂ (EuclideanSpace ℂ (Fin 2)) : ℝ) * σ.P0 (modelNormal a) := by
-  obtain ⟨σ⟩ := modelAtlas_hPerimeterData a
-  exact ⟨σ, σ.step2 (by simp) (by simp [finrank_real_of_complex]) (isCompact_modelSet a)
-    (modelAtlas_isUnitNormal a) (model_HZeroEq a)⟩
 
 end PansuC2

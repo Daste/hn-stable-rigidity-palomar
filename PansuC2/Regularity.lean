@@ -10,7 +10,7 @@ continuous on `[−1,1]`, and `v ↦ |v|v` is `C¹` with derivative of norm `≤
 -/
 module
 
-public import PansuC2.Shape
+public import PansuC2.Boundary
 
 @[expose] public section
 

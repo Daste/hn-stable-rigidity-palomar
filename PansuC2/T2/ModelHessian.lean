@@ -107,8 +107,6 @@ lemma integral_ballPart {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4)
 lemma ballAtlas_none_φ (w : EuclideanSpace ℂ (Fin n)) : (ballAtlas n none).φ w = meridB w :=
   meridChartP_φ w
 
-lemma ballAtlas_none_U : (ballAtlas n none).U = bigDom := rfl
-
 variable {ρ : StableRigidity.Heis n → ℝ} {O : Set (StableRigidity.Heis n)}
 
 /-- The `σ_H` density of the meridian chart of `∂𝔅` with the normal `unitN ρ`. -/

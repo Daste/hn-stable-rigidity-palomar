@@ -200,7 +200,7 @@ end Chart
 /-- `𝔢 ≡ 0` on `Σ_reg`, read chart by chart. The density `𝔢 = |D^H_Σ z₀|² + |E_u|²` (before
 the square identity for the centre energy) is a sum of squares: `|D^H_Σ z₀|² = Σ_a |E_a z₀|²` over an orthonormal frame `(E_a)` of
 `𝒟 ∩ TΣ`, and `E_u = ∇^H_Σ u + Z ∈ 𝒟 ∩ TΣ` with `⟨E_u, X⟩ = Xu + ⟨Z, X⟩`, `Z = Jν_H`. Hence `𝔢(x) = 0`
-iff `X z₀ = 0` and `Xu + ⟨Z, X⟩ = 0` for every `X ∈ 𝒟 ∩ T_xΣ` (see `centreEnergyAt_eq_zero_iff`).
+iff `X z₀ = 0` and `Xu + ⟨Z, X⟩ = 0` for every `X ∈ 𝒟 ∩ T_xΣ`.
 In a chart `φ`, `Σ_reg` is `N_H(φ y) ≠ 0`, the vectors of `𝒟 ∩ TΣ` are `X = dφ_y v` with `Θ(X) = 0`
 (horizontal part `X.1`), `Xf = d(f∘φ)_y v`, `z₀ = (𝒞∘φ).z`, `u = arcsin N_T`, `ν_H = N_H/|N_H|`. -/
 def ZeroCentreEnergy {S : Set (V × ℝ)} {ι : Type*} (c : ι → C2Chart E S) (N : V × ℝ → V × ℝ) :
@@ -209,60 +209,9 @@ def ZeroCentreEnergy {S : Set (V × ℝ)} {ι : Type*} (c : ι → C2Chart E S) 
     fderiv ℝ (fun y => (cenC (c i) N y).z) y v = 0 ∧
     fderiv ℝ (tiltC (c i) N) y v + rip (I • nuOf (N ((c i).φ y))) (fderiv ℝ (c i).φ y v).1 = 0
 
-/-- The centre energy density `𝔢 = Σ_a |E_a z₀|² + |E_u|²` at `φ(y)`, computed in a frame of
-`𝒟 ∩ T_{φ(y)}Σ` given by chart vectors `v_a` (`E_a = dφ_y v_a`); `|E_u|² = Σ_a ⟨E_u, E_a⟩²` when the
-`E_a` are orthonormal (Parseval, `E_u ∈ 𝒟 ∩ TΣ`). -/
-def centreEnergyAt {S : Set (V × ℝ)} (ch : C2Chart E S) (N : V × ℝ → V × ℝ) (y : E) {m : ℕ}
-    (v : Fin m → E) : ℝ :=
-  ∑ a, ‖fderiv ℝ (fun y => (cenC ch N y).z) y (v a)‖ ^ 2 +
-    ∑ a, (fderiv ℝ (tiltC ch N) y (v a) + rip (I • nuOf (N (ch.φ y))) (fderiv ℝ ch.φ y (v a)).1) ^ 2
-
-/-- `𝔢 = 0` at a point iff `X z₀ = 0` and `⟨E_u, X⟩ = 0` for all `X ∈ 𝒟 ∩ TΣ`, for any family of chart
-vectors spanning the horizontal tangent vectors (justifies the form of `ZeroCentreEnergy`). -/
-lemma centreEnergyAt_eq_zero_iff {S : Set (V × ℝ)} (ch : C2Chart E S) (N : V × ℝ → V × ℝ) (y : E)
-    {m : ℕ} (v : Fin m → E) (hv : ∀ a, Θc (ch.φ y) (fderiv ℝ ch.φ y (v a)) = 0)
-    (hspan : ∀ w, Θc (ch.φ y) (fderiv ℝ ch.φ y w) = 0 → w ∈ Submodule.span ℝ (Set.range v)) :
-    centreEnergyAt ch N y v = 0 ↔ ∀ w, Θc (ch.φ y) (fderiv ℝ ch.φ y w) = 0 →
-      fderiv ℝ (fun y => (cenC ch N y).z) y w = 0 ∧
-      fderiv ℝ (tiltC ch N) y w + rip (I • nuOf (N (ch.φ y))) (fderiv ℝ ch.φ y w).1 = 0 := by
-  -- the two quantities are `ℝ`-linear in `w`
-  set L1 := fderiv ℝ (fun y => (cenC ch N y).z) y
-  set L2 : E →ₗ[ℝ] ℝ := (fderiv ℝ (tiltC ch N) y : E →ₗ[ℝ] ℝ) +
-    ((Complex.reCLM.comp ((innerSL ℂ (I • nuOf (N (ch.φ y)))).restrictScalars ℝ)).comp
-      ((ContinuousLinearMap.fst ℝ V ℝ).comp (fderiv ℝ ch.φ y)) : E →ₗ[ℝ] ℝ)
-  have hL2 : ∀ w, L2 w = fderiv ℝ (tiltC ch N) y w + rip (I • nuOf (N (ch.φ y))) (fderiv ℝ ch.φ y w).1 :=
-    fun w => rfl
-  simp only [← hL2]
-  constructor
-  · intro h0
-    have h1 : ∀ a, L1 (v a) = 0 ∧ L2 (v a) = 0 := by
-      have hA := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ) (fun a _ => sq_nonneg ‖L1 (v a)‖)).mp
-      have hB := (Finset.sum_eq_zero_iff_of_nonneg (s := Finset.univ) (fun a _ => sq_nonneg (L2 (v a)))).mp
-      have hs1 : 0 ≤ ∑ a, ‖L1 (v a)‖ ^ 2 := Finset.sum_nonneg (fun a _ => sq_nonneg _)
-      have hs2 : 0 ≤ ∑ a, L2 (v a) ^ 2 := Finset.sum_nonneg (fun a _ => sq_nonneg _)
-      have e : ∑ a, ‖L1 (v a)‖ ^ 2 + ∑ a, L2 (v a) ^ 2 = 0 := h0
-      intro a
-      constructor
-      · have := hA (by linarith) a (Finset.mem_univ a)
-        simpa using this
-      · have := hB (by linarith) a (Finset.mem_univ a)
-        simpa using this
-    intro w hw
-    have hmem := hspan w hw
-    constructor
-    · have : Submodule.span ℝ (Set.range v) ≤ LinearMap.ker (L1 : E →ₗ[ℝ] V) := by
-        rw [Submodule.span_le]; rintro _ ⟨a, rfl⟩; exact (h1 a).1
-      exact this hmem
-    · have : Submodule.span ℝ (Set.range v) ≤ LinearMap.ker L2 := by
-        rw [Submodule.span_le]; rintro _ ⟨a, rfl⟩; exact (h1 a).2
-      exact this hmem
-  · intro h
-    show ∑ a, ‖L1 (v a)‖ ^ 2 + ∑ a, L2 (v a) ^ 2 = 0
-    simp [(h _ (hv _)).1, (h _ (hv _)).2]
-
 /-- `N` is the outward unit normal of `𝒮_a = a·𝒮` at `p`: either `p = a·ι(u,ζ)` is a chart point and
-`N = N_𝒮(u,ζ)` (the outward normal, CKL-RIG Proposition 2.1, `Nm_outward`), or `p = a·(0,±π/4)` is a pole and
-`N = ±T` (`poles_characteristic`). In each case `p ∈ 𝒮_a`. -/
+`N = N_𝒮(u,ζ)` (the outward normal, CKL-RIG Proposition 2.1), or `p = a·(0,±π/4)` is a pole and
+`N = ±T`. In each case `p ∈ 𝒮_a`. -/
 def IsOutwardNormalAt (a : Heis V) (p : V × ℝ) (N : V × ℝ) : Prop :=
   (∃ u ζ, |u| < Real.pi / 2 ∧ ‖ζ‖ = 1 ∧ Heis.ofProd p = a * ι u ζ ∧ N = Nm u ζ) ∨
   (Heis.ofProd p = a * ⟨0, Real.pi / 4⟩ ∧ N = ((0 : V), (1 : ℝ))) ∨

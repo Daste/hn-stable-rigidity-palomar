@@ -5,7 +5,7 @@ For `b ≤ a` let `G a b ⊆ L²(S)` (`Gsp`) be the restrictions of the polynomi
 and `(b, a)` (`Hs V a b`: degree `d = a + b`, Hopf frequency `±m`, `m = a − b`), and
 `C a b = G a b ⊖ G (a−1) (b−1)` (`Cpc`; `G (a−1) (b−1) ≤ G a b` by `|z|² = 1` on `S`).
 
-* `finrank_Gsp`: restriction is injective on `Hs a b` (homogeneity, `ev_injective`), so
+* `finrank_Gsp`: restriction is injective on `Hs a b` (homogeneity), so
   `dim G a b = dim Hs a b`; `finrank_Cpc`: `dim C a b = dim G a b − dim G (a−1) (b−1)`.
 * `inner_Cpc_W`: `C a b ⊥ W D` for `D < a + b` (`W D`: restrictions of degree `≤ D`, `CRSpectral`):
   monomials of another frequency are orthogonal (the Hopf field `T` is skew, `T² = −(p−q)²`,

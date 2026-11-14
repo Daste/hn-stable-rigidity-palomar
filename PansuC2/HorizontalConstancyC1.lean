@@ -378,34 +378,4 @@ theorem horizontal_constancy_hypersurface [FiniteDimensional ℂ V] (hV : 2 ≤ 
 
 /-! ### Non-vacuity of the hypotheses: the flat hypersurface `{t = 0}` -/
 
-/-- The chart `z ↦ (z, 0)` of the hyperplane `{t = 0}` (modelled on `E = V`). -/
-def flatChart : C2Chart V ((Set.univ : Set V) ×ˢ ({0} : Set ℝ)) where
-  U := Set.univ
-  φ := ContinuousLinearMap.inl ℝ V ℝ
-  isOpen := isOpen_univ
-  contDiff := (ContinuousLinearMap.inl ℝ V ℝ).contDiff.contDiffOn
-  immersion y _ := by
-    rw [ContinuousLinearMap.fderiv]
-    intro a b h; exact (Prod.mk.inj h).1
-  mapsTo y _ := by simp
-  nhds_image y _ W hW := by
-    rw [mem_nhdsWithin]
-    refine ⟨interior W ×ˢ Set.univ, isOpen_interior.prod isOpen_univ,
-      ⟨mem_interior_iff_mem_nhds.mpr hW, Set.mem_univ _⟩, ?_⟩
-    rintro ⟨z, t⟩ ⟨⟨hz, -⟩, -, ht⟩
-    simp only [Set.mem_singleton_iff] at ht
-    subst ht
-    exact ⟨z, interior_subset hz, rfl⟩
-
-/-- The hypotheses of `horizontal_constancy_hypersurface` are satisfiable (`n = 2`, flat surface). -/
-example : ∀ p ∈ (Set.univ : Set (EuclideanSpace ℂ (Fin 2))) ×ˢ ({0} : Set ℝ),
-    ∀ q ∈ (Set.univ : Set (EuclideanSpace ℂ (Fin 2))) ×ˢ ({0} : Set ℝ),
-    (fun _ : EuclideanSpace ℂ (Fin 2) × ℝ => (0 : ℝ)) p = (fun _ => (0 : ℝ)) q :=
-  horizontal_constancy_hypersurface (by simp) (by rw [finrank_real_of_complex])
-    (isPreconnected_univ.prod isPreconnected_singleton) (fun _ : Unit => flatChart)
-    (fun p hp => ⟨(), p.1, Set.mem_univ _, by
-      obtain ⟨-, hp2⟩ := hp; simp only [Set.mem_singleton_iff] at hp2
-      simp [flatChart, ← hp2]⟩)
-    (fun _ => contDiffOn_const) (fun _ y _ _ v _ => by simp [Function.comp_def])
-
 end PansuC2

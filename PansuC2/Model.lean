@@ -46,9 +46,6 @@ def tP (u : ℝ) : ℝ := u / 2 + Real.sin (2 * u) / 4
 /-- The profile `½(arccos r + r√(1−r²))` of the bubble (the unit Pansu ball). -/
 def gprof (r : ℝ) : ℝ := (Real.arccos r + r * Real.sqrt (1 - r ^ 2)) / 2
 
-/-- The unit Pansu bubble `ℬ` (the unit Pansu ball). -/
-def bubble : Set (Heis V) := {p | ‖p.z‖ < 1 ∧ |p.t| < gprof ‖p.z‖}
-
 /-- The unit Pansu surface `𝒮`, described explicitly as `{|z| ≤ 1, |t| = g(|z|)}`.
 (`𝒮` is defined as `∂ℬ` in CKL-RIG §2.1; see `Boundary.lean` for the identification.) -/
 def surf : Set (Heis V) := {p | ‖p.z‖ ≤ 1 ∧ |p.t| = gprof ‖p.z‖}
@@ -116,10 +113,6 @@ lemma tP_strictMonoOn : StrictMonoOn tP (Set.Icc (-(Real.pi / 2)) (Real.pi / 2))
 
 /-- The meridian chart `ι(u,ζ) = (cos u e^{-iu} ζ, t_𝒫(u))` (the parametrization Ψ(u,ζ) of CKL-JS §3.3). -/
 def ι (u : ℝ) (ζ : V) : Heis V := ⟨((Real.cos u : ℂ) * eJ (-u)) • ζ, tP u⟩
-
-/-- The second expression in the parametrization Ψ(u,ζ) of CKL-JS §3.3: `cos u e^{-iu} = ½(1 + e^{-2iu})`. -/
-lemma chart_coeff (u : ℝ) : (Real.cos u : ℂ) * eJ (-u) = (1 + eJ (-(2 * u))) / 2 := by
-  apply Complex.ext <;> trig_simp <;> ring
 
 lemma norm_chart_coeff (u : ℝ) : ‖(Real.cos u : ℂ) * eJ (-u)‖ = |Real.cos u| := by
   rw [norm_mul, norm_eJ, mul_one, Complex.norm_real, Real.norm_eq_abs]
@@ -207,15 +200,6 @@ lemma surf_eq_ι {p : Heis V} (hp : p ∈ surf) (hz : p.z ≠ 0) :
       rw [this, one_smul]
     · simp [ι, htu]
 
-/-- The poles: the points of `𝒮` with `z = 0` are `(0, ±π/4)`. -/
-lemma surf_poles {p : Heis V} (hp : p ∈ surf) (hz : p.z = 0) :
-    p.t = Real.pi / 4 ∨ p.t = -(Real.pi / 4) := by
-  obtain ⟨_, h2⟩ := hp
-  rw [hz, norm_zero, gprof_zero] at h2
-  rcases abs_eq (by positivity) |>.mp h2 with h | h
-  · exact Or.inl h
-  · exact Or.inr h
-
 /-! ### CKL-RIG Proposition 2.1: meridians are horizontal curves of unit speed -/
 
 /-- The coordinate velocity of the meridian, `∂_u ι = (−i e^{−2iu} ζ, cos² u)`. -/
@@ -237,16 +221,6 @@ lemma hasDerivAt_chart_coeff (u : ℝ) :
   refine HasDerivAt.congr_deriv this ?_
   apply Complex.ext <;> trig_simp <;> ring_nf <;>
     nlinarith [Real.sin_sq_add_cos_sq u]
-
-/-- CKL-RIG Proposition 2.1: `∂_u ι` is the derivative of the meridian. -/
-lemma hasDerivAt_ι (u : ℝ) (ζ : V) :
-    HasDerivAt (fun u => toProd (ι u ζ)) (dιu u ζ) u := by
-  simp only [toProd, ι, dιu]
-  exact ((hasDerivAt_chart_coeff u).smul_const ζ).prodMk (hasDerivAt_tP u)
-
-/-- CKL-RIG Proposition 2.1: meridians have unit speed. -/
-lemma norm_dιu {ζ : V} (hζ : ‖ζ‖ = 1) (u : ℝ) : ‖(dιu u ζ).1‖ = 1 := by
-  simp [dιu, norm_smul, norm_eJ, hζ]
 
 /-- CKL-RIG Proposition 2.1: meridians are horizontal (`Θ(∂_u ι) = 0`). -/
 lemma Θ_dιu {ζ : V} (hζ : ‖ζ‖ = 1) (u : ℝ) : Θ (ι u ζ) (dιu u ζ) = 0 := by
@@ -270,18 +244,6 @@ def Nm (u : ℝ) (ζ : V) : V × ℝ := ((Real.cos u : ℂ) • nuH u ζ, Real.s
 /-- Coordinate derivative of the chart in a sphere direction `w` (extension of `ι` off the sphere,
 which is linear in `ζ`): `dι(w) = (cos u e^{−iu} w, 0)`. -/
 def dιw (u : ℝ) (w : V) : V × ℝ := (((Real.cos u : ℂ) * eJ (-u)) • w, 0)
-
-lemma hasDerivAt_ι_sphere (u : ℝ) (ζ w : V) :
-    HasDerivAt (fun s : ℝ => toProd (ι u (ζ + s • w))) (dιw u w) 0 := by
-  simp only [toProd, ι, dιw]
-  refine HasDerivAt.prodMk ?_ (hasDerivAt_const _ _)
-  have : (fun s : ℝ => ((Real.cos u : ℂ) * eJ (-u)) • (ζ + s • w)) =
-      fun s : ℝ => ((Real.cos u : ℂ) * eJ (-u)) • ζ + s • (((Real.cos u : ℂ) * eJ (-u)) • w) := by
-    funext s; rw [smul_add, smul_comm]
-  rw [this]
-  have := ((hasDerivAt_id (0 : ℝ)).smul_const (((Real.cos u : ℂ) * eJ (-u)) • w)).const_add
-    (((Real.cos u : ℂ) * eJ (-u)) • ζ)
-  simpa using this
 
 lemma norm_nuH {ζ : V} (hζ : ‖ζ‖ = 1) (u : ℝ) : ‖nuH u ζ‖ = 1 := by
   rw [nuH, norm_eJ_smul, hζ]
@@ -319,14 +281,6 @@ lemma Nm_pair_dιw (u : ℝ) (ζ w : V) :
   linear_combination (c.im * Real.cos u ^ 2 * Real.sin u + 2 * Real.cos u ^ 3 * c.re) *
     Real.sin_sq_add_cos_sq u
 
-/-- CKL-RIG Proposition 2.1: `N` is orthogonal to the tangent vectors `dι(w)`, `w ∈ T_ζ 𝕊^{2n−1}`. -/
-lemma Nm_perp_dιw (u : ℝ) {ζ w : V} (hw : rip ζ w = 0) : g1pair (ι u ζ) (Nm u ζ) (dιw u w) = 0 := by
-  rw [Nm_pair_dιw, hw, mul_zero]
-
-/-- CKL-RIG Proposition 2.1: `Z = J ν_H = −∂_u ι`. -/
-lemma Zm_eq_neg_dιu (u : ℝ) (ζ : V) : Zm u ζ = -(dιu u ζ).1 := by
-  simp only [Zm, nuH, dιu, smul_smul, ← neg_smul]; ring_nf
-
 /-- CKL-RIG Proposition 2.1: `α = N_T/|N_H| = tan u`. -/
 lemma alpha_model {u : ℝ} (hu : |u| < Real.pi / 2) {ζ : V} (hζ : ‖ζ‖ = 1) :
     (Nm u ζ).2 / ‖(Nm u ζ).1‖ = Real.tan u := by
@@ -336,26 +290,5 @@ lemma alpha_model {u : ℝ} (hu : |u| < Real.pi / 2) {ζ : V} (hζ : ‖ζ‖ = 
 lemma Nm_H_ne_zero {u : ℝ} (hu : |u| < Real.pi / 2) {ζ : V} (hζ : ‖ζ‖ = 1) : (Nm u ζ).1 ≠ 0 := by
   intro h; have := norm_Nm_H hu hζ; rw [h, norm_zero] at this
   exact (cos_pos_of_abs_lt hu).ne this
-
-/-- CKL-RIG Proposition 2.1, orientation: at `u = 0` the normal is `ζ = z/|z|` (in coordinates too), and
-moving from `ι(0,ζ)` along it leaves the closed bubble while moving against it enters `ℬ`. -/
-lemma Nm_zero_outward {ζ : V} (hζ : ‖ζ‖ = 1) :
-    ι 0 ζ = (⟨ζ, 0⟩ : Heis V) ∧ ofFrame (ι 0 ζ) (Nm 0 ζ) = (ζ, 0) ∧
-    (∀ s : ℝ, 0 < s → (⟨(1 + s : ℝ) • ζ, 0⟩ : Heis V) ∉ bubble ∪ surf) ∧
-    (∀ s : ℝ, 0 < s → s < 1 → (⟨(1 - s : ℝ) • ζ, 0⟩ : Heis V) ∈ bubble) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · ext <;> simp [ι, eJ_zero, tP]
-  · simp [ofFrame, ι, Nm, nuH, eJ_zero, tP, rip_I_self]
-  · intro s hs h
-    have hn : ‖(1 + s : ℝ) • ζ‖ = 1 + s := by
-      rw [norm_smul, hζ, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith)]
-    rcases h with h | h
-    · have := h.1; rw [hn] at this; linarith
-    · have := h.1; rw [hn] at this; linarith
-  · intro s hs hs1
-    have hn : ‖(1 - s : ℝ) • ζ‖ = 1 - s := by
-      rw [norm_smul, hζ, mul_one, Real.norm_eq_abs, abs_of_pos (by linarith)]
-    refine ⟨by rw [hn]; linarith, ?_⟩
-    simp only [abs_zero]; rw [hn]; exact gprof_pos (by linarith) (by linarith)
 
 end PansuC2

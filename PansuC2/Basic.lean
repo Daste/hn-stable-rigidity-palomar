@@ -45,9 +45,6 @@ lemma eJ_neg (a : ℝ) : eJ (-a) = (starRingEnd ℂ) (eJ a) := by
 lemma eJ_mul_conj (a : ℝ) : eJ a * (starRingEnd ℂ) (eJ a) = 1 := by
   apply Complex.ext <;> simp [Real.cos_sq_add_sin_sq] <;> nlinarith [Real.cos_sq_add_sin_sq a]
 
-lemma conj_eJ_mul (a : ℝ) : (starRingEnd ℂ) (eJ a) * eJ a = 1 := by
-  rw [mul_comm]; exact eJ_mul_conj a
-
 lemma norm_eJ (a : ℝ) : ‖eJ a‖ = 1 := by
   rw [Complex.norm_def, Complex.normSq_apply]
   simp [← sq, Real.cos_sq_add_sin_sq]
@@ -175,20 +172,6 @@ lemma ω_euclidean {n : ℕ} (z w : EuclideanSpace ℂ (Fin n)) :
     ω z w = (∑ j, z j * (starRingEnd ℂ) (w j)).im := by
   simp [ω, PiLp.inner_apply, mul_comm]
 
-lemma ω_euclidean_single {n : ℕ} (z : EuclideanSpace ℂ (Fin n)) (j : Fin n) (c : ℂ) :
-    ω z (EuclideanSpace.single j c) = (z j * (starRingEnd ℂ) c).im := by
-  simp [ω, EuclideanSpace.inner_single_left, mul_comm]
-
-lemma rip_euclidean_single {n : ℕ} (z : EuclideanSpace ℂ (Fin n)) (j : Fin n) (c : ℂ) :
-    rip z (EuclideanSpace.single j c) = (z j * (starRingEnd ℂ) c).re := by
-  simp [rip, EuclideanSpace.inner_single_right, mul_comm]
-
-lemma rip_euclidean {n : ℕ} (z w : EuclideanSpace ℂ (Fin n)) :
-    rip z w = (∑ j, z j * (starRingEnd ℂ) (w j)).re := by
-  simp only [rip, PiLp.inner_apply, RCLike.inner_apply, Complex.re_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp [mul_comm]
-
 end PansuC2
 
 namespace PansuC2
@@ -198,11 +181,6 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 /-- `J'` (the normal data (tilt, horizontal normal), before the horizontal shape operator of a level set): the compression of `J` to `𝒟 ∩ TΣ = ν_H^⊥`,
 `J'X = JX − ⟨JX,ν_H⟩ ν_H`. It is `J` on `𝒟^ℂ_Σ` and `0` on `Z = Jν_H`. -/
 def Jp (ν X : V) : V := I • X - ((rip (I • X) ν : ℝ) : ℂ) • ν
-
-lemma Jp_Z {ν : V} (hν : ‖ν‖ = 1) : Jp ν (I • ν) = 0 := by
-  have h1 : I • I • ν = -ν := by rw [smul_smul, I_mul_I, neg_one_smul]
-  have h2 : rip (-ν) ν = -1 := by rw [rip_neg_left, rip_self, hν]; norm_num
-  simp only [Jp, h1, h2]; simp
 
 /-- `J'` is the compression of `J`: `⟨J'X,Y⟩ = ⟨JX,Y⟩` for `Y ⊥ ν_H`. -/
 lemma rip_Jp {ν X Y : V} (hY : rip Y ν = 0) : rip (Jp ν X) Y = rip (I • X) Y := by

@@ -77,37 +77,6 @@ theorem Nm_tiltOf {N : V × ℝ} (hN : ‖N.1‖ ^ 2 + N.2 ^ 2 = 1) (h0 : N.1 �
   · simp only [Nm, tiltOf]
     exact Real.sin_arcsin (by nlinarith [norm_nonneg N.1]) (by nlinarith [norm_nonneg N.1])
 
-/-- Injectivity of the Gauss map on the chart. -/
-theorem Nm_injective {u u' : ℝ} (hu : |u| < Real.pi / 2) (hu' : |u'| < Real.pi / 2) {ζ ζ' : V}
-    (h : Nm u ζ = Nm u' ζ') : u = u' ∧ ζ = ζ' := by
-  have h2 := congrArg Prod.snd h
-  simp only [Nm] at h2
-  have hu1 := abs_lt.mp hu; have hu1' := abs_lt.mp hu'
-  have : u = u' := by
-    have := congrArg Real.arcsin h2
-    rwa [Real.arcsin_sin hu1.1.le hu1.2.le, Real.arcsin_sin hu1'.1.le hu1'.2.le] at this
-  subst this
-  refine ⟨rfl, ?_⟩
-  have h1 := congrArg Prod.fst h
-  simp only [Nm, nuH, smul_smul] at h1
-  have hne : (Real.cos u : ℂ) * eJ (-(2 * u)) ≠ 0 := by
-    apply mul_ne_zero
-    · exact_mod_cast (cos_pos_of_abs_lt hu).ne'
-    · intro h0; have := congrArg norm h0; simp [norm_eJ] at this
-  exact smul_right_injective V hne h1
-
-/-- the inverse Gauss map of the Pansu sphere: for every unit `N` with `N_H ≠ 0` there is exactly one chart point with
-normal `N`, and it is `𝒢⁻¹(N)`. -/
-theorem inverse_gauss {N : V × ℝ} (hN : ‖N.1‖ ^ 2 + N.2 ^ 2 = 1) (h0 : N.1 ≠ 0) :
-    (∃ u ζ, |u| < Real.pi / 2 ∧ ‖ζ‖ = 1 ∧ Nm u ζ = N ∧ ι u ζ = IG N) ∧
-    ∀ u ζ u' ζ', |u| < Real.pi / 2 → ‖ζ‖ = 1 → |u'| < Real.pi / 2 → ‖ζ'‖ = 1 →
-      Nm u ζ = N → Nm u' ζ' = N → ι u ζ = ι u' ζ' := by
-  refine ⟨⟨tiltOf N, zetaOf N, abs_tiltOf hN h0, norm_zetaOf h0, Nm_tiltOf hN h0, ?_⟩, ?_⟩
-  · rw [← IG_Nm (abs_tiltOf hN h0) (norm_zetaOf h0), Nm_tiltOf hN h0]
-  · intro u ζ u' ζ' hu _ hu' _ h1 h2
-    obtain ⟨rfl, rfl⟩ := Nm_injective hu hu' (h1.trans h2.symm)
-    rfl
-
 /-- the inverse Gauss map of the Pansu sphere: at `N = ±T` the formula gives the poles `(0, ±π/4)`. -/
 lemma IG_poles : IG ((0 : V), (1 : ℝ)) = ⟨0, Real.pi / 4⟩ ∧
     IG ((0 : V), (-1 : ℝ)) = ⟨0, -(Real.pi / 4)⟩ := by

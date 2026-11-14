@@ -8,7 +8,7 @@ symmetric bilinear form on a real vector space of "fields", with the one propert
 -/
 module
 
-public import PansuC2.LocalIdentity
+public import PansuC2.CentreDifferential
 
 @[expose] public section
 
@@ -95,128 +95,7 @@ theorem StabData.Q_component {ι : Type*} [Fintype ι] [DecidableEq ι] [Decidab
 
 end Critical
 
-/-- CKL-RIG Lemma 3.1 from homogeneity: `δP₀[Dil] = (2n+1)P₀`, `δV[Dil] = (2n+2)|Ω|`, so
-`h = δP₀[Dil]/δV[Dil] = (2n+1)P₀/((2n+2)|Ω|)`; and CKL-RIG Proposition 3.2: if `h = 2n`,
-`c_* = h/δV[Dil] = 4n²/((2n+1)P₀)`. -/
-theorem ccrit_value (n : ℕ) (hn : 1 ≤ n) (P vol : ℝ) (hP : 0 < P) (hvol : 0 < vol)
-    (hh : (2 * n : ℝ) = (2 * n + 1) * P / ((2 * n + 2) * vol)) :
-    (2 * n : ℝ) / ((2 * n + 2) * vol) = 4 * n ^ 2 / ((2 * n + 1) * P) := by
-  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have h2 : (0 : ℝ) < 2 * n + 2 := by linarith
-  have h3 : (0 : ℝ) < 2 * n + 1 := by linarith
-  have e : (2 * n + 2) * vol = (2 * n + 1) * P / (2 * n) := by
-    field_simp at hh ⊢; linarith
-  rw [e]; field_simp; ring
-
-/-- proof of CKL-RIG Proposition 3.2: along the dilates `δ_λΩ` the multiplier is `h/λ` and the volume
-`λ^{2n+2}|Ω|`, so `dh/dV = −h/((2n+2)|Ω|) = −c_*` at `λ = 1`. -/
-theorem dh_dV (n : ℕ) (h vol : ℝ) (hvol : 0 < vol) :
-    HasDerivAt (fun l : ℝ => h / l) (-h) 1 ∧
-    HasDerivAt (fun l : ℝ => l ^ (2 * n + 2) * vol) ((2 * n + 2) * vol) 1 := by
-  constructor
-  · have := (hasDerivAt_id (1 : ℝ)).inv (by norm_num : (1 : ℝ) ≠ 0)
-    have := this.const_mul h
-    refine HasDerivAt.congr_deriv (by simpa [div_eq_mul_inv] using this) ?_
-    simp
-  · have := ((hasDerivAt_id (1 : ℝ)).pow (2 * n + 2)).mul_const vol
-    refine HasDerivAt.congr_deriv (by simpa using this) ?_
-    push_cast; ring
-
-/-- CKL-RIG Theorem 4.1, Steps 2-3 (the algebra): with CKL-RIG Proposition 4.4
-`2n I_F = (2n+1)P₀ − β`, `c_* = 4n²/((2n+1)P₀)` and
-`Hess(X_F,X_F) = −𝓔 − ∫|E_u|² + 2β − (2n+1)P₀`, one gets
-`𝒬(X_F,X_F) = −∫(𝔢 + |E_u|²) + β²/((2n+1)P₀)`; with Cauchy–Schwarz `β² ≤ P₀ ∫|E_u|²` this is
-`≤ −∫(𝔢 + 2n/(2n+1)|E_u|²)`. -/
-theorem centre_identity_algebra (n : ℕ) (hn : 1 ≤ n) (P IF β cE IEu Hess : ℝ) (hP : 0 < P)
-    (hflux : 2 * n * IF = (2 * n + 1) * P - β)
-    (hHess : Hess = -cE - IEu + 2 * β - (2 * n + 1) * P) :
-    Hess + 4 * n ^ 2 / ((2 * n + 1) * P) * IF ^ 2 = -(cE + IEu) + β ^ 2 / ((2 * n + 1) * P) ∧
-    (β ^ 2 ≤ P * IEu →
-      Hess + 4 * n ^ 2 / ((2 * n + 1) * P) * IF ^ 2 ≤ -(cE + 2 * n / (2 * n + 1) * IEu)) := by
-  have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
-  have h3 : (0 : ℝ) < 2 * n + 1 := by linarith
-  have key : 4 * (n : ℝ) ^ 2 / ((2 * n + 1) * P) * IF ^ 2 =
-      ((2 * n + 1) * P - β) ^ 2 / ((2 * n + 1) * P) := by
-    rw [← hflux]; ring
-  have e1 : Hess + 4 * n ^ 2 / ((2 * n + 1) * P) * IF ^ 2 =
-      -(cE + IEu) + β ^ 2 / ((2 * n + 1) * P) := by
-    rw [key, hHess]; field_simp; ring
-  refine ⟨e1, fun hCS => ?_⟩
-  rw [e1]
-  have : β ^ 2 / ((2 * n + 1) * P) ≤ IEu / (2 * n + 1) := by
-    rw [div_le_div_iff₀ (by positivity) h3]; nlinarith
-  have e2 : -(cE + 2 * n / (2 * n + 1) * IEu) = -(cE + IEu) + IEu / (2 * n + 1) := by
-    field_simp; ring
-  rw [e2]; linarith
-
-/-- CKL-RIG Lemma 3.4, last step: integrating `div_Σ Y = cos u (Zu + 2n(F−1))` gives
-`0 = β + 2n I_F − (2n+1)P₀` (with `∫ cos u (Zu+1) dσ₁ = β`, `∫ cos u F dσ₁ = I_F`,
-`∫ cos u dσ₁ = P₀`), i.e. CKL-RIG Proposition 4.4. -/
-theorem flux_identity_algebra (n : ℕ) (P IF β : ℝ) (h : 0 = β + 2 * n * IF - (2 * n + 1) * P) :
-    2 * n * IF = (2 * n + 1) * P - β := by linarith
-
-/-- Remark after CKL-RIG Proposition 4.3: on `𝒮` (`q_Σ = (2n−2)sec²u`, `|∇^H_Σ u| = 1`),
-`j^H = −(3 + cos²u (2n−2)sec²u) = −(2n+1)`. -/
-theorem jH_model (n : ℕ) {u : ℝ} (hu : |u| < Real.pi / 2) :
-    -(3 * 1 ^ 2 + Real.cos u ^ 2 * ((2 * n - 2) / Real.cos u ^ 2)) = -(2 * (n : ℝ) + 1) := by
-  have hc := (cos_pos_of_abs_lt hu).ne'
-  field_simp; ring
-
 /-! ### the perimeter and volume of the Pansu ball -/
-
-/-- Wallis: `∫_{−π/2}^{π/2} cos^{2n} u du = π (2n)! / (4ⁿ (n!)²)`. -/
-theorem integral_cos_pow_even (n : ℕ) :
-    ∫ u in (-(Real.pi / 2))..(Real.pi / 2), Real.cos u ^ (2 * n) =
-      Real.pi * (2 * n).factorial / (4 ^ n * (n.factorial : ℝ) ^ 2) := by
-  induction n with
-  | zero => simp
-  | succ k ih =>
-    rw [show 2 * (k + 1) = 2 * k + 2 by ring, integral_cos_pow, ih]
-    simp only [Real.cos_pi_div_two, Real.cos_neg, Real.sin_neg, Real.sin_pi_div_two]
-    rw [show 2 * k + 2 = (2 * k + 1) + 1 by ring, Nat.factorial_succ, Nat.factorial_succ,
-      Nat.factorial_succ]
-    push_cast
-    have : (0 : ℝ) < (k.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos k
-    have : (0 : ℝ) < ((2 * k).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
-    rw [zero_pow (by omega)]
-    field_simp
-    ring
-
-/-- the perimeter and volume of the Pansu ball: for `n = 1`, `P₀(ℬ) = vol(𝕊¹) ∫cos² = 2π · π/2 = π²`. -/
-theorem P0_bubble_n1 : 2 * Real.pi * ∫ u in (-(Real.pi / 2))..(Real.pi / 2), Real.cos u ^ 2 =
-    Real.pi ^ 2 := by
-  have h := integral_cos_pow_even 1
-  rw [show 2 * 1 = 2 from rfl] at h
-  rw [h]; simp; ring
-
-/-- the perimeter and volume of the Pansu ball: with `vol(𝕊^{2n−1}) = 2πⁿ/(n−1)!` (standard, not proved here), Wallis and
-the stated volume `|ℬ| = π^{n+1}(2n+1)!/(2^{2n+1}(n+1)(n!)³)`, the ratio is
-`P₀(ℬ)/|ℬ| = 2n(2n+2)/(2n+1)`. -/
-theorem model_ratio (n : ℕ) (hn : 1 ≤ n) :
-    (2 * Real.pi ^ n / (n - 1).factorial * (Real.pi * (2 * n).factorial / (4 ^ n * (n.factorial : ℝ) ^ 2))) /
-      (Real.pi ^ (n + 1) * (2 * n + 1).factorial / (2 ^ (2 * n + 1) * (n + 1) * (n.factorial : ℝ) ^ 3)) =
-      2 * n * (2 * n + 2) / (2 * n + 1) := by
-  obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
-  simp only [Nat.add_sub_cancel]
-  rw [Nat.factorial_succ (2 * (k + 1)), Nat.factorial_succ k]
-  have : (0 : ℝ) < (k.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos k
-  have : (0 : ℝ) < ((2 * (k + 1)).factorial : ℝ) := by exact_mod_cast Nat.factorial_pos _
-  have hpi := Real.pi_pos
-  push_cast
-  rw [pow_succ 2 (2 * (k + 1)), pow_mul, show (2 : ℝ) ^ 2 = 4 by norm_num]
-  field_simp
-  ring
-
-/-- the perimeter and volume of the Pansu ball / the sharp isoperimetric inequality for `n = 1`: `|ℬ| = 3π²/8`, `P₀(ℬ) = π²`, and
-`P₀(ℬ)⁴/|ℬ|³ = 512π²/27`. -/
-theorem model_numbers_n1 :
-    Real.pi ^ (1 + 1) * (2 * 1 + 1).factorial / (2 ^ (2 * 1 + 1) * (1 + 1) * (Nat.factorial 1 : ℝ) ^ 3) =
-      3 * Real.pi ^ 2 / 8 ∧
-    (Real.pi ^ 2) ^ 4 / (3 * Real.pi ^ 2 / 8) ^ 3 = 512 * Real.pi ^ 2 / 27 := by
-  have hpi := Real.pi_pos
-  constructor
-  · simp [Nat.factorial]; ring
-  · field_simp; ring
 
 /-- the perimeter and volume of the Pansu ball: near the poles `𝒮` is the graph of `g(r) = ½(arccos r + r√(1−r²))`
 with `g'(r) = −r²/√(1−r²)`. -/

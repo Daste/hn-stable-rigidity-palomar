@@ -323,41 +323,6 @@ def HZeroEq [FiniteDimensional ℂ V] {S : Set (V × ℝ)} {ι : Type*} (c : ι 
 
 /-! ### The analytic inputs -/
 
-/-- The decomposition of CKL-RIG Theorem 4.1, Step 2, into three statements
-(documentation of the combined identity `RigidityInputs.step2`; `IFLF = ∫_Σ F·LF dσ_H`):
-* CKL-RIG Proposition 3.3, integrated: `∫ F·LF = ∫ j^H + ∫ div^H_Σ(u∇^H_Σ u)`;
-* CKL-RIG Proposition 4.3 (CKL-RIG (4.8), weakly CKL-RIG Lemma 4.2 / the Codazzi contraction for C³ hypersurfaces), integrated:
-  `∫ j^H = −𝓔 − ∫|∇^H_Σ u|² − 2n P₀(Σ) + ∫ div^H_Σ Y_ω` (pointwise algebra:
-  `LocalData.local_identity`);
-* CKL-RIG Lemma B.1 (`n ≥ 2`), applied to `Y_ω + u∇^H_Σ u`:
-  `∫ div^H_Σ(u∇^H_Σ u) + ∫ div^H_Σ Y_ω = 0`.
-All three are stated under `H₀ ≡ 2n` on `Σ_reg`. Only their consequence `Step2Data.step2` is used. -/
-structure Step2Data [FiniteDimensional ℂ V] [MeasurableSpace E] [BorelSpace E]
-    {S : Set (V × ℝ)} {ι : Type*} (c : ι → C2Chart E S) (N : V × ℝ → V × ℝ)
-    (σ : HPerimeterData S c) (IFLF : ℝ) where
-  /-- `∫_Σ j^H dσ_H`. -/
-  IjH : ℝ
-  /-- `∫_Σ div^H_Σ(u ∇^H_Σ u) dσ_H`. -/
-  IdivU : ℝ
-  /-- `∫_Σ div^H_Σ Y_ω dσ_H`, `Y_ω = ω(E_𝔖 − (H₀−2n)Id)Z`. -/
-  IdivY : ℝ
-  /-- CKL-RIG Proposition 3.3, integrated. -/
-  LF_d : HZeroEq c N (2 * (Module.finrank ℂ V : ℝ)) → IFLF = IjH + IdivU
-  /-- CKL-RIG Proposition 4.3, integrated. -/
-  local_id : HZeroEq c N (2 * (Module.finrank ℂ V : ℝ)) →
-    IjH = -σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N + IdivY
-  /-- CKL-RIG Lemma B.1. -/
-  div_ext : IdivU + IdivY = 0
-
-/-- CKL-RIG Theorem 4.1, Step 2 (combined): under `H₀ ≡ 2n`,
-`∫ F·LF = −𝓔 − ∫|∇^H_Σ u|² − 2n P₀(Σ)`. -/
-theorem Step2Data.step2 [FiniteDimensional ℂ V] [MeasurableSpace E] [BorelSpace E]
-    {S : Set (V × ℝ)} {ι : Type*} {c : ι → C2Chart E S} {N : V × ℝ → V × ℝ}
-    {σ : HPerimeterData S c} {IFLF : ℝ} (D : Step2Data c N σ IFLF) :
-    HZeroEq c N (2 * (Module.finrank ℂ V : ℝ)) →
-      IFLF = -σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N := fun h => by
-  rw [D.LF_d h, D.local_id h]; linarith [D.div_ext]
-
 /-- The analytic inputs of CKL-RIG Theorem 1.1, for a hypersurface `S` with atlas `c`, unit normal `N`
 and partition data `σ` (`n = dim_ℂ V`, all integrals with respect to `σ_H`). The second variation is
 an abstract symmetric bilinear form `Hess = Hess_{2n}` on an abstract space `M` of `C¹` fields
@@ -368,7 +333,7 @@ docstrings).
 **Caveat.** `M`, `stab`, `XF` are not tied to `S`: "volume-preserving stable" is nominal here. Given
 the concrete fields, the abstract part (`stab`, `XF`, `stable`, `mult`, `dV_Dil`, `dV_XF`,
 `IFLF`, `hess_XF`, `step2`) is *equivalent* to the single scalar inequality
-`0 ≤ HPerimeterData.centreQ` (`RigidityInputs.centreQ_nonneg` and `RigidityInputs.ofInequality`). -/
+`0 ≤ HPerimeterData.centreQ` (`RigidityInputs.centreQ_nonneg`; conversely the inputs can be built from the inequality). -/
 structure RigidityInputs [FiniteDimensional ℂ V] [MeasurableSpace E] [BorelSpace E]
     (M : Type*) [AddCommGroup M] [Module ℝ M] {S : Set (V × ℝ)} {ι : Type*}
     (c : ι → C2Chart E S) (N : V × ℝ → V × ℝ) (σ : HPerimeterData S c) where
@@ -396,7 +361,7 @@ structure RigidityInputs [FiniteDimensional ℂ V] [MeasurableSpace E] [BorelSpa
   /-- CKL-RIG Theorem 4.1, Step 2, after the divergence terms integrate to zero: if `H₀ ≡ 2n` on
   `Σ_reg`, `∫ F·LF = −𝓔 − ∫|∇^H_Σ u|² − 2n P₀(Σ)`. This combines CKL-RIG Proposition 3.3, CKL-RIG Proposition 4.3
   (weakly: CKL-RIG Lemma 4.2) and CKL-RIG Lemma B.1 (`n ≥ 2`, applied to
-  `Y_ω + u∇^H_Σ u`); see `Step2Data` and `Step2Data.step2` for the decomposition. -/
+  `Y_ω + u∇^H_Σ u`); proved as `HPerimeterData.step2` (`Step2.lean`). -/
   step2 : HZeroEq c N (2 * (Module.finrank ℂ V : ℝ)) →
     IFLF = -σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N
   /-- CKL-RIG Proposition 4.4 (CKL-RIG Lemma 3.4): `2n I_F = (2n+1)P₀(Σ) − β`. -/
@@ -582,69 +547,6 @@ theorem centreQ_nonneg (R : RigidityInputs M c N σ)
   rw [← R.Q_XF_eq hH0]
   exact (R.stab.stable_iff.mp R.stable) R.XF
 
-/-- The model second variation on `M = ℝ²` used by `ofInequality`, with `Dil = e₁`, `X_F = e₂`:
-`Hess(x,y) = −2n d x₁y₁ − 2n I (x₁y₂ + x₂y₁) + L x₂y₂`, `δV(x) = d x₁ + I x₂`, `h = 2n`. -/
-def modelStab (n d I L : ℝ) (hd : 0 < d) : StabData (ℝ × ℝ) where
-  Hess := LinearMap.mk₂ ℝ (fun x y => -2 * n * d * (x.1 * y.1) - 2 * n * I * (x.1 * y.2 + x.2 * y.1) +
-      L * (x.2 * y.2))
-    (fun _ _ _ => by simp only [Prod.fst_add, Prod.snd_add]; ring)
-    (fun _ _ _ => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
-    (fun _ _ _ => by simp only [Prod.fst_add, Prod.snd_add]; ring)
-    (fun _ _ _ => by simp only [Prod.smul_fst, Prod.smul_snd, smul_eq_mul]; ring)
-  hsymm U W := by simp only [LinearMap.mk₂_apply]; ring
-  δV := d • LinearMap.fst ℝ ℝ ℝ + I • LinearMap.snd ℝ ℝ ℝ
-  D := (1, 0)
-  h := 2 * n
-  hD := by simpa using hd
-  hHD W := by simp only [LinearMap.mk₂_apply, LinearMap.add_apply, LinearMap.smul_apply,
-    LinearMap.fst_apply, LinearMap.snd_apply, smul_eq_mul]; ring
-
-/-- **Converse: the scalar inequality gives the inputs.** From `P₀(Σ) > 0`, the inequality
-`0 ≤ centreQ`, connectedness, CKL-RIG Proposition 4.4 and the finiteness fields, the abstract part of
-`RigidityInputs` is realized on `M = ℝ²` (`modelStab`): `Dil = e₁`, `X_F = e₂`,
-`δV[e₁] = (2n+1)P₀/(2n)`, `δV[e₂] = I_F`, `Hess(e₁,·) = −2n δV`,
-`Hess(e₂,e₂) = ∫F·LF := −𝓔 − ∫|∇^H_Σ u|² − 2nP₀`. Then `𝒬(W,W) = W₂² · centreQ ≥ 0`, and
-CKL-RIG Proposition 3.2 gives stability. -/
-def ofInequality (hn : 1 ≤ Module.finrank ℂ V) (hconn : IsConnected S) (hP : 0 < σ.P0 N)
-    (hQ : 0 ≤ σ.centreQ N)
-    (hflux : 2 * (Module.finrank ℂ V : ℝ) * σ.IF N =
-      (2 * (Module.finrank ℂ V : ℝ) + 1) * σ.P0 N - σ.beta N)
-    (h1 : σ.Integrable N fun _ _ => 1) (hF : σ.Integrable N fun i y => FC (c i) N y)
-    (hb : σ.Integrable N fun i y => ZuC (c i) N y + 1)
-    (he : σ.Integrable N fun i y => centreEnergyC (c i) N y)
-    (hEu : σ.Integrable N fun i y => EuSqC (c i) N y) :
-    RigidityInputs (ℝ × ℝ) c N σ :=
-  have hn0 : (0 : ℝ) < Module.finrank ℂ V := by exact_mod_cast hn
-  have hd : 0 < (2 * (Module.finrank ℂ V : ℝ) + 1) * σ.P0 N / (2 * (Module.finrank ℂ V : ℝ)) := by
-    positivity
-  { stab := modelStab (Module.finrank ℂ V) _ (σ.IF N)
-      (-σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N) hd
-    XF := (0, 1)
-    connected := hconn
-    stable := by
-      refine (StabData.stable_iff _).mpr fun W => ?_
-      have e : (modelStab (Module.finrank ℂ V) _ (σ.IF N)
-          (-σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N) hd).Q W W =
-          W.2 ^ 2 * σ.centreQ N := by
-        simp only [StabData.Q, StabData.ccrit, modelStab, LinearMap.mk₂_apply,
-          LinearMap.add_apply, LinearMap.smul_apply, LinearMap.fst_apply, LinearMap.snd_apply,
-          smul_eq_mul, HPerimeterData.centreQ]
-        field_simp
-        ring
-      rw [e]; exact mul_nonneg (sq_nonneg _) hQ
-    mult := rfl
-    dV_Dil := by simp [modelStab]
-    dV_XF := by simp [modelStab]
-    IFLF := -σ.cEnergy N - σ.IgradU N - 2 * (Module.finrank ℂ V : ℝ) * σ.P0 N
-    hess_XF := by simp [modelStab]
-    step2 := fun _ => rfl
-    flux := hflux
-    int_one := h1
-    int_F := hF
-    int_beta := hb
-    int_energy := he
-    int_Eu := hEu }
-
 end RigidityInputs
 
 /-- **CKL-RIG Theorem 1.1 from the scalar inequality** (normalized form). Let `n ≥ 2` and let `Σ` be a
@@ -710,7 +612,7 @@ the atlas `c`, `dim E = 2n`) with `C¹` unit normal `N`, and suppose `H₀ ≡ 2
 dilation by `h/2n` normalizes `h = 2n`). If `Σ` is volume-preserving stable — in the sense of the
 inputs `R` — then `Σ` is a unit Pansu surface `𝒮_a` and `N` is its outward normal.
 (The abstract stability part of `R` is nominal: it amounts to `0 ≤ centreQ`, see
-`RigidityInputs.centreQ_nonneg`, `RigidityInputs.ofInequality`, `C2_rigidity_of_inequality`.) -/
+`RigidityInputs.centreQ_nonneg`.) -/
 theorem C2_rigidity [FiniteDimensional ℂ V] (hV : 2 ≤ Module.finrank ℂ V)
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E]
     (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)

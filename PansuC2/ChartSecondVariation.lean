@@ -122,7 +122,6 @@ theorem hasDerivAt_chart_Pc_at
   · filter_upwards [hae] with y hy
     exact (hasDerivAt_norm_gdens b hy.2).const_mul _
 
-
 /-! ### Second `s`-derivatives of the cofactor vector and of `|G|` -/
 
 section SecondDensity
@@ -886,23 +885,6 @@ theorem hasDerivAt_deriv_Pc_vpFamily_eq (hn : 2 ≤ Module.finrank ℂ V)
   refine h.congr_deriv ?_
   field_simp
   ring
-
-/-- **`VPStable` gives the stability inequality** (CKL-RIG Lemma 3.1, second part, for smooth compactly
-supported `U`): if `Σ` is volume-preserving stable (`VPStable`), `n ≥ 2` and `|Ω| = V_c(Id) > 0`, then for
-every smooth compactly supported `U` with `δV[U] = 0`,
-`d²/ds²|₀ P_c(Id + sU) − h · d²/ds²|₀ V_c(Id + sU) ≥ 0`, `h = (2n+1)P₀(Σ)/((2n+2)|Ω|)`. -/
-theorem VPStable.second_variation_nonneg (hn : 2 ≤ Module.finrank ℂ V)
-    {b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ E} {N : V × ℝ → V × ℝ}
-    (hst : σ.VPStable b N) (hN : IsUnitNormal S c N) (h0 : 0 < σ.Vc b N id)
-    {U : V × ℝ → V × ℝ} (hU : ContDiff ℝ ∞ U) (hc : HasCompactSupport U)
-    (hδ : σ.deltaV b N U = 0) :
-    0 ≤ deriv (deriv fun s => σ.Pc b (affFam U s)) 0 -
-        ((Module.finrank ℝ V : ℝ) + 1) * σ.Pc b id / (((Module.finrank ℝ V : ℝ) + 2) * σ.Vc b N id) *
-          deriv (deriv fun s => σ.Vc b N (affFam U s)) 0 := by
-  have h := (σ.hasDerivAt_deriv_Pc_vpFamily_eq hn b hN (hU.of_le (WithTop.coe_le_coe.mpr le_top))
-    h0 hδ).deriv
-  rw [← h]
-  exact (hst U hU hc hδ).2
 
 end HPerimeterData
 

@@ -1,7 +1,7 @@
 /-
 **CKL-JS Proposition 2.9 in one chart for `C²` hypersurfaces** (the `C²` route).
 
-`chart_pairing` (`PairingChart.lean`) assumes `N∘φ ∈ C²`, which is used only to make the normal fields
+The `C³`-route form of this identity (`PairingChart.lean`) assumes `N∘φ ∈ C²`, which is used only to make the normal fields
 `n_i = ψ_i ν̃` `C²` in two integrated identities, both of which hold for an *arbitrary* `C²` field in the
 relevant slot:
 

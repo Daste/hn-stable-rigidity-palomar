@@ -169,8 +169,6 @@ theorem contDiff_gVc : ContDiff ℝ 1 gVc := by
   rw [show deriv gVc = dgVc from funext hd]
   exact continuous_dgVc
 
-lemma deriv_gVc (s : ℝ) : deriv gVc s = dgVc s := (hasDerivAt_gVc s).deriv
-
 /-- **`|gVc'(s)| ≤ C √(1−s²)` for `|s| ≤ 1`** (the bound `|𝖦'(s)| ≤ C√(1−s²)` of the source). -/
 theorem exists_deriv_gVc_bound :
     ∃ C, 0 ≤ C ∧ ∀ s, |s| ≤ 1 → |dgVc s| ≤ C * Real.sqrt (1 - s ^ 2) := by

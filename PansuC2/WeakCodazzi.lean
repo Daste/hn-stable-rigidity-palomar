@@ -338,28 +338,6 @@ lemma codazziPair_eq_zero_of_eventually {ψ : V × ℝ → ℝ} {y : E}
   simp only [codazziPair, frameSum, horDer_eq_zero_of_eventually h, mul_zero,
     Finset.sum_const_zero]
 
-/-- `ν̃∘φ` is `C²` on `Σ_reg` when `N∘φ` is. -/
-lemma contDiffOn_nuHor_reg (hN : ChartNormal ch N)
-    (h2N : ContDiffOn ℝ 2 (fun y => N (ch.φ y)) {y | y ∈ ch.U ∧ (N (ch.φ y)).1 ≠ 0}) :
-    ContDiffOn ℝ 2 (nuHor ch N) {y | y ∈ ch.U ∧ (N (ch.φ y)).1 ≠ 0} := by
-  set U' := {y | y ∈ ch.U ∧ (N (ch.φ y)).1 ≠ 0}
-  have hU' : IsOpen U' := isOpen_reg hN
-  have hν : ContDiffOn ℝ 2 (nuC ch N) U' := by
-    intro y hy
-    have hNφ : ContDiffAt ℝ 2 (fun z => (N (ch.φ z)).1) y :=
-      (h2N.contDiffAt (hU'.mem_nhds hy)).fst
-    have hn : ContDiffAt ℝ 2 (fun z => ‖(N (ch.φ z)).1‖) y :=
-      (contDiffAt_norm ℝ hy.2).comp y hNφ
-    have : nuC ch N = fun z => ‖(N (ch.φ z)).1‖⁻¹ • (N (ch.φ z)).1 := by
-      funext z; rw [nuC, nuOf_eq_smul]
-    rw [this]
-    exact ((hn.inv (norm_ne_zero_iff.mpr hy.2)).smul hNφ).contDiffWithinAt
-  have hφ : ContDiffOn ℝ 2 ch.φ U' := ch.contDiff.mono fun y hy => hy.1
-  have : nuHor ch N = fun z => ((nuC ch N z), -inner ℝ (I • (ch.φ z).1) (nuC ch N z)) := by
-    funext z; simp [nuHor, hor, rip_eq_real_inner]
-  rw [this]
-  exact hν.prodMk ((hφ.fst.const_smul I).inner ℝ hν).neg
-
 end Global
 
 namespace HPerimeterData

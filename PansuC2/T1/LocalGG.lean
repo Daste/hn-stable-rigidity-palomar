@@ -141,10 +141,6 @@ lemma continuous_ext0 {W : Type*} [TopologicalSpace W] [Zero W] {F : E → ℝ �
     · exact (h0 q'.1 h hq'.1 q'.2).symm
     · rfl
 
-lemma ext0_eq_zero_of {W : Type*} [Zero W] {F : E → ℝ → W} {q : E × ℝ}
-    (h : q.1 ∉ Metric.ball (0 : E) L.δ) : L.ext0 F q = 0 := by
-  simp [ext0, h]
-
 end LocalGraph
 
 end PansuC2

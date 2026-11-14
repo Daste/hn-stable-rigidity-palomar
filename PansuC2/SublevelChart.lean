@@ -1,6 +1,6 @@
 /-
 CKL-JS Corollary 2.2 in a vertical graph chart, from the abstract sublevel bound (`Sublevel.lean`) and the
-rank bound CKL-JS Corollary 2.2 (`graph_rank_DG`); the rank bound `rank DG_φ ≥ n` at the zeros of the
+rank bound CKL-JS Corollary 2.2; the rank bound `rank DG_φ ≥ n` at the zeros of the
 cofactor vector in an **arbitrary** chart (CKL-JS §2: "the same rank bound holds at the zeros of `G_ι`
 in every chart"), proved intrinsically, and CKL-JS Corollary 2.2 in an arbitrary chart.
 -/
@@ -25,50 +25,6 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDim
 attribute [local instance] InnerProductSpace.complexToReal
 
 variable {S : Set (V × ℝ)} {ch : C2Chart V S} {f : V → ℝ}
-
-lemma IsGraphChart.contDiffAt_graphG (hg : IsGraphChart ch f) {z : V} (hz : z ∈ ch.U) :
-    ContDiffAt ℝ 1 (graphG f) z := by
-  have hf : ContDiffAt ℝ 2 f z := hg.contDiffOn.contDiffAt (ch.isOpen.mem_nhds hz)
-  have hD : ContDiffAt ℝ 1 (fderiv ℝ f) z := hf.fderiv_right (m := 1) (by norm_num)
-  unfold graphG gradE
-  refine ContDiffAt.add ?_ (contDiffAt_id.const_smul I)
-  exact ContDiffAt.sum fun a _ => (hD.clm_apply contDiffAt_const).smul contDiffAt_const
-
-/-- **CKL-JS Corollary 2.2** in a vertical graph chart: for `K ⊆ U` compact and `0 ≤ γ < n` there are
-`C, r₀ > 0` with `∫_{K ∩ {g < r}} g^{−γ} dz ≤ C r^{n−γ}` for `0 < r < r₀` (`g = |G|`, `G = ∇f + Jz`,
-`dz` any Haar measure on `V ≅ ℝ^{2n}`; the integral is a lower Lebesgue integral, `0^{−γ} = ∞` for
-`γ > 0`, so finiteness is part of the claim). -/
-theorem graph_sublevel (hg : IsGraphChart ch f) {K : Set V} (hK : IsCompact K) (hKU : K ⊆ ch.U)
-    [MeasurableSpace V] [BorelSpace V] (μ : Measure V) [μ.IsAddHaarMeasure]
-    {γ : ℝ} (hγ0 : 0 ≤ γ) (hγ : γ < finrank ℂ V) :
-    ∃ r₀ > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ r : ℝ, 0 < r → r < r₀ →
-      ∫⁻ z in K ∩ {z | ‖graphG f z‖ < r}, ENNReal.ofReal ‖graphG f z‖ ^ (-γ) ∂μ ≤
-        C * ENNReal.ofReal (r ^ ((finrank ℂ V : ℝ) - γ)) := by
-  set G : ℝ × V → V := fun p => graphG f p.2
-  have hGc : ∀ z ∈ K, ContDiffAt ℝ 1 G (0, z) := fun z hz =>
-    (hg.contDiffAt_graphG (hKU hz)).comp (0, z) contDiffAt_snd
-  have hrank : ∀ z ∈ K, G (0, z) = 0 →
-      finrank ℂ V ≤ finrank ℝ (LinearMap.range (fderivSnd G (0, z) : V →ₗ[ℝ] V)) := by
-    intro z hz _
-    have hd : fderivSnd G (0, z) = fderiv ℝ (graphG f) z := by
-      have h0 : HasFDerivAt (graphG f) (fderiv ℝ (graphG f) z) ((0 : ℝ), z).2 :=
-        ((hg.contDiffAt_graphG (hKU hz)).differentiableAt (by norm_num)).hasFDerivAt
-      have h1 := h0.comp ((0 : ℝ), z) (hasFDerivAt_snd (p := ((0 : ℝ), z)))
-      rw [fderivSnd, show G = graphG f ∘ Prod.snd from rfl, h1.fderiv]
-      ext v; simp
-    rw [hd]
-    exact graph_rank_DG hg (hKU hz)
-  obtain ⟨δ, hδ, r₀, hr₀, C, hC, hb⟩ := uniform_sublevel_rpow μ hK hGc hrank hγ0 hγ
-  exact ⟨r₀, hr₀, C, hC, fun r hr hrr => hb 0 (by simpa using hδ) r hr hrr⟩
-
-/-- Non-vacuity of `graph_sublevel`: the plane `t = 0` over `V = ℂ` (`G = Jz`, `n = 1`), `K` the closed
-unit disc, `γ = 0`. -/
-example : ∃ r₀ > 0, ∃ C : ℝ≥0∞, C ≠ ⊤ ∧ ∀ r : ℝ, 0 < r → r < r₀ →
-    ∫⁻ z in Metric.closedBall (0 : ℂ) 1 ∩ {z | ‖graphG (fun _ : ℂ => (0 : ℝ)) z‖ < r},
-      ENNReal.ofReal ‖graphG (fun _ : ℂ => (0 : ℝ)) z‖ ^ (-(0 : ℝ)) ∂(volume : Measure ℂ) ≤
-      C * ENNReal.ofReal (r ^ ((finrank ℂ ℂ : ℝ) - 0)) :=
-  graph_sublevel isGraphChart_flatChart (isCompact_closedBall 0 1) (subset_univ _) volume
-    le_rfl (by simp)
 
 /-! ### The rank bound in an arbitrary chart -/
 

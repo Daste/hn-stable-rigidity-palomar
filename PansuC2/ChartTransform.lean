@@ -5,7 +5,7 @@ densities": "For a chart change `f ∘ χ` one has `G_{f∘χ} = (det Dχ) G_f �
 For `χ : E → E` differentiable at `x` and `f` differentiable at `χ x`:
 `cofG_comp`: `G_{f∘χ}(x) = det Dχ(x) · G_f(χ x)`; `cofV_comp`: `v_{f∘χ}(x) = det Dχ(x) · v_f(χ x)`
 (`det` the determinant of the linear map `Dχ(x) : E → E`, independent of the basis).
-Consequently `|G_{f∘χ}| = |det Dχ| |G_f| ∘ χ` (`norm_cofG_comp`), so `|G| dx` is invariant under
+Consequently `|G_{f∘χ}| = |det Dχ| |G_f| ∘ χ`, so `|G| dx` is invariant under
 changes of chart (change of variables), and the zero set of `G_{f∘χ}` is `χ⁻¹` of that of `G_f` where
 `χ` is a local diffeomorphism.
 -/
@@ -95,12 +95,6 @@ theorem cofV_comp {f : E → V × ℝ} {χ : E → E} {x : E}
     exact Finset.sum_congr rfl fun i _ => mul_comm _ _
   rw [cofV, cofV, hmat, Matrix.det_mul, LinearMap.det_toMatrix, Function.comp_apply]
   ring
-
-/-- `|G_{f∘χ}| = |det Dχ| |G_f| ∘ χ`: the perimeter density transforms as a density. -/
-theorem norm_cofG_comp {f : E → V × ℝ} {χ : E → E} {x : E}
-    (hf : DifferentiableAt ℝ f (χ x)) (hχ : DifferentiableAt ℝ χ x) :
-    ‖cofG b (f ∘ χ) x‖ = |LinearMap.det (fderiv ℝ χ x : E →ₗ[ℝ] E)| * ‖cofG b f (χ x)‖ := by
-  rw [cofG_comp b hf hχ, norm_smul, Real.norm_eq_abs]
 
 /-- Sanity check: the identity change of chart. -/
 example (f : E → V × ℝ) (x : E) (hf : DifferentiableAt ℝ f x) :

@@ -6,8 +6,8 @@
   `C²` hypersurfaces in `PairingApprox.lean` (`HPerimeterData.localPairing`, basis `σ.cbasis`);
   the unconditional CKL-RIG Proposition 3.3 is `jacobiForm_alpha_eq_zero_C3` (`TranslationC3.lean`).
 * `HPerimeterData.jacobiForm_alpha_eq_zero` (**CKL-RIG Proposition 3.3**, conditional on `LocalPairing`): if
-  `H₀ ≡ h` on `Σ_reg`, then `𝒥(α, ψ) = 0` for every `ψ ∈ C¹_c(Σ_reg)`, i.e. `Lα = 0` weakly (CKL-RIG Proposition 3.3,
-  `weakJacobi_alpha`). Proof as in the source: `0 = Hess_h(T, W) = Hess_h(ζT, W) = 𝒥(ζα, ψ) = 𝒥(α, ψ)` with
+  `H₀ ≡ h` on `Σ_reg`, then `𝒥(α, ψ) = 0` for every `ψ ∈ C¹_c(Σ_reg)`, i.e. `Lα = 0` weakly (CKL-RIG Proposition 3.3).
+  Proof as in the source: `0 = Hess_h(T, W) = Hess_h(ζT, W) = 𝒥(ζα, ψ) = 𝒥(α, ψ)` with
   `W = ψν_H` (extended to a `C¹` ambient field) and `ζ` a cut-off equal to one near `spt ψ`; `Hess_h(T, W) = 0`
   is `hessF_fieldT`.
 -/
@@ -280,15 +280,6 @@ theorem jacobiForm_alpha_eq_zero (hE : Module.finrank ℝ E = 2 * Module.finrank
         rw [speedFn_smul_eT N ζ (hN.unit _ ((c i).mapsTo hzU)), hz, one_mul]
       rw [jacDens_congr_left hUα]
   rw [← hJ, ← hpair, hzero]
-
-/-- **CKL-RIG Proposition 3.3** (`Lα = 0` weakly), conditional on CKL-JS Proposition 2.9: if `H₀ ≡ h` on `Σ_reg`, then
-`𝒥(α, ψ) = ∫ 0·ψ dσ_H` for every `ψ ∈ C¹_c(Σ_reg)`. -/
-theorem weakJacobi_alpha (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
-    (hS : IsCompact S) (hN : IsUnitNormal S c N) {h : ℝ} (hH : HZeroEq c N h)
-    (hLP : σ.LocalPairing b N) : σ.WeakJacobi N (alphaFn N) fun _ => 0 := by
-  intro ψ hψ
-  rw [σ.jacobiForm_alpha_eq_zero hE hS hN hH hLP hψ]
-  simp [HPerimeterData.integral]
 
 end HPerimeterData
 

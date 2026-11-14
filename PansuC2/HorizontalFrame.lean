@@ -371,33 +371,6 @@ theorem ZuC_add_one_sq_le (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
   rw [e]
   exact h
 
-/-- Sanity check of `centreEnergyC`: `𝔢 = 0` at `φ(y)` iff `X z₀ = 0` and `⟨E_u, X⟩ = 0` for every
-horizontal tangent vector `X = dφ_y v` (the pointwise form of `ZeroCentreEnergy`). -/
-theorem centreEnergyC_eq_zero_iff (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N) (hy : y ∈ ch.U) :
-    centreEnergyC ch N y = 0 ↔ ∀ v, Θc (ch.φ y) (fderiv ℝ ch.φ y v) = 0 →
-      zDer ch N y v = 0 ∧ uDer ch N y v + rip (I • nuC ch N y) (fderiv ℝ ch.φ y v).1 = 0 := by
-  constructor
-  · intro h0 v hv
-    have h := centreEnergyC_lower hE hN hy hv
-    rw [h0, mul_zero] at h
-    have hb := sq_nonneg (uDer ch N y v + rip (I • nuC ch N y) (fderiv ℝ ch.φ y v).1)
-    have h1 : ‖zDer ch N y v‖ ^ 2 = 0 := le_antisymm (by nlinarith) (sq_nonneg _)
-    have h2 : (uDer ch N y v + rip (I • nuC ch N y) (fderiv ℝ ch.φ y v).1) ^ 2 = 0 :=
-      le_antisymm (by nlinarith [sq_nonneg ‖zDer ch N y v‖]) (sq_nonneg _)
-    exact ⟨norm_eq_zero.mp ((pow_eq_zero_iff two_ne_zero).mp h1),
-      (pow_eq_zero_iff two_ne_zero).mp h2⟩
-  · intro h
-    unfold centreEnergyC frameSum
-    refine Finset.sum_eq_zero fun k _ => ?_
-    set X := (hframe (N (ch.φ y)) k : V)
-    have hX : X ∈ horSpace (N (ch.φ y)) := (hframe (N (ch.φ y)) k).2
-    have hd := fderiv_lift hE hN hy hX
-    have hv : Θc (ch.φ y) (fderiv ℝ ch.φ y (lift ch y X)) = 0 := by rw [hd]; exact Θc_hor _ _
-    obtain ⟨h1, h2⟩ := h _ hv
-    rw [hd, hor_fst] at h2
-    show ‖zDer ch N y (lift ch y X)‖ ^ 2 + (uDer ch N y (lift ch y X) + rip (I • nuC ch N y) X) ^ 2 = 0
-    rw [h1, h2]; simp
-
 /-- At a noncharacteristic point some tangent vector has `Θ ≠ 0`. -/
 theorem exists_theta_ne_zero (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
     (hN : ChartNormal ch N) (hy : y ∈ ch.U) (hreg : (N (ch.φ y)).1 ≠ 0) :
@@ -512,33 +485,6 @@ theorem centreEnergyC_pos_nhds (hE : Module.finrank ℝ E = 2 * Module.finrank �
   · exact h
   · rw [← h, mul_zero] at hlow
     exact absurd hlow (not_le.mpr hgy)
-
-/-- Sanity check of the frame: the chart vectors `lift(E_a)` are horizontal and their images
-`dφ(lift E_a)` are `g₁`-orthonormal, i.e. they form an orthonormal frame of `𝒟 ∩ TΣ`. -/
-theorem g1_lift_hframe (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N)
-    (hy : y ∈ ch.U) (k l : Fin (Module.finrank ℝ (horSpace (N (ch.φ y))))) :
-    Θc (ch.φ y) (fderiv ℝ ch.φ y (lift ch y (hframe (N (ch.φ y)) k))) = 0 ∧
-    g1 (Heis.ofProd (ch.φ y)) (fderiv ℝ ch.φ y (lift ch y (hframe (N (ch.φ y)) k)))
-      (fderiv ℝ ch.φ y (lift ch y (hframe (N (ch.φ y)) l))) = if k = l then 1 else 0 := by
-  rw [fderiv_lift hE hN hy (hframe (N (ch.φ y)) k).2, fderiv_lift hE hN hy (hframe (N (ch.φ y)) l).2]
-  refine ⟨Θc_hor _ _, ?_⟩
-  have h1 : Heis.Θ (Heis.ofProd (ch.φ y)) (hor (ch.φ y) (hframe (N (ch.φ y)) k)) = 0 :=
-    Θc_hor _ _
-  have h2 : Heis.Θ (Heis.ofProd (ch.φ y)) (hor (ch.φ y) (hframe (N (ch.φ y)) l)) = 0 :=
-    Θc_hor _ _
-  rw [g1, h1, h2, mul_zero, add_zero, hor_fst, hor_fst, rip_eq_real_inner]
-  exact orthonormal_iff_ite.mp (hframe (N (ch.φ y))).orthonormal k l
-
-/-- Sanity check: `centreEnergyC` is `centreEnergyAt` (`ZeroEnergy.lean`) evaluated on the frame
-`lift(E_a)`. -/
-theorem centreEnergyC_eq_centreEnergyAt (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
-    (hN : ChartNormal ch N) (hy : y ∈ ch.U) :
-    centreEnergyC ch N y =
-      centreEnergyAt ch N y fun k => lift ch y (hframe (N (ch.φ y)) k : V) := by
-  rw [centreEnergyC, centreEnergyAt, frameSum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [fderiv_lift hE hN hy (hframe (N (ch.φ y)) k).2, hor_fst]
-  rfl
 
 end DensityLemmas
 

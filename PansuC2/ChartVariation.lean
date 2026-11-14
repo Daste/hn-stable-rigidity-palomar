@@ -373,26 +373,6 @@ lemma hasDerivAt_norm_gdens {s : ℝ} {y : E} (h0 : gdens ch W b s y ≠ 0) :
   rw [pdensDeriv, Real.sqrt_sq (norm_nonneg _)]
   field_simp
 
-/-- Where `W ∘ φ` vanishes near `y`, the `s`-coefficient matrices vanish. -/
-lemma gB_eq_zero_of_eventually {y : E} (hy : ∀ᶠ y' in 𝓝 y, W (ch.φ y') = 0) (a : Fin 𝔪) :
-    gB ch W b a y = 0 := by
-  have h0 : W (ch.φ y) = 0 := hy.self_of_nhds
-  have hd : fderiv ℝ (W ∘ ch.φ) y = 0 := by
-    have : (W ∘ ch.φ) =ᶠ[𝓝 y] fun _ => (0 : V × ℝ) := hy
-    rw [this.fderiv_eq, fderiv_const_apply]
-  funext r col
-  simp only [gB, hd, h0, _root_.zero_apply, Prod.fst_zero, smul_zero, rip_zero_left,
-    neg_zero, Pi.zero_apply]
-  cases r using Fin.cases <;> cases col using Fin.cases <;> simp [coordMat]
-
-lemma gdens_eq_of_gB_zero {y : E} (h : ∀ a, gB ch W b a y = 0) (s : ℝ) :
-    gdens ch W b s y = gdens ch W b 0 y := by
-  simp [gdens, h]
-
-lemma pdensDeriv_eq_zero_of_gB_zero {y : E} (h : ∀ a, gB ch W b a y = 0) (s : ℝ) :
-    pdensDeriv ch W b s y = 0 := by
-  simp [pdensDeriv, gdensDeriv, h]
-
 end PerimeterDensity
 
 /-! ### (V1) for the chart volume -/
@@ -401,14 +381,6 @@ namespace HPerimeterData
 
 variable [MeasurableSpace E] [BorelSpace E] {ι : Type*} {c : ι → C2Chart E S}
   (σ : HPerimeterData S c)
-
-/-- The partition of unity has compact supports in the chart domains (`spt υ_ℓ ⋐ U_ℓ`, CKL-JS §2). -/
-def ChartSupportCompact : Prop :=
-  ∀ i ∈ σ.s, ∃ K, IsCompact K ∧ K ⊆ (c i).U ∧ ∀ y ∈ (c i).U, y ∉ K → σ.χ i ((c i).φ y) = 0
-
-omit [MeasurableSpace E] [BorelSpace E] in
-/-- `ChartSupportCompact` is part of the data of `HPerimeterData` (field `compactSupport`). -/
-theorem chartSupportCompact : σ.ChartSupportCompact := σ.compactSupport
 
 /-- **(V1) for the volume** (CKL-JS Proposition 2.6, volume part): for every `C¹` field `U`,
 `s ↦ V_c(Id + sU)` is differentiable at every `s₀`, with derivative
@@ -445,110 +417,6 @@ theorem deltaV_eq [FiniteDimensional ℝ E]
     σ.deltaV b N U = ∑ i ∈ σ.s, ∫ y in (c i).U, (σ.χ i ((c i).φ y) * orientC (c i) N b y) *
         vdensDeriv (c i) U b 0 y ∂b.addHaar :=
   (σ.hasDerivAt_Vc_affFam b hN hU 0).deriv
-
-omit [MeasurableSpace E] [BorelSpace E] in
-/-- One chart of `hasDerivAt_Pc_affFam_reg`. -/
-theorem hasDerivAt_chart_Pc [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E]
-    (b : Module.Basis (Fin 𝔪) ℝ E) {ch : C2Chart E S} {N : V × ℝ → V × ℝ} (hN : ChartNormal ch N)
-    {W : V × ℝ → V × ℝ} (hW : ContDiff ℝ 1 W) {χ : V × ℝ → ℝ} (hχ : Continuous χ)
-    {K : Set E} (hKc : IsCompact K) (hKU : K ⊆ ch.U) (hK0 : ∀ y ∈ ch.U, y ∉ K → χ (ch.φ y) = 0)
-    {KW : Set E} (hKWc : IsCompact KW) (hKWU : KW ⊆ ch.U)
-    (hKW0 : ∀ y ∈ ch.U, y ∉ KW → W (ch.φ y) = 0) (hKWreg : ∀ y ∈ KW, (N (ch.φ y)).1 ≠ 0) :
-    HasDerivAt (fun s => ∫ y in ch.U, χ (ch.φ y) * ‖gdens ch W b s y‖ ∂b.addHaar)
-      (∫ y in ch.U, χ (ch.φ y) * pdensDeriv ch W b 0 y ∂b.addHaar) 0 := by
-  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
-  obtain ⟨hgc, hgc'⟩ := continuousOn_gdens_gdensDeriv (ch := ch) b hW
-  -- `G ≠ 0` on `{0} × KW`
-  have hG0 : ∀ y ∈ KW, gdens ch W b 0 y ≠ 0 := by
-    intro y hy
-    have hyU := hKWU hy
-    rw [← cofG_affFam b hWd hyU 0, affFam_zero, Function.id_comp]
-    intro h0
-    have := norm_cofG_chart hN b hyU
-    rw [h0, norm_zero] at this
-    exact (sigmaHDensity_pos b hyU (hKWreg y hy)).ne this
-  -- a uniform `δ` (tube lemma)
-  have hO : IsOpen ((univ ×ˢ ch.U) ∩ (fun q : ℝ × E => gdens ch W b q.1 q.2) ⁻¹' {0}ᶜ) :=
-    hgc.isOpen_inter_preimage (isOpen_univ.prod ch.isOpen) isOpen_compl_singleton
-  obtain ⟨u, v, hu, -, h0u, hKWv, huv⟩ := generalized_tube_lemma (isCompact_singleton (x := (0 : ℝ))) hKWc hO
-    (by
-      rintro ⟨s, y⟩ ⟨hs, hy⟩
-      rw [mem_singleton_iff] at hs; subst hs
-      exact ⟨⟨mem_univ _, hKWU hy⟩, hG0 y hy⟩)
-  obtain ⟨ε, hε, hεu⟩ := Metric.isOpen_iff.mp hu 0 (h0u rfl)
-  have hδ : 0 < ε / 2 := half_pos hε
-  have hball : Metric.closedBall (0 : ℝ) (ε / 2) ⊆ u :=
-    (Metric.closedBall_subset_ball (half_lt_self hε)).trans hεu
-  have hne : ∀ s ∈ Metric.closedBall (0 : ℝ) (ε / 2), ∀ y ∈ KW, gdens ch W b s y ≠ 0 :=
-    fun s hs y hy => by
-      have h := (huv (show (s, y) ∈ u ×ˢ v from ⟨hball hs, hKWv hy⟩)).2
-      simp only [mem_preimage, mem_compl_iff, mem_singleton_iff] at h
-      exact h
-  -- off `KW`, the deformation does not move the chart near `y`
-  have hoff : ∀ y ∈ ch.U, y ∉ KW → ∀ a, gB ch W b a y = 0 := by
-    intro y hy hyKW a
-    refine gB_eq_zero_of_eventually b ?_ a
-    filter_upwards [(ch.isOpen.sdiff hKWc.isClosed).mem_nhds ⟨hy, hyKW⟩] with y' hy'
-    exact hKW0 y' hy'.1 hy'.2
-  have hw : ContinuousOn (fun y => χ (ch.φ y)) K :=
-    (hχ.comp_continuousOn ch.contDiff.continuousOn).mono hKU
-  refine hasDerivAt_setIntegral_of_compact ch.isOpen.measurableSet hKc hKU hw
-    (fun y hy hyK => hK0 y hy hyK) hδ ?_ ?_ ?_
-  · intro s _
-    have h1 : ContinuousOn (fun y : E => ((s, y) : ℝ × E)) ch.U :=
-      (continuous_const.prodMk continuous_id).continuousOn
-    have h2 := hgc.comp h1 (fun y hy => (⟨mem_univ _, hy⟩ : (s, y) ∈ univ ×ˢ ch.U))
-    have h3 : ContinuousOn (fun y => gdens ch W b s y) ch.U := h2
-    exact h3.norm.mono hKU
-  · intro s hs y hyK
-    by_cases hy : y ∈ KW
-    · exact hasDerivAt_norm_gdens b (hne s (Metric.ball_subset_closedBall hs) y hy)
-    · have h := hoff y (hKU hyK) hy
-      have e : (fun s => ‖gdens ch W b s y‖) = fun _ => ‖gdens ch W b 0 y‖ := by
-        funext s; rw [gdens_eq_of_gB_zero b h]
-      rw [e, pdensDeriv_eq_zero_of_gB_zero b h]
-      exact hasDerivAt_const _ _
-  · intro q hq
-    obtain ⟨hs, hyK⟩ := hq
-    refine ContinuousAt.continuousWithinAt ?_
-    have hqU : univ ×ˢ ch.U ∈ 𝓝 q := (isOpen_univ.prod ch.isOpen).mem_nhds ⟨mem_univ _, hKU hyK⟩
-    by_cases hy : q.2 ∈ KW
-    · have hg := hgc.continuousAt hqU
-      have hg' := hgc'.continuousAt hqU
-      have hq0 : gdens ch W b q.1 q.2 ≠ 0 := hne q.1 hs q.2 hy
-      exact (Complex.continuous_re.continuousAt.comp (hg.inner hg')).div hg.norm
-        (norm_ne_zero_iff.mpr hq0)
-    · have hev : ∀ᶠ q' in 𝓝 q, pdensDeriv ch W b q'.1 q'.2 = 0 := by
-        have hopen : IsOpen ((univ : Set ℝ) ×ˢ (ch.U \ KW)) := isOpen_univ.prod (ch.isOpen.sdiff hKWc.isClosed)
-        filter_upwards [hopen.mem_nhds ⟨mem_univ _, hKU hyK, hy⟩] with q' hq'
-        exact pdensDeriv_eq_zero_of_gB_zero b (hoff q'.2 hq'.2.1 hq'.2.2) q'.1
-      exact (continuousAt_const (y := (0 : ℝ))).congr (by
-        filter_upwards [hev] with q' hq'; exact hq'.symm)
-
-
-/-- **(V1) for the perimeter, noncharacteristic part** (CKL-JS Proposition 2.6; the case of
-CKL-JS Proposition 2.7 "`W` supported in a noncharacteristic part"): if in every chart `W ∘ φ_ℓ`
-vanishes outside a compact set of noncharacteristic points (`N_H ≠ 0`), then `s ↦ P_c(Id + sW)` is
-differentiable at `0`, with derivative `Σ_ℓ ∫ υ_ℓ ⟨Ĝ, ∂_s G⟩` under the integral sign. -/
-theorem hasDerivAt_Pc_affFam_reg [FiniteDimensional ℝ E]
-    (b : Module.Basis (Fin 𝔪) ℝ E) {N : V × ℝ → V × ℝ} (hN : IsUnitNormal S c N)
-    {W : V × ℝ → V × ℝ} (hW : ContDiff ℝ 1 W)
-    (hreg : ∀ i ∈ σ.s, ∃ KW, IsCompact KW ∧ KW ⊆ (c i).U ∧
-      (∀ y ∈ (c i).U, y ∉ KW → W ((c i).φ y) = 0) ∧ ∀ y ∈ KW, (N ((c i).φ y)).1 ≠ 0) :
-    HasDerivAt (fun s => σ.Pc b (affFam W s))
-      (∑ i ∈ σ.s, ∫ y in (c i).U, σ.χ i ((c i).φ y) * pdensDeriv (c i) W b 0 y ∂b.addHaar) 0 := by
-  have hWd : Differentiable ℝ W := hW.differentiable (by norm_num)
-  have hfun : (fun s => σ.Pc b (affFam W s)) = fun s => ∑ i ∈ σ.s, ∫ y in (c i).U,
-      σ.χ i ((c i).φ y) * ‖gdens (c i) W b s y‖ ∂b.addHaar := by
-    funext s
-    refine Finset.sum_congr rfl fun i _ => ?_
-    refine setIntegral_congr_fun (c i).isOpen.measurableSet fun y hy => ?_
-    rw [cofG_affFam b hWd hy]
-  rw [hfun]
-  refine HasDerivAt.fun_sum fun i hi => ?_
-  obtain ⟨K, hKc, hKU, hK0⟩ := σ.compactSupport i hi
-  obtain ⟨KW, hKWc, hKWU, hKW0, hKWreg⟩ := hreg i hi
-  exact hasDerivAt_chart_Pc b (hN.chart i) hW (σ.continuous i) hKc hKU hK0 hKWc hKWU hKW0 hKWreg
 
 end HPerimeterData
 

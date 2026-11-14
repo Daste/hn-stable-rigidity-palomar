@@ -268,14 +268,6 @@ lemma zEnd_apply (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : Ch
     zEnd hE hN hy v = lift ch y (projH (N (ch.φ y)) (I • fderiv ℝ (nuC ch N) y v)) +
       zetaZ ch N y v • e0C ch N y := rfl
 
-lemma differentiableAt_zHor (hN : ChartNormal ch N) {y : E} (hy : y ∈ ch.U)
-    (hreg : (N (ch.φ y)).1 ≠ 0) : DifferentiableAt ℝ (zHor ch N) y := by
-  have hφd : DifferentiableAt ℝ ch.φ y :=
-    (ch.contDiff.contDiffAt (ch.isOpen.mem_nhds hy)).differentiableAt (by norm_num)
-  have hνd : DifferentiableAt ℝ (nuC ch N) y :=
-    (contDiffAt_nuC hN hy hreg).differentiableAt (by norm_num)
-  exact differentiableAt_hor_comp hφd (hνd.const_smul I)
-
 /-- **`D(Z̃∘φ)[v] = D(T₁ v) + κ(v) ν̃`.** -/
 lemma fderiv_zHor_eq (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N)
     {y : E} (hy : y ∈ ch.U) (hreg : (N (ch.φ y)).1 ≠ 0) (v : E) :

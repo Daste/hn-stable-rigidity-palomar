@@ -226,18 +226,6 @@ theorem hasDerivAt_Pc_vpFamily (hV : 0 < Module.finrank ℂ V) (b : Module.Basis
   field_simp
   ring
 
-/-- **Stationarity from `VPStable`** (CKL-RIG Lemma 3.1, first step of the proof: "stationarity gives
-`δP₀[U] = 0` whenever `δV[U] = 0`"): if `Σ` is volume-preserving stable in the sense of `VPStable`
-and `|Ω| = V_c(Id) > 0`, then `δP₀[U] = 0` for every smooth compactly supported `U` with `δV[U] = 0`.
-(Here `deltaP` is a genuine derivative: `hasDerivAt_Pc_affFam`.) -/
-theorem VPStable.deltaP_eq_zero (hV : 0 < Module.finrank ℂ V) {b : Module.Basis (Fin 𝔪) ℝ E}
-    {N : V × ℝ → V × ℝ} (hst : σ.VPStable b N) (hN : IsUnitNormal S c N) (h0 : 0 < σ.Vc b N id)
-    {U : V × ℝ → V × ℝ} (hU : ContDiff ℝ ∞ U) (hc : HasCompactSupport U)
-    (hδ : σ.deltaV b N U = 0) : σ.deltaP b U = 0 := by
-  have h := (σ.hasDerivAt_Pc_vpFamily hV b hN (hU.of_le (by norm_num)) h0).deriv
-  rw [(hst U hU hc hδ).1, hδ, zero_div, mul_zero, zero_mul, sub_zero] at h
-  exact h.symm
-
 end HPerimeterData
 
 end PansuC2

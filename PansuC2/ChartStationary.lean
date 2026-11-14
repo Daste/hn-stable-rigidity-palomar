@@ -349,12 +349,6 @@ def deltaVL (hN : IsUnitNormal S c N) : c1Fields V →ₗ[ℝ] ℝ where
   map_add' U W := σ.deltaV_add hN U.2 W.2
   map_smul' k W := σ.deltaV_smul hN W.2 k
 
-/-- `δP₀` as a linear functional on `C¹` fields (`n ≥ 1`). -/
-def deltaPL (hV : 0 < Module.finrank ℂ V) (hN : IsUnitNormal S c N) : c1Fields V →ₗ[ℝ] ℝ where
-  toFun W := σ.deltaP b W.1
-  map_add' U W := σ.deltaP_add hV hN U.2 W.2
-  map_smul' k W := σ.deltaP_smul hV hN W.2 k
-
 /-- **(V2)**: `Hess_h` as a bilinear form on `C¹` fields (`n ≥ 2`). -/
 def hessL (hn : 2 ≤ Module.finrank ℂ V) (hN : IsUnitNormal S c N) (h : ℝ) :
     LinearMap.BilinForm ℝ (c1Fields V) :=

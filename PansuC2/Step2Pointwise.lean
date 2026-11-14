@@ -71,8 +71,6 @@ section Pointwise
 
 variable [FiniteDimensional ℝ E] {ι : Type*} {c : ι → C2Chart E S} {N : V × ℝ → V × ℝ}
 
-lemma uFn_comp (ch : C2Chart E S) (y : E) : uFn N (ch.φ y) = tiltC ch N y := rfl
-
 lemma horDer_uFn (ch : C2Chart E S) (y : E) (X : V) :
     horDer ch (uFn N) y X = uDer ch N y (lift ch y X) := rfl
 

@@ -1,6 +1,6 @@
 /-
 CKL-JS Proposition 2.9 on `Σ`, from the single-chart identity `chart_pairing_C2`
-(`C²` hypersurfaces; originally `chart_pairing` under `N∘φ ∈ C²`).
+(`C²` hypersurfaces; originally proved under `N∘φ ∈ C²`).
 
 * P1 `hdensP_trans`, `orient_vmix_trans`: the Hessian densities transform with `|det Dτ|`.
 * P2 `hessF_eq_chart`, `jacobiForm_eq_chart`: for fields supported in one chart, `Hess_h` and `𝒥` are one

@@ -109,48 +109,4 @@ theorem exists_HPerimeterData {S : Set (V × ℝ)} {ι : Type*} (c : ι → C2Ch
 
 /-! ### The model sphere -/
 
-omit [FiniteDimensional ℂ V] in
-lemma ltr_injective (a : Heis V) : Function.Injective (ltr a) := fun x x' h => by
-  rw [← ltr_inv_ltr a x, h, ltr_inv_ltr]
-
-lemma modelAtlas_injOn (a : Heis V) (i : Option Bool) :
-    InjOn (modelAtlas a i).φ (modelAtlas a i).U := by
-  rcases i with _ | _ | _
-  · intro w hw w' hw' h
-    have h1 := ltr_injective a h
-    have h2 : ι (polarMap w).1 (polarMap w).2 = ι (polarMap w').1 (polarMap w').2 := by
-      have := congrArg Heis.ofProd h1
-      simpa [merid] using this
-    obtain ⟨hu, hζ⟩ := ι_injective (abs_polarMap_fst_lt hw) (abs_polarMap_fst_lt hw') h2
-    simp only [polarMap] at hu hζ
-    have hn : ‖w‖ = ‖w'‖ := by linarith
-    have hw0 : ‖w‖ ≠ 0 := norm_ne_zero_iff.mpr (ne_zero_of_mem_annulus hw)
-    calc w = ‖w‖ • (‖w‖⁻¹ • w) := by rw [smul_smul, mul_inv_cancel₀ hw0, one_smul]
-      _ = ‖w'‖ • (‖w'‖⁻¹ • w') := by rw [hζ, hn]
-      _ = w' := by
-          rw [smul_smul, mul_inv_cancel₀ (hn ▸ hw0), one_smul]
-  · intro z hz z' hz' h
-    have := congrArg Prod.fst (ltr_injective a h)
-    exact this
-  · intro z hz z' hz' h
-    have := congrArg Prod.fst (ltr_injective a h)
-    exact this
-
-/-- The model sphere carries `HPerimeterData` for its atlas. -/
-theorem modelAtlas_hPerimeterData (a : Heis V) :
-    Nonempty (HPerimeterData (modelSet a) (modelAtlas a)) :=
-  exists_HPerimeterData (modelAtlas a) Finset.univ (isCompact_modelSet a)
-    (fun p hp => by
-      obtain ⟨i, hi⟩ := modelAtlas_cover a p hp
-      exact ⟨i, Finset.mem_univ _, hi⟩)
-    (fun i _ => modelAtlas_injOn a i)
-
-/-- **Non-vacuity of CKL-JS Proposition 2.7**: its hypotheses hold for the Pansu sphere in `ℍ²`
-(`n = 2`), with any partition of unity of its atlas. -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) :
-    ∃ σ : HPerimeterData (modelSet a) (modelAtlas a),
-      σ.FirstVariation (σ.cbasis rfl) (modelNormal a) := by
-  obtain ⟨σ⟩ := modelAtlas_hPerimeterData a
-  refine ⟨σ, σ.firstVariation (by simp) rfl (modelAtlas_isUnitNormal a)⟩
-
 end PansuC2

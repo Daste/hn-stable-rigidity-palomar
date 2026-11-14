@@ -42,12 +42,6 @@ def prim (k : ℕ) (F : ℝ → ℝ) (u : ℝ) : ℝ := ∫ t in (-(π / 2))..u,
 /-- `G = −Φ / cos^k` (the partner function; `0` at `±π/2` by Lean's convention `x / 0 = 0`). -/
 def partner (k : ℕ) (F : ℝ → ℝ) (u : ℝ) : ℝ := -prim k F u / cos u ^ k
 
-lemma cos_pos_of_mem_Ioo' {u : ℝ} (hu : u ∈ Ioo (-(π / 2)) (π / 2)) : 0 < cos u :=
-  cos_pos_of_mem_Ioo hu
-
-lemma cos_nonneg_of_mem_Icc' {u : ℝ} (hu : u ∈ Icc (-(π / 2)) (π / 2)) : 0 ≤ cos u :=
-  cos_nonneg_of_mem_Icc hu
-
 lemma hasDerivAt_prim (k : ℕ) {F : ℝ → ℝ} (hF : Continuous F) (u : ℝ) :
     HasDerivAt (prim k F) (cos u ^ k * F u) u := by
   have hc : Continuous fun t => cos t ^ k * F t := (continuous_cos.pow k).mul hF
@@ -447,10 +441,6 @@ lemma intervalIntegrable_zonal (m : ℕ) {F G : ℝ → ℝ} (hF : ContDiff ℝ 
       volume (-(π / 2)) (π / 2) :=
   ((continuous_cos.pow m).mul (((hF.continuous_deriv le_rfl).mul (hG.continuous_deriv le_rfl)).sub
     ((continuous_const.mul hF.continuous).mul hG.continuous))).intervalIntegrable _ _
-
-lemma zonalForm_comm (m : ℕ) (F G : ℝ → ℝ) : zonalForm m F G = zonalForm m G F := by
-  unfold zonalForm
-  exact intervalIntegral.integral_congr fun u _ => by ring
 
 /-- Expansion of `B(αF − βD, αF − βD)`. -/
 lemma zonalForm_comb (m : ℕ) {F D : ℝ → ℝ} (hF : ContDiff ℝ 1 F) (hD : ContDiff ℝ 1 D) (α β : ℝ) :

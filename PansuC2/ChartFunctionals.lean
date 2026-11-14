@@ -282,10 +282,6 @@ lemma dilL_eq_dil (r : ℝ) (p : V × ℝ) : dilL r p = (Heis.dil r (Heis.ofProd
   simp only [dilL_apply, Heis.dil, Heis.ofProd, Heis.toProd]
   congr 1
 
-omit [FiniteDimensional ℂ V] in
-lemma dilL_one : (dilL 1 : (V × ℝ) →L[ℝ] V × ℝ) = ContinuousLinearMap.id ℝ _ := by
-  ext p <;> simp
-
 /-- Homogeneity `G_{δ_r ∘ f} = r^{2n+1} G_f` (used for CKL-RIG Lemma 3.1, `P₀(δ_r Σ) = r^{2n+1} P₀(Σ)`). -/
 theorem cofG_dil (b : Module.Basis (Fin 𝔪) ℝ E) {f : E → V × ℝ} {x : E}
     (hf : DifferentiableAt ℝ f x) (r : ℝ) :

@@ -20,7 +20,8 @@ Results:
 -/
 module
 
-public import PansuC2.ModelPotential
+public import PansuC2.ModelSanity
+public import PansuC2.WeakCalculus
 public import PansuC2.T2.Variation
 public import PansuC2.Intermediate
 
@@ -336,12 +337,7 @@ def ballAtlasP : Option Bool → C2Chart V (surfP : Set (V × ℝ))
 lemma capChartP_φ (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) (z : V) :
     (capChartP σ hσ).φ z = (z, σ * gprof ‖z‖) := ltr_one _
 
-lemma capChartP_U (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
-    (capChartP (V := V) σ hσ).U = Metric.ball 0 1 := rfl
-
 lemma meridChartP_φ (w : V) : meridChartP.φ w = meridB w := ltr_one _
-
-lemma meridChartP_U : (meridChartP (V := V)).U = bigDom := rfl
 
 lemma isGraphChart_capChartP (σ : ℝ) (hσ : σ = 1 ∨ σ = -1) :
     IsGraphChart (capChartP (V := V) σ hσ) (fun z => σ * gprof ‖z‖) :=
@@ -414,25 +410,6 @@ lemma exists_meridB {q : V × ℝ} (hq : q ∈ (surfP : Set (V × ℝ))) (hz : q
     show toProd (ι u ζ) = q
     rw [he]; rfl
 
-theorem ballAtlasP_cover :
-    ∀ p ∈ (surfP : Set (V × ℝ)), ∃ i, p ∈ (ballAtlasP i).φ '' (ballAtlasP (V := V) i).U := by
-  intro q hq
-  rcases eq_or_ne q.1 0 with h0 | h0
-  · have hsurf : Heis.ofProd q ∈ (surf : Set (Heis V)) := hq
-    rcases surf_poles hsurf h0 with ht | ht
-    · refine ⟨some true, 0, Metric.mem_ball_self one_pos, ?_⟩
-      change (capChartP 1 (Or.inl rfl)).φ 0 = q
-      rw [capChartP_φ, norm_zero, gprof_zero, one_mul]
-      exact Prod.ext h0.symm ht.symm
-    · refine ⟨some false, 0, Metric.mem_ball_self one_pos, ?_⟩
-      change (capChartP (-1) (Or.inr rfl)).φ 0 = q
-      rw [capChartP_φ, norm_zero, gprof_zero]
-      exact Prod.ext h0.symm (by
-        have ht' : q.2 = -(Real.pi / 4) := ht
-        simp only [ht']; ring)
-  · obtain ⟨w, hw, he⟩ := exists_meridB hq h0
-    exact ⟨none, w, hw, by change meridChartP.φ w = q; rw [meridChartP_φ, he]⟩
-
 /-! ### Uniqueness of the unit normal on a graph chart -/
 
 /-- Two chart normals of a graph chart over a preconnected domain agree if their `t`-components
@@ -488,22 +465,8 @@ lemma ballAtlas_HZeroEq_Nmod (n : ℕ) : HZeroEq (ballAtlas n) Nmod (2 * n) := b
 lemma ballAtlas_injOn (n : ℕ) (i : Option Bool) : InjOn (ballAtlas n i).φ (ballAtlas n i).U :=
   ballAtlasP_injOn i
 
-lemma ballAtlas_cover (n : ℕ) :
-    ∀ p ∈ frontier (StableRigidity.pansuBall n), ∃ i, p ∈ (ballAtlas n i).φ '' (ballAtlas n i).U := by
-  intro p hp
-  rw [← surfP_eq_frontier] at hp
-  exact ballAtlasP_cover p hp
-
 lemma isCompact_frontier_pansuBall (n : ℕ) : IsCompact (frontier (StableRigidity.pansuBall n)) := by
   rw [← surfP_eq_frontier]; exact isCompact_surfP
-
-/-- `ballAtlas n` carries a partition of unity. -/
-lemma exists_HPerimeterData_ballAtlas (n : ℕ) :
-    Nonempty (HPerimeterData (frontier (StableRigidity.pansuBall n)) (ballAtlas n)) := by
-  classical
-  exact exists_HPerimeterData (ballAtlas n) Finset.univ (isCompact_frontier_pansuBall n)
-    (fun p hp => by obtain ⟨i, hi⟩ := ballAtlas_cover n p hp; exact ⟨i, Finset.mem_univ _, hi⟩)
-    (fun i _ => ballAtlas_injOn n i)
 
 section Normal
 

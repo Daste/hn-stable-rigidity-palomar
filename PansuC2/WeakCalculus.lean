@@ -14,8 +14,7 @@ part `Y : V × ℝ → V` (`Y p ∈ ν_H(p)^⊥`), and at `φ(y)` its chart vect
   `qC = |𝔖|² + 4Zα + 2(n+1)α²` (the Jacobi potential q = |𝔖|² + 4Zα + 2(n+1)α²);
 * `HPerimeterData.jacobiForm σ N f g = 𝒥(f,g) = ∫_Σ (⟨∇^H_Σ f, ∇^H_Σ g⟩ − q f g) dσ_H`;
 * test functions `C¹_c(Σ_reg)` (`IsRegTest`: `C¹` along every chart and zero on `{|N_H| ≤ τ}` for some
-  `τ > 0`; for compact `Σ` these are exactly the `C¹` functions with compact support in `Σ_reg`), and the weak
-  statements "`Lf = g` weakly" (`WeakJacobi`) and "`div^H_Σ Y = g` weakly" (`WeakDiv`) of CKL-RIG Proposition 3.3.
+  `τ > 0`; for compact `Σ` these are exactly the `C¹` functions with compact support in `Σ_reg`).
 
 Sanity: `tr 𝔖 = H₀` (`frameSum_shapeForm_self`), `𝒥` is symmetric. Product and chain rules for `E_a`, and chart
 independence of `E_a f`, `⟨∇f, ∇g⟩`, `dirDer`, `|𝔖|²`, `Zα`, `α` and `q` (`*_trans`).
@@ -23,7 +22,8 @@ independence of `E_a f`, `⟨∇f, ∇g⟩`, `dirDer`, `|𝔖|²`, `Zα`, `α` a
 module
 
 public import PansuC2.DivergenceExtension
-public import PansuC2.LFAlgebra
+public import PansuC2.CentreDifferential
+public import PansuC2.Dilation
 
 @[expose] public section
 
@@ -116,13 +116,6 @@ lemma shapeSqC_nonneg (y : E) : 0 ≤ shapeSqC ch N y := by
 lemma gradPair_comm (f g : V × ℝ → ℝ) (y : E) : gradPair ch N f g y = gradPair ch N g f y := by
   simp only [gradPair, mul_comm]
 
-lemma gradPair_self_nonneg (f : V × ℝ → ℝ) (y : E) : 0 ≤ gradPair ch N f f y := by
-  unfold gradPair frameSum
-  exact Finset.sum_nonneg fun _ _ => mul_self_nonneg _
-
-/-- `Zα = sec²u Zu` agrees with `LocalData.Zα`. -/
-lemma alphaC_eq (y : E) : alphaC ch N y = Real.tan (tiltC ch N y) := rfl
-
 variable {f g h : V × ℝ → ℝ} {y : E}
 
 /-- **Product rule** `E(fg) = f Eg + g Ef`. -/
@@ -144,19 +137,6 @@ lemma horDer_comp {F : ℝ → ℝ} (hF : DifferentiableAt ℝ F (f (ch.φ y)))
   rw [show v = v • (1 : ℝ) by rw [smul_eq_mul, mul_one], map_smul, smul_eq_mul,
     fderiv_apply_one_eq_deriv, mul_comm, smul_eq_mul, mul_one]
 
-lemma horDer_add (hf : DifferentiableAt ℝ (fun z => f (ch.φ z)) y)
-    (hg : DifferentiableAt ℝ (fun z => g (ch.φ z)) y) (X : V) :
-    horDer ch (fun p => f p + g p) y X = horDer ch f y X + horDer ch g y X := by
-  simp only [horDer]
-  rw [fderiv_fun_add hf hg]
-  rfl
-
-lemma horDer_const_mul (a : ℝ) (hf : DifferentiableAt ℝ (fun z => f (ch.φ z)) y) (X : V) :
-    horDer ch (fun p => a * f p) y X = a * horDer ch f y X := by
-  simp only [horDer]
-  rw [fderiv_const_mul hf]
-  rfl
-
 /-- `⟨∇(fg), ∇h⟩ = f⟨∇g, ∇h⟩ + g⟨∇f, ∇h⟩`. -/
 lemma gradPair_mul_left (hf : DifferentiableAt ℝ (fun z => f (ch.φ z)) y)
     (hg : DifferentiableAt ℝ (fun z => g (ch.φ z)) y) :
@@ -172,16 +152,6 @@ lemma gradPair_comp_left {F : ℝ → ℝ} (hF : DifferentiableAt ℝ F (f (ch.�
     gradPair ch N (fun p => F (f p)) h y = deriv F (f (ch.φ y)) * gradPair ch N f h y := by
   simp only [gradPair, frameSum, horDer_comp hF hf, Finset.mul_sum]
   refine Finset.sum_congr rfl fun _ _ => by ring
-
-/-- `⟨Y, ∇^H_Σ ψ⟩` is `E ψ` for `E = Y`. -/
-lemma dirDer_eq_horDer (Y : V × ℝ → V) (ψ : V × ℝ → ℝ) (y : E) :
-    dirDer ch Y ψ y = horDer ch ψ y (Y (ch.φ y)) := rfl
-
-/-- **Product rule for `dirDer`**: `Y(fg) = f Yg + g Yf`. -/
-lemma dirDer_mul (Y : V × ℝ → V) (hf : DifferentiableAt ℝ (fun z => f (ch.φ z)) y)
-    (hg : DifferentiableAt ℝ (fun z => g (ch.φ z)) y) :
-    dirDer ch Y (fun p => f p * g p) y = f (ch.φ y) * dirDer ch Y g y + g (ch.φ y) * dirDer ch Y f y :=
-  horDer_mul hf hg _
 
 end Algebra
 
@@ -245,16 +215,6 @@ lemma gradPair_trans (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
   have hk := (hframe (N (ch.φ y)) k).2
   dsimp only
   rw [horDer_trans hE hN' hinj' hy hf hk, horDer_trans hE hN' hinj' hy hg hk]
-
-/-- `⟨Y, ∇^H_Σ ψ⟩` does not depend on the chart. -/
-lemma dirDer_trans (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
-    (hN' : ChartNormal ch' N) (hinj' : InjOn ch'.φ ch'.U) {y : E} (hy : y ∈ overlap ch ch')
-    {Y : V × ℝ → V} (hY : Y (ch.φ y) ∈ horSpace (N (ch.φ y)))
-    {ψ : V × ℝ → ℝ} (hψ : DifferentiableAt ℝ (fun z => ψ (ch'.φ z)) (trans ch ch' y)) :
-    dirDer ch Y ψ y = dirDer ch' Y ψ (trans ch ch' y) := by
-  have hφx : ch'.φ (trans ch ch' y) = ch.φ y := φ_trans hy
-  rw [dirDer_eq_horDer, dirDer_eq_horDer, hφx]
-  exact horDer_trans hE hN' hinj' hy hψ hY
 
 /-- `⟨𝔖X, Y⟩` does not depend on the chart. -/
 lemma shapeForm_trans (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V)
@@ -591,20 +551,6 @@ variable [MeasurableSpace E] [BorelSpace E] (σ : HPerimeterData S c) (N)
 /-- **The horizontal Jacobi form** (the Jacobi potential q = |𝔖|² + 4Zα + 2(n+1)α²):
 `𝒥(f, g) = ∫_Σ (⟨∇^H_Σ f, ∇^H_Σ g⟩ − q_Σ f g) dσ_H`. -/
 def jacobiForm (f g : V × ℝ → ℝ) : ℝ := σ.integral N (jacDens c N f g)
-
-/-- "`Lf = g` weakly" (CKL-RIG Proposition 3.3): `𝒥(f, ψ) = ∫ g ψ dσ_H` for every `ψ ∈ C¹_c(Σ_reg)`. -/
-def WeakJacobi (f g : V × ℝ → ℝ) : Prop :=
-  ∀ ψ, IsRegTest c N ψ →
-    σ.jacobiForm N f ψ = σ.integral N fun i y => g ((c i).φ y) * ψ ((c i).φ y)
-
-/-- "`div^H_Σ Y = g` weakly" (CKL-RIG Proposition 3.3), for a horizontal tangent field `Y` (`Y ⊥ ν_H` on `Σ`; `dirDer`
-uses the lift of `Y`, which is meaningful only for `Y ∈ 𝒟 ∩ TΣ`): `−∫ ⟨Y, ∇^H_Σ ψ⟩ dσ_H = ∫ g ψ dσ_H` for
-every `ψ ∈ C¹_c(Σ_reg)`. -/
-def WeakDiv (Y : V × ℝ → V) (g : V × ℝ → ℝ) : Prop :=
-  (∀ p ∈ S, Y p ∈ horSpace (N p)) ∧
-  ∀ ψ, IsRegTest c N ψ →
-    -σ.integral N (fun i y => dirDer (c i) Y ψ y) =
-      σ.integral N fun i y => g ((c i).φ y) * ψ ((c i).φ y)
 
 variable {σ N}
 

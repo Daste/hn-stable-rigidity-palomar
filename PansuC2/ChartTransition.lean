@@ -108,11 +108,6 @@ lemma trans_image (hinj' : InjOn ch'.φ ch'.U) : trans ch ch' '' overlap ch ch' 
     have hy : y ∈ overlap ch ch' := ⟨hyU, x, hx, hyx.symm⟩
     exact ⟨y, hy, trans_eq hinj' hy hx hyx.symm⟩
 
-lemma trans_trans (hinj : InjOn ch.φ ch.U) {y : E} (hy : y ∈ overlap ch ch') :
-    trans ch' ch (trans ch ch' y) = y := by
-  have hx : trans ch ch' y ∈ overlap ch' ch := ⟨trans_mem hy, y, hy.1, (φ_trans hy).symm⟩
-  exact trans_eq hinj hx hy.1 (φ_trans hy).symm
-
 variable [FiniteDimensional ℝ E]
 
 /-- A chart is an immersion of codimension one: there is a vector transversal to `range Dφ_x`, and

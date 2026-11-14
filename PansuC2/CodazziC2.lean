@@ -1,12 +1,12 @@
 /-
 **CKL-RIG Lemma 4.2 in one chart for `C²` hypersurfaces** (the `C²` route).
 
-Under the former hypothesis `IsC3Reg` (`ν̃∘φ ∈ C²`) the Codazzi flux `codYFlux` is `C¹` and `integral_codazzi_chart` integrates its
+Under the former `C³` hypothesis (`ν̃∘φ ∈ C²`) the Codazzi flux `codYFlux` is `C¹` and `integral_codazzi_chart` integrates its
 divergence. Only the part `colVec2 b ν̃ Z̃ ν̃ φ` contains a derivative of `ν̃` (the column `∂_l ν̃`), and the
 divergence formula `divB_colVec2` holds for an arbitrary `C²` map `g` in that column slot, with a right side
 that is first order in `g`. Approximating `g = ν̃ ∈ C¹` by smooth maps in `C¹` (`FieldApprox.lean`), with the
 chart fixed, gives the integrated identity for `g = ν̃` (`integral_mul_div_colVec2_C1`); the first-order
-algebra of `divB_codFlux` (`codDiv_eq`) then gives `integral_codazzi_chart_C2`, the single-chart weak Codazzi
+algebra of the `C³` divergence identity (`codDiv_eq`) then gives `integral_codazzi_chart_C2`, the single-chart weak Codazzi
 identity with `N∘φ ∈ C¹` only.
 -/
 module
@@ -204,7 +204,7 @@ variable [FiniteDimensional ℝ E] (b : Module.Basis (Fin (Module.finrank ℝ V)
   {ch : C2Chart E S} {N : V × ℝ → V × ℝ}
 
 /-- **The divergence expression of `codFlux` at a noncharacteristic point** (first order in `ν̃`; the
-algebra of `divB_codFlux` without its `C²` hypothesis): `div2J(ν̃, Z̃, φ; Dν̃) + div colVec(ν̃, e_t) =
+algebra of the `C³` divergence identity without its `C²` hypothesis): `div2J(ν̃, Z̃, φ; Dν̃) + div colVec(ν̃, e_t) =
 (2n − 2) c N_T H₀`. -/
 theorem codDiv_eq (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N)
     {y : E} (hy : y ∈ ch.U) (hreg : (N (ch.φ y)).1 ≠ 0) :

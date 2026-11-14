@@ -8,7 +8,7 @@ In a chart, with `ν̃ = hor(φ, ν_H)`, `Z̃ = hor(φ, Jν_H)`, `c = chartDet`:
   field of `φ^*(ι_{e_t} ι_{ν̃} vol)`);
 * `codFlux_eq`: `codFlux = c|N_H| lift(H₀Z − Dν[lift Z]) = c|N_H| lift((H₀ − 𝔖)Z)` (by `shapeForm_Z`,
   `Dν[lift Z]` is `𝔖Z`);
-* `divB_codFlux`: `div codFlux = (2n − 2) c N_T H₀`, if `ν̃∘φ` is `C²` near the point. This is
+* (`C³` route) `div codFlux = (2n − 2) c N_T H₀`, if `ν̃∘φ` is `C²` near the point. This is
   `div^H_Σ((𝔖 − H₀)Z) = −(2n − 2)αH₀`, i.e. the Codazzi contraction for C³ hypersurfaces without the derivative of `H₀`: the second
   derivatives of `ν̃` and of `φ` cancel (`divB_colVec2`), and the remaining first-order terms are
   `tr T₁`, `tr(T₁T)` (`CodazziShape.lean`).
@@ -197,12 +197,6 @@ theorem codFlux_eq (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : 
   rw [e, map_sub, map_smul, liftLin_apply, liftLin_apply]
   abel
 
-omit [FiniteDimensional ℝ E] in
-lemma divB_add' {A B : E → E} {y : E} (hA : DifferentiableAt ℝ A y) (hB : DifferentiableAt ℝ B y) :
-    divB b (fun x => A x + B x) y = divB b A y + divB b B y := by
-  simp only [divB, fderiv_fun_add hA hB, add_apply, map_add,
-    Finset.sum_add_distrib]
-
 /-- `Z̃` is `C¹` where `ν̃` is. -/
 lemma contDiffOn_zHor {U' : Set E} (hU'U : U' ⊆ ch.U) (h1 : ContDiffOn ℝ 1 (nuHor ch N) U') :
     ContDiffOn ℝ 1 (zHor ch N) U' := by
@@ -213,105 +207,6 @@ lemma contDiffOn_zHor {U' : Set E} (hU'U : U' ⊆ ch.U) (h1 : ContDiffOn ℝ 1 (
     funext z; simp [zHor, nuHor, hor, rip_eq_real_inner]
   rw [e]
   exact (hν.const_smul I).prodMk ((hφ.fst.const_smul I).inner ℝ (hν.const_smul I)).neg
-
-/-- The Codazzi flux is `C¹` where `ν̃∘φ` is `C²`. -/
-lemma contDiffOn_codFlux {U' : Set E} (hU' : IsOpen U') (hU'U : U' ⊆ ch.U)
-    (h2 : ContDiffOn ℝ 2 (nuHor ch N) U') : ContDiffOn ℝ 1 (codFlux b ch N) U' := by
-  have hφ : ContDiffOn ℝ 2 ch.φ U' := ch.contDiff.mono hU'U
-  have h1 : ContDiffOn ℝ 1 (nuHor ch N) U' := h2.of_le (by norm_num)
-  have hz := contDiffOn_zHor hU'U h1
-  exact (contDiffOn_colVec2 b hU' hφ h2 h1 hz).add
-    (contDiffOn_colVec (b := b) hU' hφ h1 contDiffOn_const)
-
-/-- **`div codFlux = (2n − 2) c N_T H₀`** (pointwise the Codazzi contraction for C³ hypersurfaces in chart form:
-`div^H_Σ((H₀ − 𝔖)Z) = (2n − 2)αH₀`). -/
-theorem divB_codFlux (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N)
-    {U' : Set E} (hU' : IsOpen U') (hU'U : U' ⊆ ch.U) (h2 : ContDiffOn ℝ 2 (nuHor ch N) U')
-    {y : E} (hyU' : y ∈ U') (hreg : (N (ch.φ y)).1 ≠ 0) :
-    divB b (codFlux b ch N) y = (2 * (Module.finrank ℂ V : ℝ) - 2) *
-      (chartDet ch N b y * (N (ch.φ y)).2 * H0C ch N y) := by
-  have hy : y ∈ ch.U := hU'U hyU'
-  have hU'y : U' ∈ 𝓝 y := hU'.mem_nhds hyU'
-  have hφ : ContDiffAt ℝ 2 ch.φ y := ch.contDiff.contDiffAt (ch.isOpen.mem_nhds hy)
-  have h1 : ContDiffOn ℝ 1 (nuHor ch N) U' := h2.of_le (by norm_num)
-  have hg : ContDiffAt ℝ 2 (nuHor ch N) y := h2.contDiffAt hU'y
-  have hνd : DifferentiableAt ℝ (nuHor ch N) y := (h1.contDiffAt hU'y).differentiableAt one_ne_zero
-  have hzd : DifferentiableAt ℝ (zHor ch N) y :=
-    ((contDiffOn_zHor hU'U h1).contDiffAt hU'y).differentiableAt one_ne_zero
-  have hφ2 : ContDiffOn ℝ 2 ch.φ U' := ch.contDiff.mono hU'U
-  have hd2 : DifferentiableAt ℝ (colVec2 b (nuHor ch N) (zHor ch N) (nuHor ch N) ch.φ) y :=
-    ((contDiffOn_colVec2 b hU' hφ2 h2 h1 (contDiffOn_zHor hU'U h1)).contDiffAt
-      hU'y).differentiableAt one_ne_zero
-  have hd1 : DifferentiableAt ℝ (colVec b (nuHor ch N) (fun _ => eT) ch.φ) y :=
-    ((contDiffOn_colVec (b := b) hU' hφ2 h1 contDiffOn_const).contDiffAt hU'y).differentiableAt
-      one_ne_zero
-  set D : E →ₗ[ℝ] V × ℝ := (fderiv ℝ ch.φ y : E →ₗ[ℝ] V × ℝ)
-  set T := shapeEnd ch N hE hN hy
-  set T₁ := zEnd hE hN hy
-  set μ : E →ₗ[ℝ] ℝ := alphaN ch N y • zetaL ch N y
-  set M : E →ₗ[ℝ] V × ℝ := (fderiv ℝ (nuHor ch N) y : E →ₗ[ℝ] V × ℝ)
-  set M₁ : E →ₗ[ℝ] V × ℝ := (fderiv ℝ (zHor ch N) y : E →ₗ[ℝ] V × ℝ)
-  set z := lift ch y (I • nuC ch N y)
-  set cr := chartDet ch N b y * ‖(N (ch.φ y)).1‖
-  set SZZ := shapeForm ch N y (I • nuC ch N y) (I • nuC ch N y)
-  have hM : ∀ v, M v = D (T v) + μ v • nuHor ch N y := nuHor_decomp hE hN hy hreg
-  have hM₁ : ∀ v, M₁ v = D (T₁ v) + kappaZ ch N y v • nuHor ch N y := zHor_decomp hE hN hy hreg
-  have hdet : detCol (fun j => D (b j)) (nuHor ch N y) = cr := detCol_nuHor b hN hy hreg
-  have hdetT : detCol (fun j => D (b j)) eT = chartDet ch N b y * (N (ch.φ y)).2 :=
-    detCol_eT b hN hy
-  have htr : LinearMap.trace ℝ E T = H0C ch N y := trace_shapeEnd hE hN hy hreg
-  have htr₁ : LinearMap.trace ℝ E T₁ = (2 * (Module.finrank ℂ V : ℝ) - 1) * alphaN ch N y :=
-    trace_zEnd hE hN hy hreg
-  have htr₁₂ : LinearMap.trace ℝ E (T₁ ∘ₗ T) = 2 * alphaN ch N y * (H0C ch N y - SZZ) :=
-    trace_zEnd_comp b hE hN hy hreg
-  have hμz : μ z = alphaN ch N y := by
-    simp only [μ, LinearMap.smul_apply, smul_eq_mul, z, zetaL_lift_Z hE hN hy hreg, mul_one]
-  have hμTz : μ (T z) = alphaN ch N y * SZZ := by
-    have hDm := fderiv_nuC_mem hN hy hreg z
-    have hTz : T z = lift ch y (fderiv ℝ (nuC ch N) y z) + e0C ch N y :=
-      shapeEnd_lift_Z hE hN hy hreg
-    rw [hTz, map_add]
-    simp only [μ, LinearMap.smul_apply, smul_eq_mul, zetaL_e0C hE hN hy hreg, mul_zero, add_zero,
-      zetaL_lift hE hN hy hDm, SZZ]
-    rw [shapeForm_Z hE hN hy hreg (mem_horSpace.mpr (I_nuC_mem hreg)), rip_comm]
-  have hμe : μ (e0C ch N y) = 0 := by
-    simp only [μ, LinearMap.smul_apply, smul_eq_mul, zetaL_e0C hE hN hy hreg, mul_zero]
-  -- the three column sums
-  have hS1 : ∑ k, ∑ l, (if l = k then (0 : ℝ) else
-      detCol (Function.update (Function.update (colsD b ch.φ y) k (zHor ch N y)) l
-        (colsD b (nuHor ch N) y l)) (fderiv ℝ (nuHor ch N) y (b k))) =
-      2 * (alphaN ch N y * H0C ch N y - alphaN ch N y * SZZ) * cr := by
-    have h := sum_detCol_update2_first b D T μ (nuHor ch N y) M hM z
-    rw [hμz, hμTz, htr, hdet, ← zHor_eq hE hN hy hreg] at h
-    exact h
-  have hS2 : ∑ k, ∑ l, (if l = k then (0 : ℝ) else
-      detCol (Function.update (Function.update (colsD b ch.φ y) k (fderiv ℝ (zHor ch N) y (b k))) l
-        (colsD b (nuHor ch N) y l)) (nuHor ch N y)) =
-      ((2 * (Module.finrank ℂ V : ℝ) - 1) * alphaN ch N y * H0C ch N y -
-        2 * alphaN ch N y * (H0C ch N y - SZZ)) * cr := by
-    have h := sum_detCol_update2_decomp b D T₁ T (kappaZ ch N y) μ (nuHor ch N y) M₁ M hM₁ hM
-    rw [htr₁, htr, htr₁₂, hdet] at h
-    exact h
-  have hS3 : ∑ k, detCol (Function.update (colsD b ch.φ y) k eT) (fderiv ℝ (nuHor ch N) y (b k)) =
-      -(H0C ch N y * (chartDet ch N b y * (N (ch.φ y)).2)) := by
-    have h := sum_detCol_update_decomp b D T μ (nuHor ch N y) M hM (e0C ch N y) (alphaN ch N y)
-    have heT : (eT : V × ℝ) = D (e0C ch N y) + alphaN ch N y • nuHor ch N y := eT_eq hE hN hy hreg
-    rw [← heT, hμe, zero_mul, sub_zero, htr, hdetT] at h
-    rw [← h, ← Finset.sum_neg_distrib]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [detCol_update_first]
-    rfl
-  have hS4 : ∑ k, detCol (Function.update (colsD b ch.φ y) k
-      (fderiv ℝ (fun _ => (eT : V × ℝ)) y (b k))) (nuHor ch N y) = 0 := by
-    simp [detCol_update_zero]
-  rw [show codFlux b ch N = fun x => colVec2 b (nuHor ch N) (zHor ch N) (nuHor ch N) ch.φ x +
-      colVec b (nuHor ch N) (fun _ => eT) ch.φ x from rfl, divB_add' b hd2 hd1,
-    divB_colVec2 hφ hg hνd hzd, divB_colVec hφ hνd (differentiableAt_const _), hS1, hS2, hS3, hS4]
-  have hα : (N (ch.φ y)).2 = alphaN ch N y * ‖(N (ch.φ y)).1‖ := by
-    rw [alphaN, div_mul_cancel₀ _ (norm_ne_zero_iff.mpr hreg)]
-  simp only [cr]
-  rw [hα]
-  ring
 
 variable (ch N) in
 /-- The chart field of `Z = Jν_H`: `Σ_k det[ν̃, ∂φ, Z̃ (slot k)] b_k = c|N_H| lift Z`. -/
@@ -421,40 +316,6 @@ theorem codYFlux_eq (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN :
       H0C ch N y • (I • nuC ch N y) + (-1 : ℝ) • fderiv ℝ (nuC ch N) y (lift ch y (I • nuC ch N y))
       by module, e1]
   module
-
-lemma contDiffOn_codYFlux {U' : Set E} (hU' : IsOpen U') (hU'U : U' ⊆ ch.U)
-    (h2 : ContDiffOn ℝ 2 (nuHor ch N) U') : ContDiffOn ℝ 1 (codYFlux b ch N) U' :=
-  ((contDiffOn_zFlux b hU' hU'U (h2.of_le (by norm_num))).const_smul _).sub
-    (contDiffOn_codFlux b hU' hU'U h2)
-
-/-- **`div codYFlux = −(2n − 2) c N_T (H₀ − 2n)`**, i.e. `div^H_Σ Y = −(2n − 2)α(H₀ − 2n)`
-(the Codazzi contraction for C³ hypersurfaces, consequence, in chart form). -/
-theorem divB_codYFlux (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (hN : ChartNormal ch N)
-    {U' : Set E} (hU' : IsOpen U') (hU'U : U' ⊆ ch.U) (h2 : ContDiffOn ℝ 2 (nuHor ch N) U')
-    {y : E} (hyU' : y ∈ U') (hreg : (N (ch.φ y)).1 ≠ 0) :
-    divB b (codYFlux b ch N) y = -(2 * (Module.finrank ℂ V : ℝ) - 2) *
-      (chartDet ch N b y * (N (ch.φ y)).2 * (H0C ch N y - 2 * (Module.finrank ℂ V : ℝ))) := by
-  have hU'y : U' ∈ 𝓝 y := hU'.mem_nhds hyU'
-  have hz : DifferentiableAt ℝ (zFlux b ch N) y :=
-    ((contDiffOn_zFlux b hU' hU'U (h2.of_le (by norm_num))).contDiffAt hU'y).differentiableAt
-      one_ne_zero
-  have hc : DifferentiableAt ℝ (codFlux b ch N) y :=
-    ((contDiffOn_codFlux b hU' hU'U h2).contDiffAt hU'y).differentiableAt one_ne_zero
-  have e : divB b (codYFlux b ch N) y =
-      (2 * (Module.finrank ℂ V : ℝ) - 2) * divB b (zFlux b ch N) y - divB b (codFlux b ch N) y := by
-    rw [show codYFlux b ch N = fun y => (2 * (Module.finrank ℂ V : ℝ) - 2) • zFlux b ch N y -
-      codFlux b ch N y from rfl]
-    have hz' : DifferentiableAt ℝ (fun y => (2 * (Module.finrank ℂ V : ℝ) - 2) • zFlux b ch N y) y :=
-      hz.const_smul _
-    simp only [divB]
-    rw [fderiv_fun_sub hz' hc, fderiv_fun_const_smul hz, Finset.mul_sum,
-      ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    simp only [sub_apply, smul_apply, map_sub, map_smul,
-      smul_eq_mul]
-  rw [e, divB_zFlux b hE hN hU' hU'U (h2.of_le (by norm_num)) hyU' hreg,
-    divB_codFlux b hE hN hU' hU'U h2 hyU' hreg]
-  ring
 
 end Flux
 

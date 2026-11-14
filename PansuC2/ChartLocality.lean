@@ -131,29 +131,6 @@ lemma deltaV_congr {W W' : V × ℝ → V × ℝ} (hloc : ∀ p ∈ S, W =ᶠ[�
     σ.deltaV b N W = σ.deltaV b N W' := by
   simp only [deltaV, σ.Vc_affFam_congr hloc]
 
-lemma hessP_congr {U U' W W' : V × ℝ → V × ℝ} (hU : ∀ p ∈ S, U =ᶠ[𝓝 p] U')
-    (hW : ∀ p ∈ S, W =ᶠ[𝓝 p] W') : σ.hessP b U W = σ.hessP b U' W' := by
-  refine Finset.sum_congr rfl fun i _ => setIntegral_congr_fun (c i).isOpen.measurableSet
-    fun y hy => ?_
-  have h1 := eventuallyEq_comp_chart hU hy
-  have h2 := eventuallyEq_comp_chart hW hy
-  simp only [hdensP, gdot, gmix, gB_congr b h1, gB_congr b h2]
-
-lemma hessV_congr {U U' W W' : V × ℝ → V × ℝ} (hU : ∀ p ∈ S, U =ᶠ[𝓝 p] U')
-    (hW : ∀ p ∈ S, W =ᶠ[𝓝 p] W') : σ.hessV b N U W = σ.hessV b N U' W' := by
-  refine Finset.sum_congr rfl fun i _ => setIntegral_congr_fun (c i).isOpen.measurableSet
-    fun y hy => ?_
-  have h1 := eventuallyEq_comp_chart hU hy
-  have h2 := eventuallyEq_comp_chart hW hy
-  have e1 : U ((c i).φ y) = U' ((c i).φ y) := h1.eq_of_nhds
-  have e2 : W ((c i).φ y) = W' ((c i).φ y) := h2.eq_of_nhds
-  simp only [vmix, vB_congr b h1, vB_congr b h2, e1, e2]
-
-/-- **Locality** (the forms δ𝓕_h, Hess_h on C¹ fields (bounds, locality)): `Hess_h(U,W)` depends only on `U`, `W` near `Σ`. -/
-lemma hessF_congr (h : ℝ) {U U' W W' : V × ℝ → V × ℝ} (hU : ∀ p ∈ S, U =ᶠ[𝓝 p] U')
-    (hW : ∀ p ∈ S, W =ᶠ[𝓝 p] W') : σ.hessF b N h U W = σ.hessF b N h U' W' := by
-  simp only [hessF, σ.hessP_congr hU hW, σ.hessV_congr hU hW]
-
 /-- **Locality** (the forms δ𝓕_h, Hess_h on C¹ fields (bounds, locality)): `Hess_h(U,W) = 0` if at every point of `Σ` one of `U`, `W`
 vanishes nearby (disjoint supports along `Σ`). -/
 lemma hessF_eq_zero_of_disjoint (h : ℝ) {U W : V × ℝ → V × ℝ}

@@ -402,8 +402,6 @@ lemma fderiv_Wof_comp (hinj : InjOn ch.φ ch.U) (g : E → V × ℝ) {y : E} (hy
     fderiv ℝ (Wof ch g ∘ ch.φ) y = fderiv ℝ g y :=
   (Wof_comp_eventually hinj g hy).fderiv_eq
 
-lemma Wof_add (g g' : E → V × ℝ) : Wof ch (g + g') = Wof ch g + Wof ch g' := rfl
-
 end ChartLevel
 
 end PansuC2

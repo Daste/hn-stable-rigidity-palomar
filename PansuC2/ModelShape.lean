@@ -5,7 +5,7 @@ surface, computed in the meridian chart.
 A tangent vector of `𝒮` at `ι(u,ζ)` is the velocity of `s ↦ ι(u + s a, ζ + s w)` with
 `a ∈ ℝ` and `w ∈ T_ζ 𝕊^{2n−1}` (we differentiate the obvious extension of `ι`, which is linear in
 `ζ`; derivatives along the sphere agree with those of any extension). It is horizontal and tangent
-to the sphere iff the complex inner product `⟪ζ,w⟫ = 0` (`Xc_horizontal_iff`), i.e. iff
+to the sphere iff the complex inner product `⟪ζ,w⟫ = 0`, i.e. iff
 `X ∈ 𝒟 ∩ T𝒮`. The horizontal connection `∇^𝒟` is componentwise differentiation of the frame
 coordinates (the normal data (tilt, horizontal normal)), so `∇^𝒟_X ν_H` is the derivative of `s ↦ ν_H(ι(u+sa, ζ+sw))`.
 -/
@@ -24,9 +24,6 @@ namespace PansuC2
 open Heis
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
-
-/-- `ν_H = e^{-2iu}ζ`, extended off the sphere. -/
-lemma nuH_def (u : ℝ) (ζ : V) : nuH u ζ = eJ (-(2 * u)) • ζ := rfl
 
 /-- The chart tangent vector in direction `(a, w)`: `X = a ∂_uι + dι(w)` (coordinates). -/
 def Xc (u a : ℝ) (ζ w : V) : V × ℝ := a • dιu u ζ + dιw u w
@@ -103,19 +100,6 @@ lemma Θ_Xc (hζ : ‖ζ‖ = 1) (u a : ℝ) (w : V) :
   trig_simp
   linear_combination (inner ℂ ζ w).im * Real.cos u ^ 2 * Real.sin_sq_add_cos_sq u
 
-/-- `X ∈ 𝒟 ∩ T𝒮` iff `⟪ζ,w⟫ = 0` (tangent to the sphere: `Re`, horizontal: `Im`). -/
-lemma Xc_horizontal_iff (hζ : ‖ζ‖ = 1) {u : ℝ} (hu : |u| < Real.pi / 2) (a : ℝ) (w : V) :
-    (rip ζ w = 0 ∧ Θ (ι u ζ) (Xc u a ζ w) = 0) ↔ inner ℂ ζ w = 0 := by
-  rw [Θ_Xc hζ]
-  have hc : Real.cos u ^ 2 ≠ 0 := (pow_pos (cos_pos_of_abs_lt hu) 2).ne'
-  constructor
-  · rintro ⟨h1, h2⟩
-    apply Complex.ext
-    · exact h1
-    · simpa [hc] using h2
-  · intro h
-    refine ⟨by simp [rip, h], by simp [h]⟩
-
 variable {w : V}
 
 lemma inner_w_zeta (hw : inner ℂ ζ w = 0) : inner ℂ w ζ = 0 := by
@@ -181,24 +165,5 @@ theorem shapeForm_model (hζ : ‖ζ‖ = 1) {u : ℝ} (hu : |u| < Real.pi / 2) 
   rw [rip_Jp hY, rip_Jp hX, rip_I_left X Y, rip_comm X (I • Y), rip_comm Y X, rip_comm (Zm u ζ) X,
     rip_comm (Zm u ζ) Y]
   ring
-
-/-- CKL-RIG Proposition 2.1: `𝔖 Z = 2Z` (the direction `Z = −∂_uι` is `(a,w) = (−1,0)`) ... -/
-lemma Zm_eq_Xc (u : ℝ) (ζ : V) : (Xc u (-1) ζ 0).1 = Zm u ζ := by
-  rw [Xc_fst]; simp
-
-/-- ... and `𝔖 = Id` on `𝒟^ℂ_Σ` (directions `(0,w)`, `⟪ζ,w⟫ = 0`): `⟨X, Z⟩ = 0` there. -/
-lemma rip_DC_Z (hζ : ‖ζ‖ = 1) (hw : inner ℂ ζ w = 0) (u : ℝ) :
-    rip (Xc u 0 ζ w).1 (Zm u ζ) = 0 := by
-  rw [rip_Xc_Zm hζ hw]; simp
-
-/-- CKL-RIG Proposition 2.1 and CKL-JS Corollary 3.2: `∇^H_Σ u = −Z`. The vector `−Z` lies in `𝒟 ∩ T𝒮` (it is the chart vector
-`(a,w) = (1,0)`), and for every `X = (a,w) ∈ 𝒟 ∩ T𝒮` the derivative of `u` along `X` equals `⟨−Z, X⟩`.
-(`X` is the velocity of `s ↦ ι(u + sa, ζ + sw)` by `hasDerivAt_Xc`, along which `u` moves with
-speed `a`.) -/
-theorem grad_u_model (hζ : ‖ζ‖ = 1) (hw : inner ℂ ζ w = 0) (u a : ℝ) :
-    (Xc u 1 ζ 0).1 = -Zm u ζ ∧ Θ (ι u ζ) (Xc u 1 ζ 0) = 0 ∧
-    rip (-Zm u ζ) (Xc u a ζ w).1 = a := by
-  refine ⟨by rw [Xc_fst]; simp, by rw [Θ_Xc hζ]; simp, ?_⟩
-  · rw [rip_neg_left, rip_comm, rip_Xc_Zm hζ hw]; ring
 
 end PansuC2

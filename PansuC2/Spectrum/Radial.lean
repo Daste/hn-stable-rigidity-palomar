@@ -14,9 +14,9 @@ their `L²(ν)` normalizations (`PansuC2.Spectrum.Gegenbauer`).
   `−(cos^{2n} f_k')' + (Λ − 2n + 2) cos^{2n−2} f_k = µ_k cos^{2n} f_k`, `µ_k = (ϱ+k)² − n²`
   (with `f = cos^{−n} y`, `y = cos^ϱ u · v(sin u)`, this is the Gegenbauer equation for `v = P_k`);
   `f_k` is smooth on `I` (`contDiffOn_radFun`).
-* (c) `radFun_spec`, `cos_pow_mul_radFun`: the explicit form, and `cos^n f_k = c_k cos^ϱ u P_k(sin u)`.
+* (c) `cos_pow_mul_radFun`: `cos^n f_k = c_k cos^ϱ u P_k(sin u)`.
 
-Sanity checks: `radFun_zero`; for `n = 2`, `Λ = 0` (`ϱ = 1`) the ground state has
+Sanity check: for `n = 2`, `Λ = 0` (`ϱ = 1`) the ground state has
 `µ_0 = −3 = −(2n−1)`.
 -/
 module
@@ -357,14 +357,6 @@ theorem contDiffOn_radFun (n : ℕ) (ϱ : ℝ) (k : ℕ) :
     (contDiffAt_rpow_const_of_ne (cos_pos_of_mem_I hx).ne').comp x contDiff_cos.contDiffAt
   exact ((contDiffAt_const.mul hcos).mul (hP.comp contDiff_sin).contDiffAt).contDiffWithinAt
 
-/-- Explicit form of the basis (`radBasis`, `coeFn_radBasis`): `f_k = c_k cos^{ϱ−n}u P_k(sin u)` with
-`c_k > 0` and `P_k` monic of degree `k` solving the Gegenbauer equation. -/
-theorem radFun_spec (n : ℕ) {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) (k : ℕ) :
-    (∀ u, radFun n ϱ k u = gegConst ϱ k * cos u ^ (ϱ - n) * (gegPoly ϱ k).eval (sin u)) ∧
-      0 < gegConst ϱ k ∧ (gegPoly ϱ k).Monic ∧ (gegPoly ϱ k).natDegree = k ∧
-      gegOp ϱ (gegPoly ϱ k) = -gegEig ϱ k • gegPoly ϱ k :=
-  ⟨fun _ => rfl, gegConst_pos hϱ k, gegPoly_spec (by linarith) k⟩
-
 /-- Behaviour at the poles: `cos^n u · f_k(u) = c_k cos^ϱ u P_k(sin u)` on `I`
 (`y_k = cos^ϱ u P_k(sin u)` in CKL-JS §6). -/
 theorem cos_pow_mul_radFun (n : ℕ) (ϱ : ℝ) (k : ℕ) {u : ℝ} (hu : u ∈ Ioo (-(π / 2)) (π / 2)) :
@@ -377,11 +369,6 @@ theorem cos_pow_mul_radFun (n : ℕ) (ϱ : ℝ) (k : ℕ) {u : ℝ} (hu : u ∈ 
   ring
 
 /-! ### Sanity checks -/
-
-/-- `f_0 = c_0 cos^{ϱ−n}` (`P_0 = 1`). -/
-theorem radFun_zero (n : ℕ) {ϱ : ℝ} (hϱ : -1 / 2 < ϱ) (u : ℝ) :
-    radFun n ϱ 0 u = gegConst ϱ 0 * cos u ^ (ϱ - n) := by
-  simp [radFun, gegPoly_zero hϱ]
 
 /-- Non-vacuity of `radFun_ode` and a numerical cross-check: for `n = 2`, `Λ = 0` (so `ϱ = 1`), the
 ground state `f_0` has `µ_0 = 1 − 4 = −3 = −(2n − 1)`, the bottom of the radial spectrum. -/

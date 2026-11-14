@@ -35,10 +35,6 @@ def volV (n : ℕ) : Measure (JacobiSpectrum.V n) := volume
 
 instance (n : ℕ) : (volV n).IsAddHaarMeasure := by unfold volV; infer_instance
 
-theorem IsTest.zero_of_lt {n : ℕ} {φ : ℝ × JacobiSpectrum.V n → ℝ} {a : ℝ}
-    (h : ∀ u ζ, a ≤ |u| → φ (u, ζ) = 0) {p : ℝ × JacobiSpectrum.V n} (hp : a < |p.1|) :
-    φ p = 0 := h p.1 p.2 hp.le
-
 /-- The test functions form a submodule. -/
 def testSub (n : ℕ) : Submodule ℝ (ℝ × JacobiSpectrum.V n → ℝ) where
   carrier := {φ | JacobiSpectrum.IsTest φ}
@@ -113,7 +109,6 @@ theorem Aop_slice {g : ℝ × JacobiSpectrum.V n → ℝ} (hg : ContDiff ℝ ∞
   push_cast
   ring
 
-
 /-! ### The classical Jacobi operator -/
 
 lemma contDiff_du {g : ℝ × JacobiSpectrum.V n → ℝ} (hg : ContDiff ℝ ∞ g) :
@@ -187,7 +182,6 @@ theorem continuous_Lop {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ : JacobiSpe
     · exact (((contDiff_AopR hs).continuous.continuousAt).sub
         (continuousAt_const.mul hs.continuous.continuousAt)).div
         ((continuous_cos.comp continuous_fst).continuousAt.pow 2) (pow_ne_zero 2 hc)
-
 
 /-! ### Linearity -/
 
@@ -273,8 +267,6 @@ lemma jX_smul (c : ℝ) {f : ℝ × JacobiSpectrum.V n → ℝ} (hf : Continuous
     coeFn_jX f hf] with p h1 h2 h3
   rw [h1, h2, Pi.smul_apply, Pi.smul_apply, h3]
 
-lemma Tst.contDiff (φ : Tst n) : ContDiff ℝ ∞ (φ : ℝ × JacobiSpectrum.V n → ℝ) := φ.2.1
-
 /-- The embedding `j : T → X`. -/
 def jT (n : ℕ) : Tst n →ₗ[ℝ] X n where
   toFun φ := jX φ.1 φ.2.1.continuous
@@ -293,7 +285,6 @@ def AT (n : ℕ) : Tst n →ₗ[ℝ] X n where
 
 lemma jT_apply (φ : Tst n) : jT n φ = jX φ.1 φ.2.1.continuous := rfl
 lemma AT_apply (φ : Tst n) : AT n φ = jX (Lop n φ.1) (continuous_Lop φ.2) := rfl
-
 
 /-! ### Integration on `I × S` -/
 
@@ -393,7 +384,6 @@ lemma du_mul {g h : ℝ × JacobiSpectrum.V n → ℝ} (hg : ContDiff ℝ ∞ g)
   rw [fderiv_fun_mul (hg.differentiable (by simp) p) (hh.differentiable (by simp) p)]
   simp only [_root_.add_apply, _root_.smul_apply, smul_eq_mul]
   ring
-
 
 /-! ### The bilinear Jacobi form and `⟪j ψ, A φ⟫` -/
 
@@ -520,7 +510,6 @@ theorem inner_jT_AT (hn : 1 ≤ n) (ψ φ : Tst n) :
     integral_sub (integrableOn_I (continuous_Qdens hsψ hsφ)) (integrableOn_I hDc), hD0, sub_zero]
   rfl
 
-
 /-! ### The bridge `|∇_bφ| = |CR.horGrad|` -/
 
 lemma mem_ξ_iff {ζ Y : JacobiSpectrum.V n} : Y ∈ JacobiSpectrum.ξ ζ ↔ Y ∈ CR.xi ζ := by
@@ -602,7 +591,6 @@ theorem sint_AopR_symm {ψ φ : ℝ × JacobiSpectrum.V n → ℝ} (hψ : ContDi
       rw [mem_sphere_zero_iff_norm, Subsingleton.elim x 0, norm_zero] at hx
       exact zero_ne_one hx
     simp [integral_of_isEmpty]
-
 
 lemma sint_split {A B C : ℝ × JacobiSpectrum.V n → ℝ} (hA : Continuous A) (hB : Continuous B)
     (hC : Continuous C) (c₁ c₂ c₃ : ℝ) (u : ℝ) :

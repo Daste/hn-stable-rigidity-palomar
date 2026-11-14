@@ -29,8 +29,6 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 /-- The contact form on coordinate vectors, at a point given in coordinates. -/
 def Θc (p : V × ℝ) (v : V × ℝ) : ℝ := v.2 + rip (I • p.1) v.1
 
-lemma Θc_eq (p : Heis V) (v : V × ℝ) : Θc (Heis.toProd p) v = Heis.Θ p v := rfl
-
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- Along the line `s ↦ x + s w`, the derivative of `s ↦ dψ_{x+sw} v` is `D²ψ(x)(w, v)`. -/

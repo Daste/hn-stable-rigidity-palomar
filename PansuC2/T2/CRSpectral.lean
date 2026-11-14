@@ -260,12 +260,6 @@ lemma opA_resW (D : ℕ) (f : Poly V D) : opA μ D (resW μ D f) = aopW μ D f :
   simp only [opA, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply, this,
     Submodule.liftQ_apply]
 
-/-- `opA` acts as `Aop` on representatives. -/
-lemma coe_opA {D : ℕ} {f : V → ℂ} (hf : f ∈ Poly V D) :
-    ((opA μ D ⟨sres μ f, sres_mem_W μ hf⟩ : W μ D) : L2S μ) = sres μ (Aop f) := by
-  have := opA_resW μ D ⟨f, hf⟩
-  exact congrArg Subtype.val this
-
 lemma opA_isSymmetric (D : ℕ) : (opA μ D).IsSymmetric := by
   intro v w
   obtain ⟨f, rfl⟩ := resW_surjective μ D v

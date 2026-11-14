@@ -16,7 +16,7 @@ For `ϱ ≥ 1/2`, with `w(x) = (1 − x²)^(ϱ−1/2)` (`gegWeight`) and the fin
 * `gegBasis`: the normalized polynomials `c_k P_k` (`gegConst`) form a Hilbert basis of `L²(ν)`
   (completeness: bounded continuous functions are dense in `L²(ν)` and Weierstrass on `[−1, 1]`).
 
-Sanity checks: `gegPoly_zero`, `gegPoly_one`, `gegPoly_two` (`P_2 = X² − 1/(2ϱ+2)`).
+Sanity checks: `gegPoly_zero`, `gegPoly_one`.
 -/
 module
 
@@ -143,10 +143,6 @@ theorem one_sub_sq_pos {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) : 0 < 1 - x ^ 2 :
 
 theorem gegWeight_pos (ϱ : ℝ) {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) : 0 < gegWeight ϱ x :=
   Real.rpow_pos_of_pos (one_sub_sq_pos hx) _
-
-theorem gegWeight_le_one {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) {x : ℝ} (hx : x ∈ Ioo (-1 : ℝ) 1) :
-    gegWeight ϱ x ≤ 1 :=
-  Real.rpow_le_one (one_sub_sq_pos hx).le (by nlinarith) (by linarith)
 
 theorem continuous_gegWeight {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) : Continuous (gegWeight ϱ) :=
   (Real.continuous_rpow_const (by linarith)).comp (by fun_prop)
@@ -416,13 +412,6 @@ def gegBasis {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) : HilbertBasis ℕ ℝ (Lp ℝ 2 (g
 theorem gegBasis_apply {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) (k : ℕ) : gegBasis hϱ k = gegVec hϱ k := by
   simp [gegBasis]
 
-theorem coeFn_gegBasis {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) (k : ℕ) :
-    gegBasis hϱ k =ᵐ[gegMeasure ϱ] fun x => gegConst ϱ k * (gegPoly ϱ k).eval x := by
-  rw [gegBasis_apply]
-  filter_upwards [coeFn_polyL hϱ (C (gegConst ϱ k) * gegPoly ϱ k)] with x hx
-  rw [gegVec, hx]
-  simp
-
 /-! ### Sanity checks -/
 
 /-- `P_0 = 1`. -/
@@ -447,37 +436,5 @@ theorem gegPoly_one {ϱ : ℝ} (hϱ : -1 / 2 < ϱ) : gegPoly ϱ 1 = X := by
     rwa [leadingCoeff, hd] at this
   rw [eq_X_add_C_of_natDegree_le_one hd.le, hc0, hc1]
   simp
-
-/-- `D P_2 = −λ_2 P_2` pins down `P_2 = X² − 1/(2ϱ + 2)`. -/
-theorem gegPoly_two {ϱ : ℝ} (hϱ : -1 / 2 < ϱ) : gegPoly ϱ 2 = X ^ 2 - C (1 / (2 * ϱ + 2)) := by
-  obtain ⟨hm, hd, he⟩ := gegPoly_spec hϱ 2
-  have hc : ∀ m, 2 < m → (gegPoly ϱ 2).coeff m = 0 :=
-    fun m hm' => coeff_eq_zero_of_natDegree_lt (by omega)
-  have hc2 : (gegPoly ϱ 2).coeff 2 = 1 := by
-    have := hm.leadingCoeff
-    rwa [leadingCoeff, hd] at this
-  have e0 := congrArg (fun r => r.coeff 0) he
-  have e1 := congrArg (fun r => r.coeff 1) he
-  simp only [coeff_gegOp, coeff_smul, smul_eq_mul, hc 3 (by norm_num), hc2] at e0 e1
-  unfold gegEig at e0 e1
-  push_cast at e0 e1
-  have h1 : (gegPoly ϱ 2).coeff 1 = 0 := by
-    have : (2 + 2 * ϱ + 1) * (gegPoly ϱ 2).coeff 1 = 0 := by linarith
-    rcases mul_eq_zero.mp this with h | h
-    · linarith
-    · exact h
-  have hpos : 0 < 2 * ϱ + 2 := by linarith
-  have h0' : (gegPoly ϱ 2).coeff 0 * (2 * ϱ + 2) = -1 := by linear_combination (1 / 2) * e0
-  have h0 : (gegPoly ϱ 2).coeff 0 = -(1 / (2 * ϱ + 2)) := by
-    calc (gegPoly ϱ 2).coeff 0 = (gegPoly ϱ 2).coeff 0 * (2 * ϱ + 2) / (2 * ϱ + 2) := by
-          rw [mul_div_assoc, div_self hpos.ne', mul_one]
-      _ = _ := by rw [h0']; ring
-  ext m
-  rcases m with _ | _ | _ | m
-  · simp [h0]
-  · simp [h1]
-  · simp [hc2]
-  · rw [hc _ (by omega)]
-    simp [coeff_X_pow]
 
 end PansuC2.Spectrum

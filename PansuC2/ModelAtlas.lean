@@ -589,68 +589,6 @@ theorem modelAtlas_isUnitNormal (a : Heis V) :
         ((contDiffOn_capNormal 1).congr fun z hz =>
         Nmod_cap (Or.inl rfl) (mem_ball_zero_iff.mp hz))
 
-/-- The atlas covers `𝒮_a`. -/
-theorem modelAtlas_cover (a : Heis V) :
-    ∀ p ∈ modelSet a, ∃ i, p ∈ (modelAtlas a i).φ '' (modelAtlas a i).U := by
-  intro p hp
-  set q := ltr a⁻¹ p
-  have hq : q ∈ (surfP : Set (V × ℝ)) := (mem_modelSet_iff a p).mp hp
-  have hpq : p = ltr a q := (ltr_ltr_inv a p).symm
-  obtain ⟨hq1, hq2⟩ := hq
-  rcases hq1.lt_or_eq with h1 | h1
-  · have hg := gprof_pos (norm_nonneg q.1) h1
-    rcases le_or_gt 0 q.2 with h2 | h2
-    · refine ⟨some true, q.1, mem_ball_zero_iff.mpr h1, ?_⟩
-      show ltr a (q.1, 1 * gprof ‖q.1‖) = p
-      rw [hpq, one_mul, ← hq2, abs_of_nonneg h2]
-    · refine ⟨some false, q.1, mem_ball_zero_iff.mpr h1, ?_⟩
-      show ltr a (q.1, -1 * gprof ‖q.1‖) = p
-      rw [hpq, ← hq2, abs_of_neg h2, neg_one_mul, neg_neg]
-  · have ht : q.2 = 0 := by rw [h1, gprof_one] at hq2; exact abs_eq_zero.mp hq2
-    have hq0 : q.1 ≠ 0 := by intro h; rw [h, norm_zero] at h1; norm_num at h1
-    refine ⟨none, q.1, ⟨by rw [h1]; norm_num, by rw [h1]; norm_num⟩, ?_⟩
-    show ltr a (merid (polarMap q.1)) = p
-    rw [hpq]
-    congr 1
-    simp only [merid, polarMap, h1, sub_self, inv_one, one_smul]
-    ext
-    · simp [ι, eJ_zero, toProd]
-    · simp [ι, tP, ht, toProd]
-
-omit [FiniteDimensional ℂ V] in
-/-- The outward normal: `modelNormal a` is, at every point of `𝒮_a`, its outward unit normal in the
-sense of `IsOutwardNormalAt` (the chart normal `N_𝒮(u,ζ)` of CKL-RIG Proposition 2.1, or `±T` at the poles). -/
-theorem modelNormal_outward (a : Heis V) :
-    ∀ p ∈ modelSet a, IsOutwardNormalAt a p (modelNormal a p) := by
-  intro p hp
-  set q := ltr a⁻¹ p
-  have hq : q ∈ (surfP : Set (V × ℝ)) := (mem_modelSet_iff a p).mp hp
-  have hpq : Heis.ofProd p = a * Heis.ofProd q := by
-    rw [← ofProd_ltr, ltr_ltr_inv]
-  have hN : modelNormal a p = Nmod q := rfl
-  rcases eq_or_ne q.1 0 with h0 | h0
-  · have hsurf : Heis.ofProd q ∈ (surf : Set (Heis V)) := hq
-    rcases surf_poles hsurf h0 with ht | ht
-    · right; left
-      have hqe : Heis.ofProd q = ⟨0, Real.pi / 4⟩ := Heis.ext h0 ht
-      refine ⟨by rw [hpq, hqe], ?_⟩
-      have hq' : q = ((0 : V), Real.pi / 4) := Prod.ext h0 ht
-      rw [hN, hq']
-      have : (0 : ℝ) ≤ Real.pi / 4 := by positivity
-      simp [Nmod, tiltModel, this]
-    · right; right
-      have hqe : Heis.ofProd q = ⟨0, -(Real.pi / 4)⟩ := Heis.ext h0 ht
-      refine ⟨by rw [hpq, hqe], ?_⟩
-      have hq' : q = ((0 : V), -(Real.pi / 4)) := Prod.ext h0 ht
-      rw [hN, hq']
-      have : ¬ (0 : ℝ) ≤ -(Real.pi / 4) := by linarith [Real.pi_pos]
-      simp [Nmod, tiltModel, this]
-  · obtain ⟨u, ζ, hu, hζ, he⟩ := surf_eq_ι (p := Heis.ofProd q) hq h0
-    left
-    refine ⟨u, ζ, hu, hζ, by rw [hpq, he], ?_⟩
-    have hq' : q = toProd (ι u ζ) := by rw [he]; rfl
-    rw [hN, hq', Nmod_ι hu hζ]
-
 omit [FiniteDimensional ℂ V] in
 lemma gprof_le_pi_div_four {r : ℝ} (h0 : 0 ≤ r) (h1 : r ≤ 1) : gprof r ≤ Real.pi / 4 := by
   rw [← gprof_zero]
@@ -665,30 +603,5 @@ theorem isCompact_surfP : IsCompact (surfP : Set (V × ℝ)) := by
     refine ⟨hq1, ?_⟩
     have := gprof_le_pi_div_four (norm_nonneg q.1) hq1
     linarith [Real.pi_lt_four]
-
-theorem isCompact_modelSet (a : Heis V) : IsCompact (modelSet a) := by
-  have : modelSet a = ltr a '' surfP := by
-    ext x; rw [mem_modelSet_iff]
-    constructor
-    · intro h; exact ⟨_, h, ltr_ltr_inv a x⟩
-    · rintro ⟨q, hq, rfl⟩; rwa [ltr_inv_ltr]
-  rw [this]
-  exact isCompact_surfP.image (contDiff_ltr a).continuous
-
-/-- **Non-vacuity of the converse of CKL-RIG Proposition 2.2.** For `n ≥ 2`, the unit Pansu surface
-`𝒮_a` with its explicit `C²` atlas `modelAtlas a` and outward unit normal `modelNormal a` satisfies all
-hypotheses of `zero_energy`, and has zero centre energy (`𝔢 ≡ 0` on `Σ_reg`), by the converse direction
-of `zero_energy` (the properties of the reconstructed centre). -/
-theorem model_zeroCentreEnergy (hV : 2 ≤ Module.finrank ℂ V) (a : Heis V) :
-    ZeroCentreEnergy (modelAtlas a) (modelNormal a) :=
-  (zero_energy hV (finrank_real_of_complex V) (isCompact_modelSet a)
-    (isConnected_modelSet (by omega) a) (modelAtlas a) (modelAtlas_cover a)
-    (modelAtlas_isUnitNormal a)).mpr ⟨a, rfl, modelNormal_outward a⟩
-
-/-- Both sides of `zero_energy` hold for `𝒮_a ⊂ ℍ²` (`V = ℂ²`). -/
-example (a : Heis (EuclideanSpace ℂ (Fin 2))) :
-    ZeroCentreEnergy (modelAtlas a) (modelNormal a) ∧
-      ∃ b, modelSet a = modelSet b ∧ ∀ p ∈ modelSet a, IsOutwardNormalAt b p (modelNormal a p) :=
-  ⟨model_zeroCentreEnergy (by simp) a, a, rfl, modelNormal_outward a⟩
 
 end PansuC2

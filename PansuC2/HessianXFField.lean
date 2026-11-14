@@ -46,9 +46,6 @@ lemma ambCut_eq_one {τ : ℝ} (hτ : 0 < τ) {p : V × ℝ} (h : 2 * τ ≤ ‖
     ambCut Nb τ p = 1 :=
   cutψ_eq_one (by rw [le_div_iff₀ hτ]; linarith)
 
-lemma ambCut_mem (τ : ℝ) (p : V × ℝ) : 0 ≤ ambCut Nb τ p ∧ ambCut Nb τ p ≤ 1 :=
-  ⟨cutψ_nonneg _, cutψ_le_one _⟩
-
 lemma contDiff_ambCut (hNb : ContDiff ℝ 1 Nb) {τ : ℝ} (hτ : 0 < τ) : ContDiff ℝ 1 (ambCut Nb τ) := by
   refine contDiff_iff_contDiffAt.mpr fun p => ?_
   by_cases h0 : (Nb p).1 = 0

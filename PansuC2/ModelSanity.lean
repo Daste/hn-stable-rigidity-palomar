@@ -30,30 +30,6 @@ lemma modelAtlas_chartNormal (a : Heis V) (i : Option Bool) :
 
 /-! ### `𝔢 = 0`, `|E_u|² = 0` on `𝒮_a` -/
 
-/-- `𝔢 = 0` on `𝒮_a` (at noncharacteristic points of every chart). -/
-theorem model_centreEnergyC (hV : 2 ≤ Module.finrank ℂ V) (a : Heis V) (i : Option Bool) {y : V}
-    (hy : y ∈ (modelAtlas a i).U) (hreg : (modelNormal a ((modelAtlas a i).φ y)).1 ≠ 0) :
-    centreEnergyC (modelAtlas a i) (modelNormal a) y = 0 :=
-  (centreEnergyC_eq_zero_iff (finrank_real_of_complex V) (modelAtlas_chartNormal a i) hy).mpr
-    fun v hv => model_zeroCentreEnergy hV a i y hy hreg v hv
-
-/-- `|E_u|² = 0` on `𝒮_a`. -/
-theorem model_EuSqC (hV : 2 ≤ Module.finrank ℂ V) (a : Heis V) (i : Option Bool) {y : V}
-    (hy : y ∈ (modelAtlas a i).U) (hreg : (modelNormal a ((modelAtlas a i).φ y)).1 ≠ 0) :
-    EuSqC (modelAtlas a i) (modelNormal a) y = 0 := by
-  have h := model_centreEnergyC hV a i hy hreg
-  have e : centreEnergyC (modelAtlas a i) (modelNormal a) y =
-      frameSum (modelNormal a ((modelAtlas a i).φ y)) (fun X =>
-        ‖zDer (modelAtlas a i) (modelNormal a) y (lift (modelAtlas a i) y X)‖ ^ 2) +
-      EuSqC (modelAtlas a i) (modelNormal a) y := by
-    rw [centreEnergyC, EuSqC, frameSum, frameSum, frameSum, ← Finset.sum_add_distrib]
-  have h1 : 0 ≤ frameSum (modelNormal a ((modelAtlas a i).φ y)) (fun X =>
-      ‖zDer (modelAtlas a i) (modelNormal a) y (lift (modelAtlas a i) y X)‖ ^ 2) :=
-    Finset.sum_nonneg fun _ _ => sq_nonneg _
-  have h2 : 0 ≤ EuSqC (modelAtlas a i) (modelNormal a) y := by
-    unfold EuSqC frameSum; exact Finset.sum_nonneg fun _ _ => sq_nonneg _
-  linarith
-
 /-! ### Two facts about the frame of `𝒟 ∩ TΣ` -/
 
 /-- `dim 𝒟 ∩ TΣ = 2n − 1` at noncharacteristic points. -/

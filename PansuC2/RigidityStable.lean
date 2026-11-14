@@ -40,17 +40,6 @@ variable {S : Set (V × ℝ)}
 def speedC (ch : C2Chart E S) (N : V × ℝ → V × ℝ) (W : V × ℝ → V × ℝ) (y : E) : ℝ :=
   g1pair (Heis.ofProd (ch.φ y)) (N (ch.φ y)) (W (ch.φ y)) / ‖(N (ch.φ y)).1‖
 
-omit [FiniteDimensional ℂ V] in
-/-- Sanity check against φ_W = ⟨W,N⟩/cos u: at a noncharacteristic point,
-`φ_W = ⟨W_H, ν_H⟩ + tan(u) Θ(W)`. -/
-lemma speedC_eq (ch : C2Chart E S) {N : V × ℝ → V × ℝ} (W : V × ℝ → V × ℝ) {y : E}
-    (hN : ‖(N (ch.φ y)).1‖ ^ 2 + (N (ch.φ y)).2 ^ 2 = 1) (h0 : (N (ch.φ y)).1 ≠ 0) :
-    speedC ch N W y = rip (W (ch.φ y)).1 (nuOf (N (ch.φ y))) +
-      Real.tan (tiltOf (N (ch.φ y))) * Θ (Heis.ofProd (ch.φ y)) (W (ch.φ y)) := by
-  have := speed_formula hN h0 ((W (ch.φ y)).1, Θ (Heis.ofProd (ch.φ y)) (W (ch.φ y)))
-  rw [cos_tiltOf hN] at this
-  exact this
-
 namespace HPerimeterData
 
 variable [MeasurableSpace E] [BorelSpace E] [FiniteDimensional ℝ E] {ι : Type*}
