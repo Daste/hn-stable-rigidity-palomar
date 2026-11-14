@@ -90,9 +90,6 @@ jobs:
     # 6-core machine with the project already compiled, which this job must
     # also do (about 15 min there). 360 is the GitHub-hosted maximum.
     timeout-minutes: 360
-    # Courtesy check (Palomar builds its own documentation); not yet green on
-    # GitHub-hosted runners.
-    continue-on-error: true
     steps:
       # The runner has about 14 GB free; Mathlib, doc-gen4 data and the HTML
       # exceed it ("No space left on device"). Drop unused preinstalled tools.
