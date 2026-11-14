@@ -302,7 +302,8 @@ lemma tendsto_setIntegral_compact {μ : Measure X} {U K : Set X} (hKm : Measurab
 end Dominated
 
 lemma one_add_pow_le {a : ℝ} (ha : 0 ≤ a) {k : ℕ} (hk : k ≤ 3) : (1 + a) ^ k ≤ 4 * (1 + a ^ 3) := by
-  have h3 : (1 + a) ^ 3 ≤ 4 * (1 + a ^ 3) := by nlinarith [sq_nonneg (a - 1), mul_nonneg ha (sq_nonneg (a - 1))]
+  have h3 : (1 + a) ^ 3 ≤ 4 * (1 + a ^ 3) := by
+    linear_combination 3 * sq_nonneg (a - 1) + 3 * mul_nonneg ha (sq_nonneg (a - 1))
   calc (1 + a) ^ k ≤ (1 + a) ^ 3 := pow_le_pow_right₀ (by linarith) hk
     _ ≤ _ := h3
 
@@ -335,10 +336,11 @@ lemma exists_jet_bound {W : StableRigidity.Heis n → StableRigidity.Heis n} (hW
   have e : 4 * B / ‖p.1‖ * ‖W p‖ = 4 * B * ‖W p‖ * ‖p.1‖⁻¹ := by field_simp
   rw [e] at h1
   have hX : jetNorm W p + 4 * B * ‖W p‖ ≤ max A 0 := h2.trans (le_max_left _ _)
-  have : jetNorm W p ≤ max A 0 := by nlinarith [mul_nonneg hB0 hw]
-  have : 4 * B * ‖W p‖ * ‖p.1‖⁻¹ ≤ max A 0 * ‖p.1‖⁻¹ :=
-    mul_le_mul_of_nonneg_right (by nlinarith [mul_nonneg hB0 hw]) hz'
-  nlinarith
+  have hBW : 0 ≤ 4 * B * ‖W p‖ := mul_nonneg (mul_nonneg (by norm_num) hB0) hw
+  have hA1 : jetNorm W p ≤ max A 0 := by linarith
+  have hA2 : 4 * B * ‖W p‖ * ‖p.1‖⁻¹ ≤ max A 0 * ‖p.1‖⁻¹ :=
+    mul_le_mul_of_nonneg_right (by linarith) hz'
+  linear_combination h1 + hA1 + hA2
 
 /-- `χ_t W ∘ φ = W ∘ φ` near every chart point off the poles, for small `t`. -/
 lemma eventually_cutField_comp {W : StableRigidity.Heis n → StableRigidity.Heis n} {i : Option Bool}
@@ -456,12 +458,12 @@ lemma chart_bounds (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
         mul_le_mul_of_nonneg_left hP2 (by positivity)
       have h3 : 2 * C ^ 2 * D' * A ^ 2 * X ^ 3 ≤ 2 * C ^ 2 * D' * A ^ 2 * (4 * P) :=
         mul_le_mul_of_nonneg_left hP3 (by positivity)
-      nlinarith
+      linear_combination h2 + h3
     have hfin : (C * A ^ 2 + 2 * C ^ 2 * D' * A ^ 2) * (4 * P) ≤ M * P := by
       have hP0 : 0 ≤ P := by positivity
       have k1 : 0 ≤ C * A ^ 2 * P := by positivity
       have k2 : 0 ≤ C * A * P := by positivity
-      simp only [M]; nlinarith [k1, k2]
+      simp only [M]; linear_combination 4 * k1 + 4 * k2
     calc σ.χ i ((ballAtlas n i).φ y) * |hdensP (ballAtlas n i) b (cutField t W) (cutField t W) y|
         ≤ 1 * |hdensP (ballAtlas n i) b (cutField t W) (cutField t W) y| :=
           mul_le_mul_of_nonneg_right hχ1 (abs_nonneg _)
@@ -477,7 +479,7 @@ lemma chart_bounds (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
       have k1 : 0 ≤ C * A ^ 2 * P := by positivity
       have k2 : 0 ≤ C * A * P := by positivity
       have k3 : 0 ≤ C ^ 2 * D' * A ^ 2 * P := by positivity
-      simp only [M]; nlinarith [k1, k2, k3]
+      simp only [M]; linear_combination 4 * k1 + 4 * k2 + 8 * k3
     calc _ ≤ 1 * |vmix (ballAtlas n i) b (cutField t W) (cutField t W) y| :=
           mul_le_mul_of_nonneg_right hwt (abs_nonneg _)
       _ ≤ _ := by rw [one_mul]; linarith
@@ -491,7 +493,7 @@ lemma chart_bounds (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
       have k1 : 0 ≤ C * A ^ 2 * P := by positivity
       have k2 : 0 ≤ C * A * P := by positivity
       have k3 : 0 ≤ C ^ 2 * D' * A ^ 2 * P := by positivity
-      simp only [M]; nlinarith [k1, k2, k3]
+      simp only [M]; linear_combination 8 * k1 + 8 * k3
     calc _ ≤ 1 * |vdot (ballAtlas n i) b (cutField t W) y| :=
           mul_le_mul_of_nonneg_right hwt (abs_nonneg _)
       _ ≤ _ := by rw [one_mul]; linarith

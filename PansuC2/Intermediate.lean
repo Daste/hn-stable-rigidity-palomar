@@ -14,6 +14,7 @@ module
 
 public import PansuC2.Normalization
 public import PansuC2.Surface
+public import PansuC2.SurfaceBridge
 
 @[expose] public section
 
@@ -24,27 +25,6 @@ noncomputable section
 namespace PansuC2
 
 open Heis
-
-/-- The unit Pansu ball of the surface is the development's `bubbleP` (same formula). -/
-lemma pansuBall_eq_bubbleP (n : ℕ) :
-    StableRigidity.pansuBall n = (bubbleP : Set (EuclideanSpace ℂ (Fin n) × ℝ)) := rfl
-
-/-- The unit Pansu sphere `∂(unit Pansu ball)` is `{|z| ≤ 1, |t| = h_P(|z|)}` (the development's `surfP`). -/
-theorem pansuSphere_eq_surfP (n : ℕ) :
-    StableRigidity.pansuSphere n = (surfP : Set (EuclideanSpace ℂ (Fin n) × ℝ)) :=
-  frontier_bubbleP
-
-/-- The development's group law on `Heis` is the surface's `heisMul` (`ω z w = Im⟨z, w⟩`, `⟨z,w⟩ = Σ z_j \bar w_j`). -/
-lemma toProd_mul_eq_heisMul {n : ℕ} (a q : Heis (EuclideanSpace ℂ (Fin n))) :
-    toProd (a * q) = StableRigidity.heisMul (toProd a) (toProd q) := by
-  have h : ω a.z q.z = (StableRigidity.herm a.z q.z).im := by
-    rw [ω_euclidean]; rfl
-  show ((a * q).z, (a * q).t) = _
-  simp only [StableRigidity.heisMul, toProd, ← h]
-  rfl
-
-lemma toProd_dil_eq_heisDil {n : ℕ} (r : ℝ) (q : Heis (EuclideanSpace ℂ (Fin n))) :
-    toProd (dil r q) = StableRigidity.heisDil r (toProd q) := rfl
 
 /-- The development's `modelSetDil a r = a · δ_r 𝒮`, written with the surface's operations. -/
 theorem modelSetDil_eq {n : ℕ} (a : Heis (EuclideanSpace ℂ (Fin n))) (r : ℝ) :

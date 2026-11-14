@@ -90,6 +90,7 @@ public import PansuC2.RigidityC3Final
 public import PansuC2.Normalization
 public import PansuC2.Surface
 public import PansuC2.Intermediate
+public import PansuC2.SurfaceBridge
 public import PansuC2.SurfaceSanity
 public import PansuC2.PansuBallBoundary
 public import PansuC2.T1.Setup

@@ -1,6 +1,6 @@
 module
 
-public import PansuC2.Intermediate
+public import PansuC2.SurfaceBridge
 public import PansuC2.Spectrum.Kernel
 public import PansuC2.Spectrum.KernelSurface
 public import PansuC2.Spectrum.Main

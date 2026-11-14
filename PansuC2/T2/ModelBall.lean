@@ -22,7 +22,7 @@ module
 
 public import PansuC2.CentreDifferential
 public import PansuC2.GraphChart
-public import PansuC2.Intermediate
+public import PansuC2.SurfaceBridge
 public import PansuC2.ModelSanity
 public import PansuC2.T1.DefiningFunction
 public import PansuC2.T1.GaussGreenAux
