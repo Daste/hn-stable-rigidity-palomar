@@ -20,7 +20,7 @@ public import PansuC2.ChartPartition
 public import PansuC2.CodazziShape
 public import PansuC2.ModelSanity
 public import PansuC2.PairingNormal
-public import PansuC2.WeakCalculus
+public import PansuC2.ChartCalculus
 
 @[expose] public section
 

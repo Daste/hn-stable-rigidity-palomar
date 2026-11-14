@@ -15,8 +15,8 @@ module
 
 public import PansuC2.CharNull
 public import PansuC2.ChartPartition
-public import PansuC2.EnergyIntegrable
-public import PansuC2.FirstVariation
+public import PansuC2.ChartLift
+public import PansuC2.Cutoff
 public import PansuC2.SublevelChart
 
 @[expose] public section

@@ -20,7 +20,7 @@ module
 public import PansuC2.ChartMixed
 public import PansuC2.ChartPartition
 public import PansuC2.ChartTransform
-public import PansuC2.FirstVariation
+public import PansuC2.Cutoff
 public import PansuC2.PairingAlgebra
 public import PansuC2.SublevelChart
 public import PansuC2.VolumeVariation

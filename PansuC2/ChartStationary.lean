@@ -19,6 +19,7 @@ public import PansuC2.ChartDilation
 public import PansuC2.ChartForms
 public import PansuC2.ChartLocality
 public import PansuC2.ChartVariationChar
+public import PansuC2.Rigidity
 
 @[expose] public section
 

@@ -6,7 +6,8 @@ one-function proof of CKL-RIG Lemma B.1 with `ψ f` replaced by a chart-wise int
 module
 
 public import PansuC2.DivergenceExtension
-public import PansuC2.EnergyIntegrable
+public import PansuC2.ChartLift
+public import PansuC2.FirstVariation
 public import PansuC2.FluxIdentity
 
 @[expose] public section

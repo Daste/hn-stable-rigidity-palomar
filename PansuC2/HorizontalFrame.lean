@@ -15,7 +15,8 @@ At `p = φ(y)`:
 module
 
 public import PansuC2.HorizontalConstancy
-public import PansuC2.ZeroEnergy
+public import PansuC2.UnitNormal
+public import PansuC2.NormalData
 
 @[expose] public section
 

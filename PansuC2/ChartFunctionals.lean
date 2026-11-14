@@ -21,7 +21,7 @@ Stokes) is classical and not needed for the formal statements (README).
 -/
 module
 
-public import PansuC2.Rigidity
+public import PansuC2.HPerimeterData
 
 @[expose] public section
 

@@ -46,11 +46,6 @@ variable {S : Set (V × ℝ)}
 
 section Speeds
 
-lemma tan_tiltOf_eq {M : V × ℝ} (hM : ‖M.1‖ ^ 2 + M.2 ^ 2 = 1) :
-    Real.tan (tiltOf M) = M.2 / ‖M.1‖ := by
-  rw [tiltOf, Real.tan_arcsin, show 1 - M.2 ^ 2 = ‖M.1‖ ^ 2 by linarith,
-    Real.sqrt_sq (norm_nonneg _)]
-
 /-- `φ_{ζT} = ζα`. -/
 lemma speedFn_smul_eT (N : V × ℝ → V × ℝ) (ζ : V × ℝ → ℝ) {p : V × ℝ}
     (hM : ‖(N p).1‖ ^ 2 + (N p).2 ^ 2 = 1) :

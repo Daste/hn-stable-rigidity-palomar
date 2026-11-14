@@ -13,7 +13,7 @@ the second derivative density off the null set `{G_0 = 0}`. On `{|G_0| < L|s|}` 
 -/
 module
 
-public import PansuC2.CentreDifferential
+public import PansuC2.Basic
 public import PansuC2.CharNull
 public import PansuC2.ChartVariation
 public import PansuC2.ChartVariationChar

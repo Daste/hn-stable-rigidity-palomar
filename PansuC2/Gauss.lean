@@ -44,6 +44,11 @@ def zetaOf (N : V × ℝ) : V := (eJ (2 * tiltOf N) / (‖N.1‖ : ℂ)) • N.1
 lemma cos_tiltOf {N : V × ℝ} (hN : ‖N.1‖ ^ 2 + N.2 ^ 2 = 1) : Real.cos (tiltOf N) = ‖N.1‖ := by
   rw [tiltOf, Real.cos_arcsin, show 1 - N.2 ^ 2 = ‖N.1‖ ^ 2 by linarith, Real.sqrt_sq (norm_nonneg _)]
 
+lemma tan_tiltOf_eq {M : V × ℝ} (hM : ‖M.1‖ ^ 2 + M.2 ^ 2 = 1) :
+    Real.tan (tiltOf M) = M.2 / ‖M.1‖ := by
+  rw [tiltOf, Real.tan_arcsin, show 1 - M.2 ^ 2 = ‖M.1‖ ^ 2 by linarith,
+    Real.sqrt_sq (norm_nonneg _)]
+
 lemma abs_tiltOf {N : V × ℝ} (hN : ‖N.1‖ ^ 2 + N.2 ^ 2 = 1) (h0 : N.1 ≠ 0) :
     |tiltOf N| < Real.pi / 2 := by
   have hc : 0 < Real.cos (tiltOf N) := by rw [cos_tiltOf hN]; exact norm_pos_iff.mpr h0

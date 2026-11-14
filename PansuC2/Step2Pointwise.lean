@@ -19,7 +19,7 @@ module
 public import PansuC2.CentreEnergyChart
 public import PansuC2.PairingNormal
 public import PansuC2.WeakCodazzi
-public import PansuC2.WeakLF
+public import PansuC2.LFSetup
 
 @[expose] public section
 

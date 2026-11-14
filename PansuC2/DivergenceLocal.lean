@@ -17,7 +17,6 @@ set_option linter.unusedSectionVars false
 
 namespace PansuC2
 
-open Heis
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V] [FiniteDimensional ℂ V]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]

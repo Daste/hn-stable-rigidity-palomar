@@ -15,7 +15,7 @@ of `ψ` are symmetric) gives `⟨J dψ_z w, dψ_z v⟩ = 0`, while `dψ_z` (the 
 module
 
 public import PansuC2.Basic
-public import PansuC2.CentreDifferential
+public import PansuC2.Basic
 
 @[expose] public section
 

@@ -10,6 +10,7 @@ module
 
 public import PansuC2.DivergenceExtension
 public import PansuC2.FluxIdentity
+public import PansuC2.FirstVariation
 
 @[expose] public section
 

@@ -19,8 +19,8 @@ public import PansuC2.CharNull
 public import PansuC2.Frames
 public import PansuC2.LocalPairing
 public import PansuC2.PairingNormal
-public import PansuC2.PairingShape
-public import PansuC2.WeakLF
+public import PansuC2.ShapeOperator
+public import PansuC2.LFSetup
 
 @[expose] public section
 

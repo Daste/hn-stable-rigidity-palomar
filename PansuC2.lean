@@ -18,8 +18,10 @@ public import PansuC2.NormalData
 public import PansuC2.HorizontalConstancy
 public import PansuC2.HorizontalConstancyC1
 public import PansuC2.ZeroEnergy
+public import PansuC2.UnitNormal
 public import PansuC2.HorizontalFrame
 public import PansuC2.Rigidity
+public import PansuC2.HPerimeterData
 public import PansuC2.ChartFunctionals
 public import PansuC2.ChartStability
 public import PansuC2.ChartVariation
@@ -42,13 +44,18 @@ public import PansuC2.ChartPartition
 public import PansuC2.VolumeVariation
 public import PansuC2.Translation
 public import PansuC2.MeanCurvatureChart
+public import PansuC2.ChartHorizontal
 public import PansuC2.FirstVariation
+public import PansuC2.Cutoff
 public import PansuC2.StationaryH0
 public import PansuC2.FluxIdentity
+public import PansuC2.FluxField
 public import PansuC2.EnergyIntegrable
+public import PansuC2.ChartLift
 public import PansuC2.NormalExtension
 public import PansuC2.DivergenceExtension
 public import PansuC2.WeakCalculus
+public import PansuC2.ChartCalculus
 public import PansuC2.DivergenceLocal
 public import PansuC2.RigidityC3
 public import PansuC2.LocalPairing
@@ -56,6 +63,7 @@ public import PansuC2.PairingAlgebra
 public import PansuC2.ModelAtlas
 public import PansuC2.ModelSanity
 public import PansuC2.PairingShape
+public import PansuC2.ShapeOperator
 public import PansuC2.PairingNormal
 public import PansuC2.CodazziColumns
 public import PansuC2.CodazziShape
@@ -77,6 +85,7 @@ public import PansuC2.VerticalHessian
 public import PansuC2.HPerimeterExists
 public import PansuC2.TranslationC3
 public import PansuC2.WeakLF
+public import PansuC2.LFSetup
 public import PansuC2.Step2Pointwise
 public import PansuC2.DivergenceField
 public import PansuC2.VerticalSpeed

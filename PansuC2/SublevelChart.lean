@@ -6,7 +6,7 @@ in every chart"), proved intrinsically, and CKL-JS Corollary 2.2 in an arbitrary
 -/
 module
 
-public import PansuC2.CentreDifferential
+public import PansuC2.Basic
 public import PansuC2.ChartVariation
 public import PansuC2.Sublevel
 

@@ -8,7 +8,7 @@ module
 
 public import PansuC2.HessianXF
 public import PansuC2.RigidityC3
-public import PansuC2.WeakLF
+public import PansuC2.LFSetup
 
 @[expose] public section
 

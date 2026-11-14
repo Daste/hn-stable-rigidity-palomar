@@ -26,6 +26,7 @@ public import PansuC2.PairingApprox
 public import PansuC2.PairingGlobal
 public import PansuC2.TangentialGlobal
 public import PansuC2.TranslationC3
+public import PansuC2.WeakLF
 
 @[expose] public section
 

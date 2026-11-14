@@ -20,6 +20,7 @@ public import PansuC2.HessianXFLemmas
 public import PansuC2.PairingNormal
 public import PansuC2.Step2Pointwise
 public import PansuC2.TranslationC3
+public import PansuC2.WeakLF
 
 @[expose] public section
 

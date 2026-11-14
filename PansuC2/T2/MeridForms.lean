@@ -13,7 +13,7 @@ module
 
 public import PansuC2.T2.ModelBall
 public import PansuC2.T2.Slice
-public import PansuC2.WeakCalculus
+public import PansuC2.ChartCalculus
 
 @[expose] public section
 

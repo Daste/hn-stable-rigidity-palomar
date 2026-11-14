@@ -9,7 +9,7 @@ argument as `hasDerivAt_chart_Pc_deriv`, now with a second family `H`).
 -/
 module
 
-public import PansuC2.CentreDifferential
+public import PansuC2.Basic
 public import PansuC2.ChartForms
 public import PansuC2.ChartVariation
 

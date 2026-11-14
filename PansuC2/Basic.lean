@@ -189,6 +189,14 @@ lemma rip_Jp {ν X Y : V} (hY : rip Y ν = 0) : rip (Jp ν X) Y = rip (I • X) 
 /-- `⟨JX, ν_H⟩ = −⟨X, Z⟩` (the normal data (tilt, horizontal normal), after Z = Jν_H, α = tan u). -/
 lemma rip_I_nu (X ν : V) : rip (I • X) ν = - rip X (I • ν) := rip_I_left X ν
 
+lemma hasDerivAt_rip {f g : ℝ → V} {f' g' : V} {s : ℝ} (hf : HasDerivAt f f' s)
+    (hg : HasDerivAt g g' s) :
+    HasDerivAt (fun s => rip (f s) (g s)) (rip (f s) g' + rip f' (g s)) s := by
+  have h := HasDerivAt.inner ℂ hf hg
+  have := (Complex.reCLM.hasFDerivAt (x := inner ℂ (f s) (g s))).comp_hasDerivAt s h
+  simp only [Complex.reCLM_apply, map_add] at this
+  exact this
+
 end PansuC2
 
 namespace PansuC2

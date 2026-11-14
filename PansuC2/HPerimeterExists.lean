@@ -5,7 +5,7 @@ statements on the model sphere `𝒮_a` (`modelAtlas`).
 -/
 module
 
-public import PansuC2.Rigidity
+public import PansuC2.HPerimeterData
 
 @[expose] public section
 

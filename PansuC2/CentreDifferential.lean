@@ -28,14 +28,6 @@ open Heis
 
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
 
-lemma hasDerivAt_rip {f g : ℝ → V} {f' g' : V} {s : ℝ} (hf : HasDerivAt f f' s)
-    (hg : HasDerivAt g g' s) :
-    HasDerivAt (fun s => rip (f s) (g s)) (rip (f s) g' + rip f' (g s)) s := by
-  have h := HasDerivAt.inner ℂ hf hg
-  have := (Complex.reCLM.hasFDerivAt (x := inner ℂ (f s) (g s))).comp_hasDerivAt s h
-  simp only [Complex.reCLM_apply, map_add] at this
-  exact this
-
 /-- `d/du (cos u e^{uJ}) = J e^{2uJ}` (proof of CKL-RIG (2.8), (2.11)). -/
 lemma hasDerivAt_centre_coeff (v : ℝ) :
     HasDerivAt (fun v : ℝ => (Real.cos v : ℂ) * eJ v) (I * eJ (2 * v)) v := by
