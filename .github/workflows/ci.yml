@@ -90,11 +90,16 @@ jobs:
     # 6-core machine with the project already compiled, which this job must
     # also do (about 15 min there). 360 is the GitHub-hosted maximum.
     timeout-minutes: 360
-    # Courtesy check (Palomar builds its own documentation): on GitHub-hosted
-    # runners lake fails to spawn processes ("not enough memory") a few minutes
-    # into doc-gen4, while the same build succeeds locally.
+    # Courtesy check (Palomar builds its own documentation); not yet green on
+    # GitHub-hosted runners.
     continue-on-error: true
     steps:
+      # The runner has about 14 GB free; Mathlib, doc-gen4 data and the HTML
+      # exceed it ("No space left on device"). Drop unused preinstalled tools.
+      - name: Free disk space on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
