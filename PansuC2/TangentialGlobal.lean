@@ -20,6 +20,10 @@ every `C²` atlas hypersurface, as in the source.
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.LocalPairing
+public import PansuC2.PairingChart
+public import PansuC2.PairingGlobal
 public import PansuC2.TangentialChart
 
 @[expose] public section

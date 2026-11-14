@@ -15,6 +15,7 @@ These generalize `eventually_hasDerivAt_Pc_affFam`, `hasDerivAt_deriv_Pc_affFam`
 -/
 module
 
+public import PansuC2.ChartVariationChar
 public import PansuC2.T2.NonlinearChart
 
 @[expose] public section

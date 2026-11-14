@@ -7,8 +7,8 @@ final form `C2_rigidity_final`).
 module
 
 public import PansuC2.HessianXF
-public import PansuC2.ModelSanity
-public import PansuC2.WeakCalculus
+public import PansuC2.RigidityC3
+public import PansuC2.WeakLF
 
 @[expose] public section
 

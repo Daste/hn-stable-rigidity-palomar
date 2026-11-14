@@ -13,6 +13,7 @@ and the integrated forms `Hess_P(U,W) = Σ_ℓ∫υ_ℓ b(U,W)`, `Hess_V(U,W) = 
 module
 
 public import PansuC2.ChartSecondVariation
+public import PansuC2.ChartVariationChar
 
 @[expose] public section
 

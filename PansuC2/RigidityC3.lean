@@ -16,7 +16,7 @@ theorem of the chain; the final results are `C2_rigidity_final` and `C2_rigidity
 module
 
 public import PansuC2.NormalExtension
-public import PansuC2.DivergenceLocal
+public import PansuC2.RigidityStable
 
 @[expose] public section
 

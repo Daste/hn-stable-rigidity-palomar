@@ -12,8 +12,10 @@ divergence terms integrate to zero against a smooth partition of unity
 -/
 module
 
-public import PansuC2.RigidityStable
+public import PansuC2.CharNull
+public import PansuC2.ChartDivergence
 public import PansuC2.ChartPartition
+public import PansuC2.RigidityStable
 
 @[expose] public section
 

@@ -13,7 +13,8 @@ with horizontal velocity `X` at `s = 0`.
 -/
 module
 
-public import PansuC2.Centre
+public import PansuC2.Basic
+public import PansuC2.Model
 
 @[expose] public section
 

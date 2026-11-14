@@ -12,8 +12,8 @@ finiteness fields remain hypotheses.
 -/
 module
 
+public import PansuC2.ChartDilation
 public import PansuC2.ChartStationary
-public import PansuC2.NormalData
 
 @[expose] public section
 

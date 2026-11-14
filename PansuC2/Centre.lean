@@ -8,6 +8,7 @@ coordinates; nothing else about the hypersurface is used.
 module
 
 public import PansuC2.Dilation
+public import PansuC2.Gauss
 
 @[expose] public section
 

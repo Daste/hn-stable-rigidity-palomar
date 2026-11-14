@@ -14,6 +14,11 @@ and for a linear map `L : E → V × ℝ` the endomorphism `T_L = D⁻¹ ∘ π 
 -/
 module
 
+public import PansuC2.ChartDivergence
+public import PansuC2.ChartForms
+public import PansuC2.ChartPartition
+public import PansuC2.Frames
+public import PansuC2.SublevelChart
 public import PansuC2.VolumeVariation
 
 @[expose] public section

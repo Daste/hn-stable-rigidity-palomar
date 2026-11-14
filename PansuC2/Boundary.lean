@@ -5,6 +5,7 @@ bubble. `Heis V` carries no topology here, so the statement is made in the coord
 module
 
 public import PansuC2.Critical
+public import PansuC2.ModelShape
 
 @[expose] public section
 

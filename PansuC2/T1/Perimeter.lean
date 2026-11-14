@@ -10,6 +10,9 @@ T1, step 4: **the De Giorgi horizontal perimeter of a bounded `C²` domain is th
 -/
 module
 
+public import PansuC2.ChartPartition
+public import PansuC2.T1.GaussGreen
+public import PansuC2.T1.GaussGreenAux
 public import PansuC2.T1.GaussGreenThm
 
 @[expose] public section

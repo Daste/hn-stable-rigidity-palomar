@@ -15,7 +15,7 @@ Setting of `Counting`: a real inner product space `H` with a Hilbert basis `b`, 
 -/
 module
 
-public import PansuC2.Spectrum.Counting
+public import Mathlib
 
 @[expose] public section
 

@@ -15,8 +15,12 @@ Auxiliary lemmas for CKL-RIG Proposition 4.6.
 -/
 module
 
-public import PansuC2.VerticalSpeed
-public import PansuC2.DivergenceChartwise
+public import PansuC2.CharNull
+public import PansuC2.Frames
+public import PansuC2.LocalPairing
+public import PansuC2.PairingNormal
+public import PansuC2.PairingShape
+public import PansuC2.WeakLF
 
 @[expose] public section
 

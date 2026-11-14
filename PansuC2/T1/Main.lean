@@ -9,8 +9,13 @@ of unity (`exists_graphAtlas`) and the outward unit normal (`isUnitNormal_unitN`
 -/
 module
 
-public import PansuC2.T1.Stability
 public import PansuC2.Intermediate
+public import PansuC2.Surface
+public import PansuC2.T1.Atlas
+public import PansuC2.T1.GaussGreenAux
+public import PansuC2.T1.Perimeter
+public import PansuC2.T1.Stability
+public import PansuC2.T1.Volume
 
 @[expose] public section
 

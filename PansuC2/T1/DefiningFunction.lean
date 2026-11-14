@@ -12,8 +12,10 @@ T1, step 2a: a global defining function for a domain with `C²` boundary, and it
 -/
 module
 
-public import PansuC2.T1.Setup
+public import PansuC2.ChartFunctionals
+public import PansuC2.Frames
 public import PansuC2.Surface
+public import PansuC2.T1.Setup
 
 @[expose] public section
 

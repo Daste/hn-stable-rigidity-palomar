@@ -12,7 +12,10 @@ T7 of `PLAN.md`: **the eigenfunctions of the eigenvalue `0`** (CKL-JS §6).
 -/
 module
 
-public import PansuC2.Spectrum.KernelEnergy
+public import PansuC2.Spectrum.JacobiApprox
+public import PansuC2.Spectrum.Main
+public import PansuC2.Spectrum.Product
+public import PansuC2.Spectrum.SurfaceSanity
 
 @[expose] public section
 

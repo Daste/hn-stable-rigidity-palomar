@@ -9,6 +9,7 @@ compact parts of the charts (this is `|Y| ≤ C/|N_H|` of the source).
 module
 
 public import PansuC2.DivergenceExtension
+public import PansuC2.FluxIdentity
 
 @[expose] public section
 

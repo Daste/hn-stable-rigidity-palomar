@@ -18,8 +18,9 @@ partition of unity).
 module
 
 public import PansuC2.ChartForms
+public import PansuC2.ChartLocality
+public import PansuC2.ChartTransform
 public import PansuC2.ChartTransition
-public import PansuC2.ChartDivergence
 
 @[expose] public section
 
@@ -44,12 +45,6 @@ variable {S : Set (V × ℝ)}
 section Laws
 
 variable (b : Module.Basis (Fin (Module.finrank ℝ V)) ℝ E)
-
-lemma cofG_congr {f g : E → V × ℝ} {y : E} (h : f =ᶠ[𝓝 y] g) : cofG b f y = cofG b g y := by
-  simp only [cofG, h.eq_of_nhds, h.fderiv_eq]
-
-lemma cofV_congr {f g : E → V × ℝ} {y : E} (h : f =ᶠ[𝓝 y] g) : cofV b f y = cofV b g y := by
-  simp only [cofV, h.eq_of_nhds, h.fderiv_eq]
 
 variable {ch : C2Chart E S}
 

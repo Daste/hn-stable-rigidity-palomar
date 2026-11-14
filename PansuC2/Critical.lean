@@ -8,7 +8,7 @@ symmetric bilinear form on a real vector space of "fields", with the one propert
 -/
 module
 
-public import PansuC2.CentreDifferential
+public import PansuC2.Model
 
 @[expose] public section
 

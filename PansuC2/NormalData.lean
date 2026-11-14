@@ -9,7 +9,7 @@ The `g₁`-unit normal `N` is a pair `(N_H, N_T)` in frame coordinates with `|N_
 -/
 module
 
-public import PansuC2.ModelArea
+public import PansuC2.Centre
 
 @[expose] public section
 

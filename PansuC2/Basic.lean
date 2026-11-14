@@ -190,3 +190,29 @@ lemma rip_Jp {ν X Y : V} (hY : rip Y ν = 0) : rip (Jp ν X) Y = rip (I • X) 
 lemma rip_I_nu (X ν : V) : rip (I • X) ν = - rip X (I • ν) := rip_I_left X ν
 
 end PansuC2
+
+namespace PansuC2
+
+section LeftInverse
+
+variable {E X : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup X]
+  [NormedSpace ℝ X]
+
+open Filter Topology in
+/-- A map with a differentiable left inverse near `y` has injective derivative at `y`. -/
+lemma injective_fderiv_of_leftInverse {φ : E → X} {ψ : X → E} {y : E}
+    (hφ : DifferentiableAt ℝ φ y) (hψ : DifferentiableAt ℝ ψ (φ y))
+    (h : ∀ᶠ y' in 𝓝 y, ψ (φ y') = y') : Function.Injective (fderiv ℝ φ y) := by
+  have h1 : HasFDerivAt (ψ ∘ φ) ((fderiv ℝ ψ (φ y)).comp (fderiv ℝ φ y)) y :=
+    hψ.hasFDerivAt.comp y hφ.hasFDerivAt
+  have h2 : HasFDerivAt (ψ ∘ φ) (ContinuousLinearMap.id ℝ E) y :=
+    (hasFDerivAt_id y).congr_of_eventuallyEq (by filter_upwards [h] with y' hy' using hy')
+  have he := h1.unique h2
+  intro a b hab
+  have := congrArg (fderiv ℝ ψ (φ y)) hab
+  rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.comp_apply, he] at this
+  simpa using this
+
+end LeftInverse
+
+end PansuC2

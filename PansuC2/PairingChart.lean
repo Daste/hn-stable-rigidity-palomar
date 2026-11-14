@@ -15,7 +15,11 @@ below).
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.PairingNormal
 public import PansuC2.PairingTangent
+public import PansuC2.PairingVolume
+public import PansuC2.SublevelChart
 
 @[expose] public section
 

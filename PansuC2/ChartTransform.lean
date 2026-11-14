@@ -12,6 +12,7 @@ changes of chart (change of variables), and the zero set of `G_{f∘χ}` is `χ�
 module
 
 public import PansuC2.ChartFunctionals
+public import PansuC2.Frames
 
 @[expose] public section
 

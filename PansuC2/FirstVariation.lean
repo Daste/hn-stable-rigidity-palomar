@@ -13,7 +13,13 @@ by CKL-JS Corollary 2.2 (`γ = 0`), and `n ≥ 2`. Letting `τ → 0` (dominated
 -/
 module
 
+public import PansuC2.CharNull
+public import PansuC2.ChartPartition
+public import PansuC2.ChartTransition
 public import PansuC2.MeanCurvatureChart
+public import PansuC2.RigidityStable
+public import PansuC2.SublevelChart
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

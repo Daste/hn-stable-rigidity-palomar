@@ -12,8 +12,11 @@ such maps `P_H(T E) = (κ / c) P_H(E)` where `κ = |det A|` (`horizontalPerimete
 -/
 module
 
-public import PansuC2.T1.Stability
+public import PansuC2.Intermediate
 public import PansuC2.PansuBallBoundary
+public import PansuC2.T1.Diffeo
+public import PansuC2.T1.Perimeter
+public import PansuC2.T1.Stability
 
 @[expose] public section
 

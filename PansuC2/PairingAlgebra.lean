@@ -14,7 +14,9 @@ Linear algebra of columns for CKL-JS Proposition 2.9 (the `C³` route).
 -/
 module
 
-public import PansuC2.LocalPairing
+public import PansuC2.FluxIdentity
+public import PansuC2.Frames
+public import PansuC2.MeanCurvatureChart
 
 @[expose] public section
 

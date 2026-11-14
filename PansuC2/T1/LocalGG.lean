@@ -15,7 +15,7 @@ chain rule `tr DX̃(y, g y + σ) = div_y [X̃_E(y, g y + σ)] + ∂_σ [X̃_t �
 -/
 module
 
-public import PansuC2.T1.LocalGGPrelim
+public import PansuC2.T1.GraphChart
 
 @[expose] public section
 

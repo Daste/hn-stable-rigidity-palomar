@@ -11,7 +11,10 @@ stationarity.
 -/
 module
 
+public import PansuC2.ChartPartition
 public import PansuC2.FirstVariation
+public import PansuC2.RigidityStable
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

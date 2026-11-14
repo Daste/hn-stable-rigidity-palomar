@@ -17,7 +17,12 @@ no smoothing of the chart and no regularity beyond `C²` of the chart are needed
 -/
 module
 
-public import PansuC2.PairingApprox
+public import PansuC2.ChartLocality
+public import PansuC2.ChartPartition
+public import PansuC2.DivergenceExtension
+public import PansuC2.PairingAlgebra
+public import PansuC2.PairingChart
+public import PansuC2.PairingTangent
 
 @[expose] public section
 

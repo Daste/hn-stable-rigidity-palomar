@@ -17,8 +17,12 @@ jet `(v, L)`). Approximating the field in `C¹` with the chart fixed (`FieldAppr
 -/
 module
 
-public import PansuC2.PairingChart
+public import PansuC2.ChartLocality
 public import PansuC2.FieldApprox
+public import PansuC2.PairingAlgebra
+public import PansuC2.PairingChart
+public import PansuC2.PairingNormal
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

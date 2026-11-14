@@ -4,7 +4,7 @@ the derivatives of F) and the model Jacobi computation (CKL-RIG §4.1, CKL-JS (3
 -/
 module
 
-public import PansuC2.Gauss
+public import PansuC2.Model
 
 @[expose] public section
 

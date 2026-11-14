@@ -11,11 +11,16 @@ At a noncharacteristic chart point, with `ν = ν_H`, `Z = Jν`, `u` the tilt, `
   i.e. CKL-RIG (2.9) summed over the frame, with `|E_𝔖|² = |𝔖|² − 2H₀ − 2⟨𝔖Z,Z⟩ + 2n + 2`,
   `|E_u|² = |∇u|² + 2Zu + 1` and `⟨E_u, E_𝔖Z⟩ = ⟨∇u, 𝔖Z⟩ − 2Zu + ⟨𝔖Z,Z⟩ − 2`.
 
-Checked numerically first (random cubic charts in `ℍ²`, `ℍ³`, `/tmp/cod/check2.py`).
+Checked numerically first (random cubic charts in `ℍ²`, `ℍ³`; script not included).
 -/
 module
 
+public import PansuC2.CentreDifferential
+public import PansuC2.ChartPartition
 public import PansuC2.CodazziShape
+public import PansuC2.ModelSanity
+public import PansuC2.PairingNormal
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

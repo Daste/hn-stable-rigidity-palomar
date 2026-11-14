@@ -5,6 +5,7 @@ field `U`; `det δ_λ = λ^{2n+2}` (`det_dilL`).
 -/
 module
 
+public import PansuC2.ChartStability
 public import PansuC2.T1.Transport
 
 @[expose] public section

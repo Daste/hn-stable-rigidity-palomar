@@ -15,10 +15,19 @@ any atlas of `∂𝔅` with a partition of unity and any basis, and a smooth fie
 -/
 module
 
-public import PansuC2.T2.MeridExt
-public import PansuC2.T2.HessIndep
 public import PansuC2.PairingApprox
+public import PansuC2.PairingGlobal
+public import PansuC2.T1.GaussGreenAux
+public import PansuC2.T2.BallPartition
+public import PansuC2.T2.CRPoincare
+public import PansuC2.T2.HessIndep
 public import PansuC2.T2.Invariance
+public import PansuC2.T2.MeridArea
+public import PansuC2.T2.MeridExt
+public import PansuC2.T2.MeridForms
+public import PansuC2.T2.MeridIntegral
+public import PansuC2.T2.Slice
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

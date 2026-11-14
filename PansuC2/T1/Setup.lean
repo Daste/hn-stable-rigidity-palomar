@@ -12,7 +12,8 @@ T1, setup: coordinates and Lebesgue measure on `ℍⁿ = ℂⁿ × ℝ`.
 -/
 module
 
-public import PansuC2.VolumeVariation
+public import PansuC2.ChartDivergence
+public import PansuC2.GraphChart
 
 @[expose] public section
 

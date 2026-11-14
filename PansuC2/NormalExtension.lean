@@ -13,6 +13,9 @@ neighbourhood of the compact `S` glues these into a `C¹` ambient `N̄` with `N�
 module
 
 public import PansuC2.EnergyIntegrable
+public import PansuC2.FluxIdentity
+public import PansuC2.RigidityStable
+public import PansuC2.StationaryH0
 
 @[expose] public section
 

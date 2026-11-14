@@ -6,6 +6,8 @@ discharged by `HPerimeterData.step2` (CKL-RIG Proposition 3.3 tested with `u cos
 -/
 module
 
+public import PansuC2.RigidityC3XF
+public import PansuC2.RigidityStable
 public import PansuC2.Step2
 
 @[expose] public section

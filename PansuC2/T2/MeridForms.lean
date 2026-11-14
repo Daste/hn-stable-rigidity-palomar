@@ -12,7 +12,8 @@ In the meridian chart `w ↦ ι(u, ζ)`, `(u, ζ) = (|w| − π/2, w/|w|)`, of t
 module
 
 public import PansuC2.T2.ModelBall
-public import PansuC2.T2.CRPoincare
+public import PansuC2.T2.Slice
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

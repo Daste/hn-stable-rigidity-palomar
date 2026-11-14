@@ -3,7 +3,9 @@ T1, step 3b (end): the local Gauss–Green theorem `LocalGraph.gaussGreen`.
 -/
 module
 
+public import PansuC2.T1.LocalChart
 public import PansuC2.T1.LocalGG2
+public import PansuC2.T1.LocalGGPrelim
 
 @[expose] public section
 

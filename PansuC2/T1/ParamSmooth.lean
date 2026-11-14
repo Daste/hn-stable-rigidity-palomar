@@ -6,7 +6,7 @@ iterated).
 -/
 module
 
-public import PansuC2.T1.Diffeo
+public import Mathlib
 
 @[expose] public section
 

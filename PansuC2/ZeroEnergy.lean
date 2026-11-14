@@ -9,7 +9,12 @@ chart (`IsUnitNormal`).
 -/
 module
 
+public import PansuC2.Boundary
+public import PansuC2.CentreDifferential
+public import PansuC2.Critical
 public import PansuC2.HorizontalConstancyC1
+public import PansuC2.NormalData
+public import PansuC2.Regularity
 
 @[expose] public section
 

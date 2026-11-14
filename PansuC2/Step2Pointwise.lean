@@ -16,8 +16,9 @@ CKL-RIG Proposition 3.3 + CKL-RIG Proposition 4.3 at `H₀ = 2n`.
 -/
 module
 
-public import PansuC2.WeakCodazzi
 public import PansuC2.CentreEnergyChart
+public import PansuC2.PairingNormal
+public import PansuC2.WeakCodazzi
 public import PansuC2.WeakLF
 
 @[expose] public section

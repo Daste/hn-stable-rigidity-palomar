@@ -12,7 +12,9 @@ unit normal `unitN ρ` is a `ChartNormal` for it, the chart has orientation `sgn
 -/
 module
 
+public import PansuC2.GraphChart
 public import PansuC2.T1.DefiningFunction
+public import PansuC2.T1.Setup
 
 @[expose] public section
 

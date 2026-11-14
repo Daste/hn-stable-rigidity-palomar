@@ -18,7 +18,13 @@ Proof, with the eigenbasis `b_i = prodBasis` of `X` and `w_i = µ_i + 2n ≥ 1`:
 -/
 module
 
+public import PansuC2.Spectrum.Jacobi
+public import PansuC2.Spectrum.JacobiEigen
+public import PansuC2.Spectrum.KernelAbstract
 public import PansuC2.Spectrum.KernelBasis
+public import PansuC2.Spectrum.KernelEnergy
+public import PansuC2.Spectrum.KernelSurface
+public import PansuC2.Spectrum.MainSanity
 
 @[expose] public section
 

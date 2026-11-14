@@ -4,6 +4,9 @@ T1, step 3 (end): **Gauss–Green theorem on bounded domains with `C²` boundary
 module
 
 public import PansuC2.T1.GaussGreenGlobal
+public import PansuC2.T1.LocalChart
+public import PansuC2.T1.LocalGG
+public import PansuC2.T1.LocalGGMain
 
 @[expose] public section
 

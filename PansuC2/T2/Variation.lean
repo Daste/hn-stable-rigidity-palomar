@@ -20,8 +20,14 @@ family theorems of `NonlinearGlobal.lean` give:
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.RigidityStable
+public import PansuC2.T1.Atlas
+public import PansuC2.T1.DefiningFunction
+public import PansuC2.T1.Diffeo
+public import PansuC2.T1.GaussGreenAux
+public import PansuC2.T2.NonlinearChart
 public import PansuC2.T2.NonlinearGlobal
-public import PansuC2.T1.Stability
 
 @[expose] public section
 

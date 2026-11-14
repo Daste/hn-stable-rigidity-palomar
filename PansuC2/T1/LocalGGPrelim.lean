@@ -10,7 +10,7 @@ T1, step 3a: tools for the local Gauss–Green theorem in a graph chart.
 -/
 module
 
-public import PansuC2.T1.LocalChart
+public import PansuC2.T1.GraphChart
 
 @[expose] public section
 

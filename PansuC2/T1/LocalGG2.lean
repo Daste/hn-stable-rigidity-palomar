@@ -5,6 +5,7 @@ See `LocalGG.lean` for the strategy.
 module
 
 public import PansuC2.T1.LocalGG
+public import PansuC2.T1.LocalGGPrelim
 
 @[expose] public section
 

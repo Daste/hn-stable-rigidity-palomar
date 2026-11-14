@@ -11,8 +11,10 @@ The volume part of the Hessian of normal fields (CKL-JS Proposition 2.9, the `CÂ
 -/
 module
 
-public import PansuC2.PairingNormal
 public import PansuC2.ChartMixed
+public import PansuC2.ChartPartition
+public import PansuC2.PairingAlgebra
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

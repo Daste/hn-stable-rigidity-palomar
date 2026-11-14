@@ -14,8 +14,11 @@ continuity. Here it is shown directly on the densities, for every `C¹` field:
 -/
 module
 
+public import PansuC2.ChartPartition
+public import PansuC2.ChartTransform
+public import PansuC2.ChartTransition
+public import PansuC2.Frames
 public import PansuC2.VolumeVariation
-public import PansuC2.ChartLocality
 
 @[expose] public section
 

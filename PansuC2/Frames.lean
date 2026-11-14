@@ -6,7 +6,7 @@ Hilbert–Schmidt norms over such frames (the centre differential), and the dime
 -/
 module
 
-public import PansuC2.ModelShape
+public import PansuC2.Basic
 
 @[expose] public section
 
@@ -87,7 +87,6 @@ end HFrame
 /-! ### Model values of `H₀` and `|𝔖|²` -/
 
 section Model
-open Heis
 
 variable {ζ : V}
 

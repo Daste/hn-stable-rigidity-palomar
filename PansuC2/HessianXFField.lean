@@ -14,6 +14,9 @@ Given a `C¹` ambient extension `N̄` of the unit normal (`N̄ = N` on `Σ`):
 module
 
 public import PansuC2.HessianXFLemmas
+public import PansuC2.LocalPairing
+public import PansuC2.VerticalHessian
+public import PansuC2.VerticalSpeed
 
 @[expose] public section
 

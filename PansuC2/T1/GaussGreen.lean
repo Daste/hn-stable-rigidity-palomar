@@ -14,6 +14,8 @@ independence (`integral_chart_eq_atlas`, via `integral_eq_of_transition`).
 -/
 module
 
+public import PansuC2.ChartPartition
+public import PansuC2.T1.DefiningFunction
 public import PansuC2.T1.GaussGreenAux
 
 @[expose] public section

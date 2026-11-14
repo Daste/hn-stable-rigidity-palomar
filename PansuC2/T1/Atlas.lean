@@ -5,8 +5,9 @@ normal of it (`isUnitNormal_unitN`).
 -/
 module
 
-public import PansuC2.T1.Volume
 public import PansuC2.HPerimeterExists
+public import PansuC2.T1.GaussGreenThm
+public import PansuC2.T1.LocalChart
 
 @[expose] public section
 

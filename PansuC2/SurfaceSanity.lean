@@ -8,6 +8,7 @@ trivial variation is volume-preserving (so stability is not vacuous for lack of 
 module
 
 public import PansuC2.Intermediate
+public import PansuC2.Surface
 
 @[expose] public section
 

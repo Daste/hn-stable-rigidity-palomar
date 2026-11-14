@@ -14,6 +14,9 @@ Sanity checks of the counting formulation of CKL-JS Theorem 1.3 (`JacobiSpectrum
 module
 
 public import PansuC2.Spectrum.Main
+public import PansuC2.Spectrum.Product
+public import PansuC2.Spectrum.Surface
+public import PansuC2.Spectrum.SurfaceSanity
 
 @[expose] public section
 

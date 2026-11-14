@@ -11,7 +11,11 @@ and second derivatives at `0` coincide.
 -/
 module
 
+public import PansuC2.ChartStability
 public import PansuC2.T1.AffVolume
+public import PansuC2.T1.DefiningFunction
+public import PansuC2.T1.Diffeo
+public import PansuC2.T1.Volume
 
 @[expose] public section
 

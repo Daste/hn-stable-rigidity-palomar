@@ -13,9 +13,11 @@ T7 of `PLAN.md`, concrete part: **the energy norm on test functions and the appr
 -/
 module
 
-public import PansuC2.Spectrum.KernelSurface
+public import PansuC2.Spectrum.JacobiApprox
+public import PansuC2.Spectrum.JacobiEigen
 public import PansuC2.Spectrum.KernelAbstract
-public import PansuC2.Spectrum.MainSanity
+public import PansuC2.Spectrum.KernelSurface
+public import PansuC2.T2.Slice
 
 @[expose] public section
 

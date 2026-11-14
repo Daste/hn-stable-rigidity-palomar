@@ -18,7 +18,10 @@ The flux and its divergence were checked numerically first (random cubic charts 
 -/
 module
 
+public import PansuC2.CodazziColumns
 public import PansuC2.CodazziShape
+public import PansuC2.PairingNormal
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

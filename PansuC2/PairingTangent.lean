@@ -13,11 +13,17 @@ Proof: the family `f_{r,s} = (φ + s w)∘(id + rξ)`. By the transformation rul
 through the jets of `φ` and `w` along the line `r ↦ y + rξ(y)` they are polynomials in `s` whose
 `r`-derivatives at `0` are the mixed densities of `(u, w)` plus the first-order densities of `Y`. Equating
 `∂_r∂_s` at `0` gives the identities (pointwise, no integration). Checked numerically beforehand
-(`/tmp/lp/tan.py`).
+(script not included).
 -/
 module
 
-public import PansuC2.PairingVolume
+public import PansuC2.ChartMixed
+public import PansuC2.ChartPartition
+public import PansuC2.ChartTransform
+public import PansuC2.FirstVariation
+public import PansuC2.PairingAlgebra
+public import PansuC2.SublevelChart
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

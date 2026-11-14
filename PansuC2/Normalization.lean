@@ -15,7 +15,10 @@ those of `S` precomposed with `δ_r` (so `P₀(δ_rΣ) = r^{2n+1}P₀(Σ)`, `|δ
 -/
 module
 
+public import PansuC2.FluxIdentity
 public import PansuC2.RigidityC3Final
+public import PansuC2.RigidityStable
+public import PansuC2.StationaryH0
 
 @[expose] public section
 

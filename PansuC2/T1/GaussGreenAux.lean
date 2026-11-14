@@ -9,7 +9,10 @@ T1, step 3c: ingredients of the global Gauss–Green theorem.
 -/
 module
 
-public import PansuC2.T1.LocalGGMain
+public import PansuC2.ChartPartition
+public import PansuC2.ChartTransform
+public import PansuC2.ChartTransition
+public import PansuC2.T1.DefiningFunction
 
 @[expose] public section
 

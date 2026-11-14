@@ -14,6 +14,11 @@ weaker statement that the cut-off error tends to `0`.
 -/
 module
 
+public import PansuC2.ChartForms
+public import PansuC2.ChartLocality
+public import PansuC2.T1.GaussGreenAux
+public import PansuC2.T2.MeridExt
+public import PansuC2.T2.ModelBall
 public import PansuC2.T2.ModelHessian
 
 @[expose] public section

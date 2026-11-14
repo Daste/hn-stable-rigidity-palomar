@@ -5,8 +5,7 @@ statements on the model sphere `𝒮_a` (`modelAtlas`).
 -/
 module
 
-public import PansuC2.StationaryH0
-public import PansuC2.ModelAtlas
+public import PansuC2.Rigidity
 
 @[expose] public section
 

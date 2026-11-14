@@ -10,7 +10,16 @@ CKL-JS Proposition 2.9 on `Σ`, from the single-chart identity `chart_pairing_C2
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.ChartMixed
+public import PansuC2.ChartPartition
+public import PansuC2.ChartTransform
+public import PansuC2.DivergenceLocal
+public import PansuC2.LocalPairing
+public import PansuC2.NormalExtension
 public import PansuC2.PairingC2
+public import PansuC2.PairingChart
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

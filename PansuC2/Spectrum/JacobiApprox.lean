@@ -15,6 +15,7 @@ For `δ_m = 1/(m+2)` and the cut-off `χ_δ(u) = h(cos u / δ)` (`h = 0` on `(�
 -/
 module
 
+public import PansuC2.Spectrum.Jacobi
 public import PansuC2.Spectrum.JacobiEigen
 
 @[expose] public section

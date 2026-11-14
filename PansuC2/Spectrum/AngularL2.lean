@@ -19,6 +19,8 @@ and `(b, a)` (`Hs V a b`: degree `d = a + b`, Hopf frequency `±m`, `m = a − b
 module
 
 public import PansuC2.Spectrum.AngularPoly
+public import PansuC2.T2.CRPoincare
+public import PansuC2.T2.CRSpectral
 
 @[expose] public section
 

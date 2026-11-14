@@ -15,8 +15,10 @@ frame coordinates `(−αν, 1)`). It is the tangential part of `D ν̃`:
 -/
 module
 
-public import PansuC2.PairingAlgebra
+public import PansuC2.ChartPartition
+public import PansuC2.LocalPairing
 public import PansuC2.ModelSanity
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

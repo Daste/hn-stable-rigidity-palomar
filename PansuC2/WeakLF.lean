@@ -15,8 +15,11 @@
 -/
 module
 
-public import PansuC2.VerticalHessian
+public import PansuC2.ChartPartition
+public import PansuC2.FluxIdentity
+public import PansuC2.PairingShape
 public import PansuC2.TranslationC3
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

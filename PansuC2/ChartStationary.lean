@@ -14,7 +14,11 @@ CKL-RIG Lemma 3.1 and CKL-RIG Proposition 3.2 for the chart functionals , with t
 -/
 module
 
+public import PansuC2.CharNull
+public import PansuC2.ChartDilation
+public import PansuC2.ChartForms
 public import PansuC2.ChartLocality
+public import PansuC2.ChartVariationChar
 
 @[expose] public section
 

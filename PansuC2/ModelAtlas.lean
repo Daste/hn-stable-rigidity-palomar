@@ -12,7 +12,9 @@ All are composed with the left translation `x ↦ a·x`.
 -/
 module
 
-public import PansuC2.ZeroEnergyExample
+public import PansuC2.CentreDifferential
+public import PansuC2.Critical
+public import PansuC2.ZeroEnergy
 
 @[expose] public section
 

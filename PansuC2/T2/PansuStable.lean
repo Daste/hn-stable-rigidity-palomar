@@ -17,7 +17,15 @@ Proof (route R of `PLAN.md`):
 -/
 module
 
+public import PansuC2.ChartForms
+public import PansuC2.LocalPairing
+public import PansuC2.PansuBallBoundary
+public import PansuC2.T1.GaussGreenAux
+public import PansuC2.T2.BallPartition
 public import PansuC2.T2.HessCutoff
+public import PansuC2.T2.HessIndep
+public import PansuC2.T2.Invariance
+public import PansuC2.T2.ModelHessian
 
 @[expose] public section
 

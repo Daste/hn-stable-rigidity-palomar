@@ -13,8 +13,12 @@
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.ChartPartition
+public import PansuC2.NormalExtension
 public import PansuC2.Translation
-public import PansuC2.RigidityC3
+public import PansuC2.VolumeVariation
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

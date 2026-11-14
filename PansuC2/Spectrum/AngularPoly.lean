@@ -18,7 +18,7 @@ total degree `a + b` and Hopf frequency `±(a − b)`.
 -/
 module
 
-public import PansuC2.T2.CRPoincare
+public import PansuC2.T2.CRPoly
 
 @[expose] public section
 

@@ -53,7 +53,6 @@ public import PansuC2.DivergenceLocal
 public import PansuC2.RigidityC3
 public import PansuC2.LocalPairing
 public import PansuC2.PairingAlgebra
-public import PansuC2.ZeroEnergyExample
 public import PansuC2.ModelAtlas
 public import PansuC2.ModelSanity
 public import PansuC2.PairingShape

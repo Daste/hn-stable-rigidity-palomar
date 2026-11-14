@@ -5,7 +5,9 @@ on `Ω`, and `det[t e_t, ∂φ] = t det D(z∘φ) = v_φ` (the volume cofactor d
 -/
 module
 
-public import PansuC2.T1.Perimeter
+public import PansuC2.T1.DefiningFunction
+public import PansuC2.T1.GaussGreenThm
+public import PansuC2.VolumeVariation
 
 @[expose] public section
 

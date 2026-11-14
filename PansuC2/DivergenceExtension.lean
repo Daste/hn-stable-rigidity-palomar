@@ -13,7 +13,11 @@ functions `ψ` with `ψ ∘ φ_i ∈ C¹(U_i)` for every chart (`IsChartC1`). Pr
 -/
 module
 
+public import PansuC2.CharNull
+public import PansuC2.ChartPartition
 public import PansuC2.EnergyIntegrable
+public import PansuC2.FirstVariation
+public import PansuC2.SublevelChart
 
 @[expose] public section
 

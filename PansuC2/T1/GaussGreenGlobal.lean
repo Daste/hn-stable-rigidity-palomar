@@ -4,7 +4,9 @@ T1, step 3d (statement): **Gauss–Green theorem on bounded `C²` domains, chart
 -/
 module
 
+public import PansuC2.ChartPartition
 public import PansuC2.T1.GaussGreen
+public import PansuC2.T1.GaussGreenAux
 
 @[expose] public section
 

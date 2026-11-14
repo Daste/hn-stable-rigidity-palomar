@@ -16,8 +16,10 @@ index one and nullity `2n + 1`), on the counting formulation of `PansuC2.Spectru
 -/
 module
 
-public import PansuC2.Spectrum.JacobiApprox
 public import PansuC2.Spectrum.Counting
+public import PansuC2.Spectrum.JacobiApprox
+public import PansuC2.Spectrum.JacobiEigen
+public import PansuC2.Spectrum.Surface
 public import PansuC2.Spectrum.SurfaceSanity
 
 @[expose] public section

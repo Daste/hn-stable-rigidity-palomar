@@ -6,9 +6,7 @@ the suffix `_C3` of the `C³` route, where they were first proved): the hypothes
 module
 
 public import PansuC2.PairingApprox
-public import PansuC2.ModelAtlas
-public import PansuC2.RigidityC3
-public import PansuC2.HPerimeterExists
+public import PansuC2.WeakCalculus
 
 @[expose] public section
 

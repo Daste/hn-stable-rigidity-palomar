@@ -13,6 +13,7 @@ module
 
 public import PansuC2.CodazziFlux
 public import PansuC2.FieldApprox
+public import PansuC2.PairingVolume
 
 @[expose] public section
 

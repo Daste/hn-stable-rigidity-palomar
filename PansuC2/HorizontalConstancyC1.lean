@@ -16,6 +16,7 @@ hence `a(y₀) dθ_{y₀}(v,w) = 0`. This is Stokes' theorem for `d(aθ)` on a s
 -/
 module
 
+public import PansuC2.CharInterior
 public import PansuC2.HorizontalConstancy
 
 @[expose] public section

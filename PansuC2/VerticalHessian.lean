@@ -11,11 +11,12 @@ with `Dφ e₀ = T − α ν̃`), hence `b(a₁T, a₂T) = |G| α² ⟨∇a₁, 
 
 for all `C¹` functions `a₁, a₂` (the source states it in a characteristic chart for functions of `z` with
 compact support; the identity is chart independent and global). The linear algebra behind
-`gdot_vertical` was checked numerically beforehand (`/tmp/b9/vert.py`).
+`gdot_vertical` was checked numerically beforehand (script not included).
 -/
 module
 
-public import PansuC2.TangentialGlobal
+public import PansuC2.PairingNormal
+public import PansuC2.PairingTangent
 
 @[expose] public section
 

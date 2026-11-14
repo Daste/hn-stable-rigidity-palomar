@@ -11,7 +11,7 @@ on `O` and `f`, `f'` vanish off the overlaps, then `∫_U f = ∫_{U'} f'` (chan
 -/
 module
 
-public import PansuC2.ChartTransform
+public import PansuC2.HorizontalConstancyC1
 
 @[expose] public section
 

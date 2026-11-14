@@ -9,7 +9,7 @@ This is the chart pull-back of step R4b of the T2 plan.
 -/
 module
 
-public import PansuC2.T2.BallPartition
+public import PansuC2.T2.ModelBall
 
 @[expose] public section
 

@@ -13,7 +13,11 @@ The densities are frame sums over an orthonormal frame of `𝒟 ∩ TΣ` chosen 
 -/
 module
 
+public import PansuC2.CharNull
+public import PansuC2.ChartDivergence
+public import PansuC2.ChartPartition
 public import PansuC2.FluxIdentity
+public import PansuC2.MeanCurvatureChart
 
 @[expose] public section
 

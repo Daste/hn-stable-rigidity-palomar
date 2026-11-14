@@ -3,7 +3,9 @@ T1, step 3b (statement): **local Gauss–Green theorem** in a graph chart (`Loca
 -/
 module
 
+public import PansuC2.T1.LocalChart
 public import PansuC2.T1.LocalGG3
+public import PansuC2.T1.LocalGGPrelim
 
 @[expose] public section
 

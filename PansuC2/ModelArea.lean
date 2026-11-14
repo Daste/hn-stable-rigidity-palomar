@@ -10,7 +10,8 @@ for any `m`). Then `G` is block diagonal, `det G = cos^{2(m+1)} u`, and `σ_H = 
 -/
 module
 
-public import PansuC2.CharInterior
+public import PansuC2.Frames
+public import PansuC2.ModelShape
 
 @[expose] public section
 

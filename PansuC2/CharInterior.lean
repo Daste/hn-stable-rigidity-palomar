@@ -14,7 +14,8 @@ of `ψ` are symmetric) gives `⟨J dψ_z w, dψ_z v⟩ = 0`, while `dψ_z` (the 
 -/
 module
 
-public import PansuC2.Regularity
+public import PansuC2.Basic
+public import PansuC2.CentreDifferential
 
 @[expose] public section
 

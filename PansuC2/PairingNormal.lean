@@ -17,6 +17,9 @@ All identities are pointwise and use only `φ ∈ C²` and `N∘φ ∈ C¹`; the
 -/
 module
 
+public import PansuC2.FluxIdentity
+public import PansuC2.Frames
+public import PansuC2.PairingAlgebra
 public import PansuC2.PairingShape
 
 @[expose] public section

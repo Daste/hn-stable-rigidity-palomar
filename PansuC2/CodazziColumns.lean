@@ -13,7 +13,8 @@ Column algebra and a divergence formula for CKL-RIG Lemma 4.2 (the `C³` route).
 -/
 module
 
-public import PansuC2.PairingNormal
+public import PansuC2.ChartDivergence
+public import PansuC2.PairingAlgebra
 
 @[expose] public section
 

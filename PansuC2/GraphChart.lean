@@ -13,6 +13,7 @@ A vertical graph chart is a chart `ch : C2Chart V S` (chart space `E = V ≅ ℝ
 module
 
 public import PansuC2.ChartFunctionals
+public import PansuC2.Frames
 
 @[expose] public section
 

@@ -8,7 +8,7 @@ meridian weight `χ_m = η(|z|/δ)` (`= 1` on `|z| ≥ 2δ`, `= 0` on `|z| ≤ �
 -/
 module
 
-public import PansuC2.T2.MeridIntegral
+public import PansuC2.T2.ModelBall
 
 @[expose] public section
 

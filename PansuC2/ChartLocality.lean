@@ -7,7 +7,7 @@ bound `a` with `jetNorm W p ≤ a` for `p ∈ S`.
 -/
 module
 
-public import PansuC2.ChartDilation
+public import PansuC2.ChartForms
 public import PansuC2.SmoothApproxC1
 
 @[expose] public section

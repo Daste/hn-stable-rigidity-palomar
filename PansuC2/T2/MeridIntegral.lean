@@ -8,7 +8,7 @@ T2, step R4b (integral part): **polar coordinates on the meridian chart domain.*
 -/
 module
 
-public import PansuC2.T2.MeridArea
+public import PansuC2.T2.ModelBall
 
 @[expose] public section
 

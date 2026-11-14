@@ -13,6 +13,9 @@ Local defining functions (`h_P = gprof`, `t_P(u) = u/2 + sin(2u)/4`):
 module
 
 public import PansuC2.Intermediate
+public import PansuC2.Model
+public import PansuC2.ModelAtlas
+public import PansuC2.Surface
 
 @[expose] public section
 

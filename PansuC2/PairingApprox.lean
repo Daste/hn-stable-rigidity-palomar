@@ -9,7 +9,11 @@ CKL-JS Proposition 2.9 for `C¹` fields (the `C³` route): approximation by `C²
 -/
 module
 
+public import PansuC2.ChartLocality
+public import PansuC2.LocalPairing
+public import PansuC2.NormalExtension
 public import PansuC2.PairingGlobal
+public import PansuC2.SmoothApproxC1
 
 @[expose] public section
 

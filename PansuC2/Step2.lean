@@ -14,9 +14,12 @@ form of CKL-RIG Theorem 1.1.
 -/
 module
 
-public import PansuC2.Step2Pointwise
+public import PansuC2.CentreEnergyChart
 public import PansuC2.DivergenceField
-public import PansuC2.RigidityC3XF
+public import PansuC2.HessianXFLemmas
+public import PansuC2.PairingNormal
+public import PansuC2.Step2Pointwise
+public import PansuC2.TranslationC3
 
 @[expose] public section
 

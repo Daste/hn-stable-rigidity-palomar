@@ -4,8 +4,8 @@ Sanity checks for T2 step R5 (`Variation.lean`): the hypotheses of the regularit
 -/
 module
 
-public import PansuC2.T2.Variation
 public import PansuC2.T2.Invariance
+public import PansuC2.T2.Variation
 
 @[expose] public section
 

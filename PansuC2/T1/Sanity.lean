@@ -13,6 +13,9 @@ T1, sanity and non-vacuity checks.
 -/
 module
 
+public import PansuC2.T1.Atlas
+public import PansuC2.T1.GaussGreenGlobal
+public import PansuC2.T1.GaussGreenThm
 public import PansuC2.T1.Main
 
 @[expose] public section

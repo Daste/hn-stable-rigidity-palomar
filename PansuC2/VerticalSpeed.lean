@@ -7,11 +7,11 @@ so that `𝖦(N_T) α = F` near `Σ_char` and `𝖦` is `C¹` up to `s = ±1` (w
 `Real.arcsin`, `𝖦` is constant `±π/2` for `|s| ≥ 1`; at `s = ±1` the one-sided derivatives are `0`).
 `gVc = κ·𝖦` with a smooth `κ(s)` vanishing for `|s| ≤ 0.55` and equal to `1` for `|s| ≥ 0.6` is a `C¹`
 function on `ℝ` (`contDiff_gVc`) with `|gVc'(s)| ≤ C √(1−s²)` for `|s| ≤ 1` (`exists_deriv_gVc_bound`).
-Checked numerically beforehand (`/tmp/b9/lf.py`).
+Checked numerically beforehand (script not included).
 -/
 module
 
-public import PansuC2.WeakLF
+public import Mathlib
 
 @[expose] public section
 

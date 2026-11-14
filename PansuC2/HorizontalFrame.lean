@@ -14,6 +14,7 @@ At `p = φ(y)`:
 -/
 module
 
+public import PansuC2.HorizontalConstancy
 public import PansuC2.ZeroEnergy
 
 @[expose] public section

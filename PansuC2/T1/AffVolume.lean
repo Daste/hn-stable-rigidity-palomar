@@ -5,6 +5,10 @@ T1, step 5b: **the volume of `(Id + sU)Ω` is a smooth function of `s`** near `0
 -/
 module
 
+public import PansuC2.ChartVariation
+public import PansuC2.Surface
+public import PansuC2.T1.Diffeo
+public import PansuC2.T1.GaussGreenGlobal
 public import PansuC2.T1.ParamSmooth
 
 @[expose] public section

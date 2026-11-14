@@ -17,7 +17,11 @@ partition of unity gives the weak identity. The chart is never approximated and 
 module
 
 public import PansuC2.CodazziC2
+public import PansuC2.CodazziFlux
+public import PansuC2.DivergenceLocal
 public import PansuC2.PairingGlobal
+public import PansuC2.PairingNormal
+public import PansuC2.PairingVolume
 
 @[expose] public section
 

@@ -9,6 +9,7 @@ the ordinary functionals along `τ ↦ (Id + τU)Ω` (`Var.hasDerivAt_perimeterA
 -/
 module
 
+public import PansuC2.T1.GaussGreenAux
 public import PansuC2.T2.Variation
 
 @[expose] public section

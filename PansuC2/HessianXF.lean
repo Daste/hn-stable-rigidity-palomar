@@ -19,7 +19,13 @@ for every `C¹` field `X_F` with normalized speed `F(α)` on `Σ_reg`, `LF = −
 -/
 module
 
+public import PansuC2.DivergenceChartwise
 public import PansuC2.HessianXFField
+public import PansuC2.NormalExtension
+public import PansuC2.PairingApprox
+public import PansuC2.PairingGlobal
+public import PansuC2.TangentialGlobal
+public import PansuC2.TranslationC3
 
 @[expose] public section
 

@@ -22,7 +22,7 @@ the passage to a connected hypersurface (`horizontal_constancy_hypersurface`).
 -/
 module
 
-public import PansuC2.NormalData
+public import PansuC2.CharInterior
 
 @[expose] public section
 

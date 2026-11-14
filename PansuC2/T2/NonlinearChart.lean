@@ -17,8 +17,10 @@ at characteristic points (`chart_rank_cofG`, `uniform_sublevel`):
 module
 
 public import PansuC2.ChartSecondVariation
-public import PansuC2.T2.ParamNorm
+public import PansuC2.Sublevel
+public import PansuC2.SublevelChart
 public import PansuC2.T2.JetFamily
+public import PansuC2.T2.ParamNorm
 
 @[expose] public section
 

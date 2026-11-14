@@ -14,7 +14,8 @@ Proof: the Gram determinant of an orthonormal basis does not depend on the basis
 -/
 module
 
-public import PansuC2.T2.MeridForms
+public import PansuC2.ModelArea
+public import PansuC2.T2.ModelBall
 
 @[expose] public section
 

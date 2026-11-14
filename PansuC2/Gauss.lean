@@ -6,7 +6,7 @@ coordinates). The Gauss map of `𝒮` on the chart is `(u,ζ) ↦ Nm u ζ` (CKL-
 -/
 module
 
-public import PansuC2.Frames
+public import PansuC2.Model
 
 @[expose] public section
 

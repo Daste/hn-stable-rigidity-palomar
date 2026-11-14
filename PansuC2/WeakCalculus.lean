@@ -21,9 +21,10 @@ independence of `E_a f`, `⟨∇f, ∇g⟩`, `dirDer`, `|𝔖|²`, `Zα`, `α` a
 -/
 module
 
+public import PansuC2.ChartPartition
 public import PansuC2.DivergenceExtension
-public import PansuC2.CentreDifferential
-public import PansuC2.Dilation
+public import PansuC2.EnergyIntegrable
+public import PansuC2.FluxIdentity
 
 @[expose] public section
 
