@@ -31,7 +31,6 @@ keep their own licences.
 - `PansuC2/Spectrum/Surface.lean`: the definitions of the spectral part of `Challenge.lean`
   (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems.
 - `comparator.json`, `formalization.yaml`: Palomar metadata (`formalization.yaml` still has `TEMPLATE` values).
-- `PLAN.md`: targets, decisions, status.
 
 ## Structure of the development
 
@@ -43,7 +42,7 @@ The proof is organized in three layers:
 * a **bridge** (`PansuC2/T1/`) from the ordinary definitions of `Challenge.lean` (De Giorgi
   perimeter, Lebesgue volume, `C²` boundaries as sublevel sets, smooth variations) to the chart model;
 * the **converse direction** (`PansuC2/T2/`): the Pansu spheres are stable;
-* the **Jacobi spectrum** (`PansuC2/Spectrum/`, target T6 of `PLAN.md`): an abstract counting lemma
+* the **Jacobi spectrum** (`PansuC2/Spectrum/`): an abstract counting lemma
   (`Counting`), the radial Gegenbauer-type bases (`Gegenbauer`, `Radial`), the angular basis of
   `L²(S^{2n−1})` by degree and Hopf frequency with its dimensions (`Angular*`), the product basis of
   `X = L²(dσ_H)` (`Product*`), the eigen-relations and the approximation near the poles (`Jacobi*`),
@@ -166,7 +165,7 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
     side**. For `n ≥ 2`, `a ∈ ℍⁿ`, `r > 0`, the set `B = a · δ_r(𝔅)` (left translate of the dilate of
     the unit Pansu ball) is open, bounded, nonempty, has `C²` boundary and is volume-preserving
     stable (so all hypotheses of `stable_rigidity` are jointly satisfiable on the surface). Proof
-    `PansuC2.MB.pansu_stable_hyps` (T2, route R of `PLAN.md`);
+    `PansuC2.MB.pansu_stable_hyps` (T2);
   * `StableRigidity.eq_transDil_pansuBall_of_frontier` (separation): a bounded nonempty open `Ω`
     with `∂Ω = a · δ_r(𝒮)`, `r > 0`, equals `a · δ_r(𝔅)` (any `n`). Proof
     `PansuC2.Sep.eq_transDil_pansuBall_of_frontier` (`PansuC2/T2/Separation.lean`): reduce to `a = 0`,
@@ -227,9 +226,9 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
   hypotheses of `stable_rigidity` are jointly satisfiable (by `a · δ_r 𝔅`).
 * **T2 (done, 2026-10-20): `StableRigidity.pansu_stable`**, CKL-RIG Thm 1.1 (i) ⇒ (ii): for `n ≥ 2`,
   `a ∈ ℍⁿ`, `r > 0`, `a · δ_r(𝔅)` is volume-preserving stable (proof `PansuC2.MB.pansu_stable`,
-  `PansuC2/T2/PansuStable.lean`). Plan and route in `PLAN.md` ("T2 plan": direct proof of `Q ≥ 0` on the volume
+  `PansuC2/T2/PansuStable.lean`). Route: direct proof of `Q ≥ 0` on the volume
   constraint by slice averaging, a CR Poincaré inequality on `S^{2n−1}` and explicit 1D ground states,
-  instead of the source's Friedrichs form and full Jacobi spectrum). Done (steps R1–R3, R6, R5, ~5.5k lines,
+  instead of the source's Friedrichs form and full Jacobi spectrum. Done (steps R1–R3, R6, R5, ~5.5k lines,
   `PansuC2/T2/`, nothing advertised yet):
   * R3, `Radial.lean`: the zonal Poincaré inequality `zonal_poincare`
     (`(k+1)∫cos^kF² ≤ ∫cos^kF'²` if `∫cos^kF = 0`, ground-state identity), the dilation pairing

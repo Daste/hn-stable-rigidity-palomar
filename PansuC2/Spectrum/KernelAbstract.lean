@@ -1,5 +1,5 @@
 /-
-T7 of `PLAN.md`, abstract part: **weighted Parseval estimates** for the kernel of the Jacobi
+**Weighted Parseval estimates** for the kernel of the Jacobi
 operator (no geometry).
 
 Setting of `Counting`: a real inner product space `H` with a Hilbert basis `b`, maps

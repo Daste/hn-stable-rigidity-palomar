@@ -1,5 +1,5 @@
 /-
-T6 step S1 of `PLAN.md`, part 1: **the Gegenbauer polynomials and their Hilbert basis** (CKL-JS §6
+**The Gegenbauer polynomials and their Hilbert basis** (CKL-JS §6
 and Appendix B).
 
 For `ϱ > −1/2` let `D v = (1 − x²) v'' − (2ϱ+1) x v'` (`gegOp`, a linear map on `ℝ[X]`).

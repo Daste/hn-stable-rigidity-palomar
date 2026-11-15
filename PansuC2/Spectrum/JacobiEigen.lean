@@ -1,5 +1,5 @@
 /-
-T6 step S4 of `PLAN.md`, part b: **the eigen-relation** `⟪b_{q,k}, A φ⟫ = µ_{q,k} ⟪b_{q,k}, j φ⟫`
+**The eigen-relation** `⟪b_{q,k}, A φ⟫ = µ_{q,k} ⟪b_{q,k}, j φ⟫`
 for the product basis `b = prodBasis` and test functions `φ` (hypothesis `heig` of
 `iSup_finrank_eq_encard`).
 

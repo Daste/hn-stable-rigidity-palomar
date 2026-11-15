@@ -2,7 +2,7 @@
 T2, assembly: **every left translate of a dilate of the unit Pansu ball is volume-preserving
 stable** (`n ≥ 2`; CKL-RIG Theorem 1.1, (i) ⇒ (ii); CKL-JS Cor. 1.4).
 
-Proof (route R of `PLAN.md`):
+Proof:
 * `vp_derivs_of_HZeroEq` (R5) with the atlas `ballAtlas n`, the partition `ballPart`, the normal
   `unitN ρ = Nmod` and `H₀ ≡ 2n` (A0): `P'(0) = 0`, `P''(0) = Hess_{2n}(W, W)`, `δV[W] = 0`,
   `W = ∂_τΨ|₀`;

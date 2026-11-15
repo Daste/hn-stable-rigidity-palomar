@@ -1,6 +1,6 @@
 /-
 Statement surface of the kernel of the Jacobi operator of the unit Pansu sphere (last sentence of
-CKL-JS Theorem 1.3), target T7 of `PLAN.md`: the definitions, to be copied verbatim into
+CKL-JS Theorem 1.3): the definitions, to be copied verbatim into
 `Challenge.lean` (namespace `JacobiSpectrum`) together with the theorem `isJacobiField_iff`.
 
 `ker L` is described without operators: `φ ∈ ker L` iff `φ` is the `X`-limit of test functions that

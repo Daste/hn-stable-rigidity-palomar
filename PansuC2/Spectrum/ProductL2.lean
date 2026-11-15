@@ -1,5 +1,5 @@
 /-
-T6 step S3 of `PLAN.md`, part 1: **Hilbert bases of `L²` of a product measure** (measure theory
+**Hilbert bases of `L²` of a product measure** (measure theory
 only).
 
 For σ-finite `ν₁` on `α`, `ν₂` on `β`, a Hilbert basis `e` of `L²(ν₂)` indexed by a countable `Q`

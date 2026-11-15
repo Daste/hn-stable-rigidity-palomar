@@ -1,5 +1,5 @@
 /-
-T6 step S3 of `PLAN.md`, part 2: **the product eigenbasis of `X = L²(I × S^{2n−1}, dσ_H)`**.
+**The product eigenbasis of `X = L²(I × S^{2n−1}, dσ_H)`**.
 
 * `Xmeas n = radMeasure n ⊗ sphereMeasure n`, and `Xmeas_eq`: it equals
   `(JacobiSpectrum.μ n).withDensity (cos^{2n} u)`; `normSqX_eq`: `JacobiSpectrum.normSqX n φ`

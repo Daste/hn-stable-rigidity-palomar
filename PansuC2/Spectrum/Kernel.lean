@@ -1,5 +1,5 @@
 /-
-T7 of `PLAN.md`: **the kernel of the Jacobi operator of the unit Pansu sphere** (CKL-JS
+**The kernel of the Jacobi operator of the unit Pansu sphere** (CKL-JS
 Theorem 1.3, last sentence): the Jacobi fields (`JacobiSpectrum.IsJacobiField`) are exactly the
 normal speeds `c tan u + ⟨v, ζ⟩` of the infinitesimal Heisenberg translations.
 

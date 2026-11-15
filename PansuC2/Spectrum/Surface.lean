@@ -1,6 +1,6 @@
 /-
-Statement surface of the Jacobi spectrum of the unit Pansu sphere (CKL-JS Theorem 1.3), target T6 of
-`PLAN.md`: the definitions of the counting formulation, copied verbatim in `Challenge.lean`
+Statement surface of the Jacobi spectrum of the unit Pansu sphere (CKL-JS Theorem 1.3):
+the definitions of the counting formulation, copied verbatim in `Challenge.lean`
 (namespace `JacobiSpectrum`; `lake comparator` checks that they agree). Sanity checks:
 `PansuC2/Spectrum/SurfaceSanity.lean`, `PansuC2/Spectrum/MainSanity.lean`.
 

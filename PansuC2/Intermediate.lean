@@ -7,8 +7,7 @@ conclusion stated with the ordinary definitions of `PansuC2.Surface` (= `Challen
 The hypotheses are still those of the chart model: `S` given by an atlas of `C²` charts with a
 partition of unity (`HPerimeterData`) and a `C¹` unit normal, stability `VPStable` for the chart
 functionals `P_c`, `V_c`, and `0 < V_c(Id)`. Connecting them to `HasC2Boundary`,
-`horizontalPerimeter`, Lebesgue volume and `IsVolumePreservingStable` is target T1 of `PLAN.md`
-(option A of the T0 design).
+`horizontalPerimeter`, Lebesgue volume and `IsVolumePreservingStable` is done in `PansuC2/T1/`.
 -/
 module
 

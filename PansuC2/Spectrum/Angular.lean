@@ -1,5 +1,5 @@
 /-
-T6 step S2 of `PLAN.md`, part 3: **the real angular Hilbert basis of `L²(S^{2n−1})`**
+**The real angular Hilbert basis of `L²(S^{2n−1})`**
 (CKL-JS Proposition 4.2).
 
 From the complex pieces `C a b` of `AngularL2` (`b ≤ a`, `d = a + b`, `m = a − b`):

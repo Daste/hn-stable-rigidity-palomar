@@ -72,7 +72,7 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
 - [x] The preprints (`papers/`) and local notes are not tracked. (2026-10-29)
 - [ ] Fresh sweep of the tracked files for private references just before the final commit
       (the pre-commit hook checks only added lines).
-- [ ] `PLAN.md`: trim the outdated status sections, or drop the file from the submission.
+- [x] The working plan (outdated) is removed from the repository; the docstrings and the README no longer refer to it. (2026-11-15)
 
 ## 5. README and narrative
 
@@ -82,7 +82,7 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       adapted, the role of AI and of human review, fidelity gaps and scope limits. The README has
       most of it; the "How this formalization was made" paragraph is still to be agreed (models,
       names) and must say that the statements were reviewed by humans, if they were.
-- [ ] README "Status" date and the `PLAN.md` references are dated 2026-10-28; refresh at freeze.
+- [ ] README "Status" section is dated 2026-10-28; refresh at freeze.
 
 ## 6. Authorship
 

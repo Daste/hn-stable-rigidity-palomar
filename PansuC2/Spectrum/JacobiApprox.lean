@@ -1,5 +1,5 @@
 /-
-T6 step S4 of `PLAN.md`, part c: **approximation of the eigenbasis by test functions**
+**Approximation of the eigenbasis by test functions**
 (hypothesis `happrox` of `iSup_finrank_eq_encard`).
 
 For `δ_m = 1/(m+2)` and the cut-off `χ_δ(u) = h(cos u / δ)` (`h = 0` on `(−∞, 1]`, `= 1` on

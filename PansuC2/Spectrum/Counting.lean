@@ -1,5 +1,5 @@
 /-
-T6 step S0 of `PLAN.md`: **an abstract counting lemma** (Hilbert space, no geometry).
+**An abstract counting lemma** (Hilbert space, no geometry).
 
 Setting: `H` a real Hilbert space, `T` a real vector space (test functions), `j A : T →ₗ[ℝ] H`
 (the inclusion of test functions into `H` and the classical operator), `q φ = ⟪j φ, A φ⟫`,
@@ -210,7 +210,7 @@ theorem exists_negDef_finrank_eq [DecidableEq ι] (j A : T →ₗ[ℝ] H) (μ : 
   · rw [finrank_span_eq_card hli]
     simp
 
-/-- **Abstract counting lemma** (T6 step S0 of `PLAN.md`). Let `H` be a real inner product space,
+/-- **Abstract counting lemma**. Let `H` be a real inner product space,
 `T` a real vector space, `j A : T →ₗ[ℝ] H`, `b` a Hilbert basis of `H` and `μ : ι → ℝ` such that
 * (eig) `⟪b i, A φ⟫ = μ i ⟪b i, j φ⟫` for all `i` and all `φ ∈ T`;
 * (fin) `{i | μ i < s}` is finite for every `s`;
@@ -239,7 +239,7 @@ theorem iSup_finrank_eq_encard [DecidableEq ι] (j A : T →ₗ[ℝ] H) (b : Hil
     refine le_iSup_of_le F (le_iSup_of_le hF (le_iSup_of_le hneg ?_))
     rw [hrank]
 
-/-- Transfer lemma (T6 step S0 of `PLAN.md`): for a submodule `T₀` of a real vector space `E` and any
+/-- Transfer lemma: for a submodule `T₀` of a real vector space `E` and any
 `f : E → ℝ`, the supremum of `dim F` over finite-dimensional subspaces `F ⊆ E` contained in `T₀`
 with `f < 0` on `F ∖ {0}` equals the same supremum over finite-dimensional subspaces of `T₀`
 (map/comap along `T₀.subtype`). -/

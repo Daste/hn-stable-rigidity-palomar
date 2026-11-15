@@ -1,5 +1,5 @@
 /-
-T7 of `PLAN.md`: **the eigenfunctions of the eigenvalue `0`** (CKL-JS §6).
+**The eigenfunctions of the eigenvalue `0`** (CKL-JS §6).
 
 * the indices: `kerIdx : Option (Fin (2n)) → AngIndex n × ℕ`, `none ↦ ((0,0,0), 1)`,
   `some ℓ ↦ ((1,1,ℓ), 0)`; `prodEig_kerIdx` (`µ = 0` there) and `exists_kerIdx_of_prodEig_eq_zero`

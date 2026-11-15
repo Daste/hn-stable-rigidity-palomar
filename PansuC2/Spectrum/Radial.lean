@@ -1,5 +1,5 @@
 /-
-T6 step S1 of `PLAN.md`, part 2: **the radial basis** (CKL-JS §6 and Appendix B).
+**The radial basis** (CKL-JS §6 and Appendix B).
 
 On `I = (−π/2, π/2)` with `ρ_n = cos^{2n}u du` (`radMeasure`), for `ϱ ≥ 1/2` let
 `f_k(u) = c_k cos^{ϱ−n}u P_k(sin u)` (`radFun`), with `P_k`, `c_k` the Gegenbauer polynomials and

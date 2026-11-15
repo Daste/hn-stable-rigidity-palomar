@@ -1,5 +1,5 @@
 /-
-T6 step S5 of `PLAN.md`: **the Jacobi spectrum of the unit Pansu sphere** (CKL-JS Theorem 1.3,
+**The Jacobi spectrum of the unit Pansu sphere** (CKL-JS Theorem 1.3,
 index one and nullity `2n + 1`), on the counting formulation of `PansuC2.Spectrum.Surface`.
 
 * `countBelow_eq`: `countBelow n s = #{(d, m, k, ℓ) : IsIndex n, µ_{d,m,k} < s}` (`n ≥ 2`).

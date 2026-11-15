@@ -1,5 +1,5 @@
 /-
-T6 step S2 of `PLAN.md`, part 1: **formal polynomials in `(z, z̄)`** for the angular basis.
+**Formal polynomials in `(z, z̄)`** for the angular basis.
 
 With the unitary coordinates `z_j = ⟪b_j, ·⟫_ℂ` of `PansuC2.T2.CRPoly` (`zr`, `zc`), a formal
 polynomial `F ∈ ℂ[z_1, …, z_N, z̄_1, …, z̄_N]` (`MvPolynomial (Var V) ℂ`) is evaluated on `V` by

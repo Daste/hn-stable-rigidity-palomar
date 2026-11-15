@@ -1,5 +1,5 @@
 /-
-T7 of `PLAN.md`, concrete part: **the energy norm on test functions and the approximants**.
+**The energy norm on test functions and the approximants**.
 
 * `jacobiPair_eq_inner`: on test functions, `Q(ψ, χ) = ⟪j ψ, A χ⟫` (polarization of
   `jacobiForm_eq_inner`, symmetry `Qbil_comm`);

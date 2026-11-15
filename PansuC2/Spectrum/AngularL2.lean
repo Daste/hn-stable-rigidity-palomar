@@ -1,5 +1,5 @@
 /-
-T6 step S2 of `PLAN.md`, part 2: **the angular pieces in `L²(S^{2n−1}; ℂ)`**.
+**The angular pieces in `L²(S^{2n−1}; ℂ)`**.
 
 For `b ≤ a` let `G a b ⊆ L²(S)` (`Gsp`) be the restrictions of the polynomials of bidegrees `(a, b)`
 and `(b, a)` (`Hs V a b`: degree `d = a + b`, Hopf frequency `±m`, `m = a − b`), and

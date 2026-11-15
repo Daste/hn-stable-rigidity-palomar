@@ -1,5 +1,5 @@
 /-
-T6 step S4 of `PLAN.md`, part a: **the Jacobi operator on test functions and the form identity**.
+**The Jacobi operator on test functions and the form identity**.
 
 * `testSub n`: the test functions (`JacobiSpectrum.IsTest`) form a submodule; `Tst n` is the type.
 * `Lop n φ = −∂_u²φ + 2n tan u ∂_uφ + sec²u (−Δ_b φ − (2n−2) φ)`, the classical Jacobi expression
