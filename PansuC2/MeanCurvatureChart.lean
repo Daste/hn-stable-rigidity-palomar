@@ -457,8 +457,8 @@ lemma norm_hor_le (p : V × ℝ) (X : V) : ‖hor p X‖ ≤ (1 + ‖p‖) * ‖
     exact mul_le_mul_of_nonneg_right (norm_fst_le p) (norm_nonneg _)
   rw [hor, Prod.norm_def, max_le_iff]
   constructor
-  · nlinarith [norm_nonneg p, norm_nonneg X]
-  · rw [Real.norm_eq_abs, abs_neg]; nlinarith [norm_nonneg X]
+  · linear_combination mul_nonneg (norm_nonneg p) (norm_nonneg X)
+  · rw [Real.norm_eq_abs, abs_neg]; linarith [norm_nonneg X]
 
 omit [FiniteDimensional ℂ V] [FiniteDimensional ℝ E] in
 lemma norm_horD_le (u : V × ℝ) (X : V) : ‖horD u X‖ ≤ ‖u‖ * ‖X‖ := by
@@ -550,7 +550,7 @@ theorem exists_H0C_bound (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) 
               (mul_le_mul_of_nonneg_right (hBD y hy) (norm_nonneg _))) (norm_ghat_le b y)
               (norm_nonneg _) (by positivity)
         _ = BD * ‖v‖ := mul_one _
-    nlinarith [h1, h2]
+    linarith [h1, h2]
   -- bound of each determinant
   have hdet : ∀ k, |detCol (Function.update (colsD b ch.φ y) k (ofFrameC (ch.φ y) (N (ch.φ y))))
       (fderiv ℝ (aFun b ch) y (b k))| ≤ Ω * ((((1 + Bφ) * (2 * BG / g) + BD) * Bb) * B1 ^ 𝔪) := by
@@ -588,7 +588,7 @@ theorem exists_H0C_bound (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) 
         have hX : 0 ≤ (𝔪 : ℝ) * Ω * Bb * B1 ^ 𝔪 :=
           mul_nonneg (mul_nonneg (mul_nonneg (Nat.cast_nonneg _) hΩ0) hBb0) (pow_nonneg hB10 _)
         have hY : 0 ≤ (1 + Bφ) * (2 * BG) := by positivity
-        nlinarith [mul_nonneg hX hY, mul_nonneg hX hBD0, mul_nonneg (mul_nonneg hX hBD0) hgi,
+        linarith [mul_nonneg hX hY, mul_nonneg hX hBD0, mul_nonneg (mul_nonneg hX hBD0) hgi,
           mul_nonneg (mul_nonneg hX hY) hgi]
     _ = C * (1 + g⁻¹) * c0 := hC.symm
     _ ≤ C * (1 + g⁻¹) * |chartDet ch N b y| := by

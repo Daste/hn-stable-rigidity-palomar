@@ -38,7 +38,7 @@ lemma hasDerivAt_hfun_of_lt {s : ℝ} (h1 : -1 < s) (h2 : s < 1) : HasDerivAt hf
   have hs : 0 < Real.sqrt (1 - s ^ 2) := Real.sqrt_pos.mpr hpos
   simp only [id, kfun]
   field_simp
-  nlinarith [e]
+  linarith [e]
 
 lemma hfun_of_one_le {s : ℝ} (h : 1 ≤ s) : hfun s = Real.pi / 2 := by
   rw [hfun, Real.arcsin_of_one_le h, Real.sqrt_eq_zero'.mpr (by nlinarith)]; ring

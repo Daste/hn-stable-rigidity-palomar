@@ -43,7 +43,7 @@ lemma eJ_neg (a : ℝ) : eJ (-a) = (starRingEnd ℂ) (eJ a) := by
   apply Complex.ext <;> simp
 
 lemma eJ_mul_conj (a : ℝ) : eJ a * (starRingEnd ℂ) (eJ a) = 1 := by
-  apply Complex.ext <;> simp [Real.cos_sq_add_sin_sq] <;> nlinarith [Real.cos_sq_add_sin_sq a]
+  apply Complex.ext <;> simp [Real.cos_sq_add_sin_sq] <;> linarith [Real.cos_sq_add_sin_sq a]
 
 lemma norm_eJ (a : ℝ) : ‖eJ a‖ = 1 := by
   rw [Complex.norm_def, Complex.normSq_apply]

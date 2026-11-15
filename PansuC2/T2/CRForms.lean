@@ -151,7 +151,7 @@ theorem norm_proj_sq (A : V) {ζ : V} (hζ : ‖ζ‖ = 1) :
 
 lemma bessel_xi (A : V) {ζ : V} (hζ : ‖ζ‖ = 1) : ⟪A, ζ⟫ ^ 2 + ⟪A, I • ζ⟫ ^ 2 ≤ ‖A‖ ^ 2 := by
   have := norm_proj_sq A hζ
-  nlinarith [sq_nonneg ‖A - ⟪A, ζ⟫ • ζ - ⟪A, I • ζ⟫ • (I • ζ)‖]
+  linarith [sq_nonneg ‖A - ⟪A, ζ⟫ • ζ - ⟪A, I • ζ⟫ • (I • ζ)‖]
 
 lemma sum_sq_apply (κ : V →L[ℝ] ℝ) :
     ∑ c, κ (rb V c) ^ 2 = ‖(InnerProductSpace.toDual ℝ V).symm κ‖ ^ 2 := by

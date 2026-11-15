@@ -124,7 +124,7 @@ theorem ϱ_mul_ϱ_sub_one {n : ℕ} (hn : 1 ≤ n) {L : ℝ} (hL : 0 ≤ L) :
   have hpos : 0 ≤ 1 + 4 * (((n : ℝ) - 1) * ((n : ℝ) - 2) + L) := by linarith
   unfold JacobiSpectrum.ϱ
   have := Real.sq_sqrt hpos
-  nlinarith
+  linarith
 
 /-- The radial exponent of the angular sector of `q = (d, m, ℓ)`: `ϱ_q = ϱ(Λ_{d,m})`. -/
 def ϱq {n : ℕ} (q : AngIndex n) : ℝ := JacobiSpectrum.ϱ n (JacobiSpectrum.bigΛ n q.1.1 q.1.2.1)

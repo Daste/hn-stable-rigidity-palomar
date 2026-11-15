@@ -87,8 +87,8 @@ theorem hasC2Boundary_euclBall : StableRigidity.HasC2Boundary (euclBall n) := by
     have hpos : 0 < ‖q.1‖ ^ 2 + q.2 ^ 2 := by
       by_contra hle
       push Not at hle
-      have h1 : ‖q.1‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖q.1‖, sq_nonneg q.2]
-      have h2 : q.2 ^ 2 = 0 := by nlinarith [sq_nonneg ‖q.1‖, sq_nonneg q.2]
+      have h1 : ‖q.1‖ ^ 2 = 0 := by linarith [sq_nonneg ‖q.1‖, sq_nonneg q.2]
+      have h2 : q.2 ^ 2 = 0 := by linarith [sq_nonneg ‖q.1‖, sq_nonneg q.2]
       exact hq (Prod.ext (by simpa using h1) (by simpa using h2))
     linarith
   · ext q

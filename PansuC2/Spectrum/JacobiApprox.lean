@@ -229,7 +229,7 @@ theorem ϱq_ge (hn : 2 ≤ n) (q : AngIndex n) : (n : ℝ) - 1 ≤ ϱq q := by
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
   by_contra hlt
   rw [not_le] at hlt
-  nlinarith [mul_pos (sub_pos.2 hlt) (show (0 : ℝ) < n + ϱq q - 2 by linarith)]
+  linarith [mul_pos (sub_pos.2 hlt) (show (0 : ℝ) < n + ϱq q - 2 by linarith)]
 
 theorem one_le_ϱq (hn : 2 ≤ n) (q : AngIndex n) : 1 ≤ ϱq q := by
   have := ϱq_ge hn q
@@ -352,7 +352,7 @@ theorem radFun_bounds {ϱ : ℝ} (hϱ : 1 ≤ ϱ) (k : ℕ) : ∃ K, 0 ≤ K ∧
       _ ≤ K * cos u := by
           simp only [K]
           have : 0 ≤ |c₀| * |Pm| * cos u := by positivity
-          nlinarith
+          linarith
 
 
 /-! ### The approximating test functions -/

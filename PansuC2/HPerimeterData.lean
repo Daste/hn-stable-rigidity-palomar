@@ -263,7 +263,7 @@ lemma integral_sq_le {g : ι → E → ℝ} (h1 : σ.Integrable N fun _ _ => 1) 
   rw [e2] at this
   have := (div_nonneg_iff.mp this)
   rcases this with ⟨h, _⟩ | ⟨_, h⟩
-  · nlinarith
+  · linarith
   · exact absurd h (not_le.mpr hP)
 
 /-! ### The integrated quantities of -/

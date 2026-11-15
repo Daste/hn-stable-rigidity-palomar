@@ -110,7 +110,7 @@ lemma exists_transversal {ℓ : StableRigidity.Heis n →L[ℝ] ℝ} (hℓ : ℓ
     rw [map_add, map_smul, smul_eq_mul]
     have h1 : ε * |ℓ e| < ℓ w := by
       have : ε * (2 * (|ℓ e| + 1)) = ℓ w := div_mul_cancel₀ _ (by positivity)
-      nlinarith [abs_nonneg (ℓ e)]
+      linarith [abs_nonneg (ℓ e)]
     have h2 : -(ε * |ℓ e|) ≤ ε * ℓ e := by
       have := neg_abs_le (ℓ e)
       nlinarith

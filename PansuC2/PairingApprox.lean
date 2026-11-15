@@ -120,7 +120,7 @@ lemma abs_speed_le {y : E} (W : V × ℝ → V × ℝ) :
     have := mul_nonneg (abs_nonneg (speedB ch N y)) (ContinuousLinearMap.opNorm_nonneg (fderiv ℝ ch.φ y))
     linarith
   calc _ ≤ |inner ℝ (speedA ch N y) (W (ch.φ y)).1| + |speedB ch N y * (W (ch.φ y)).2| := abs_add_le _ _
-    _ ≤ (‖speedA ch N y‖ + |speedB ch N y|) * ‖W (ch.φ y)‖ := by nlinarith
+    _ ≤ (‖speedA ch N y‖ + |speedB ch N y|) * ‖W (ch.φ y)‖ := by linarith
     _ ≤ speedCoef ch N y * jetNorm W (ch.φ y) :=
         mul_le_mul hc hj (norm_nonneg _) (speedCoef_nonneg y)
 
@@ -194,18 +194,18 @@ lemma norm_fderiv_speed_le (hN : ChartNormal ch N) {y : E} (hy : y ∈ ch.U)
   have hb := abs_nonneg (speedB ch N y)
   have k1 : ‖speedA ch N y‖ * (nW * nφ * ‖v‖) ≤ ‖speedA ch N y‖ * nφ * jetNorm W (ch.φ y) * ‖v‖ := by
     have := mul_le_mul_of_nonneg_left hj' (mul_nonneg (mul_nonneg ha hnφ) hnv)
-    nlinarith
+    linarith
   have k2 : nA * ‖v‖ * ‖Wy‖ ≤ nA * jetNorm W (ch.φ y) * ‖v‖ := by
     have := mul_le_mul_of_nonneg_left hj (mul_nonneg hnA hnv)
-    nlinarith
+    linarith
   have k3 : |speedB ch N y| * (nW * nφ * ‖v‖) ≤ |speedB ch N y| * nφ * jetNorm W (ch.φ y) * ‖v‖ := by
     have := mul_le_mul_of_nonneg_left hj' (mul_nonneg (mul_nonneg hb hnφ) hnv)
-    nlinarith
+    linarith
   have k4 : ‖Wy‖ * (nB * ‖v‖) ≤ nB * jetNorm W (ch.φ y) * ‖v‖ := by
     have := mul_le_mul_of_nonneg_left hj (mul_nonneg hnB hnv)
-    nlinarith
+    linarith
   have k5 : 0 ≤ (‖speedA ch N y‖ + |speedB ch N y|) * jetNorm W (ch.φ y) * ‖v‖ := by positivity
-  nlinarith
+  linarith
 
 end SpeedL
 
@@ -301,7 +301,7 @@ lemma jetNorm_fun_smul_le {ζ : V × ℝ → ℝ} {F : V × ℝ → V × ℝ} {p
     · rw [ContinuousLinearMap.norm_smulRight_apply]
       exact mul_le_mul_of_nonneg_right hM (norm_nonneg _)
   have h3 := ContinuousLinearMap.opNorm_nonneg (fderiv ℝ F p)
-  nlinarith [norm_nonneg (F p)]
+  linear_combination h1 + h2 + mul_nonneg hM0 h3
 
 /-- A smooth `[0,1]`-valued function equal to `1` near the closed `t` and `0` near the disjoint
 closed `s`. -/
@@ -656,7 +656,7 @@ theorem localPairing (hn : 2 ≤ Module.finrank ℂ V)
       _ = (a₁ + A) * A * ε := by simp only [e]; ring
   have he2 : e * a₂ = A * a₂ * ε := by simp only [e]; ring
   rw [he2]
-  nlinarith [mul_le_mul_of_nonneg_left hε2 hCH0, mul_le_mul_of_nonneg_left hε2 hCJ0]
+  linarith [mul_le_mul_of_nonneg_left hε2 hCH0, mul_le_mul_of_nonneg_left hε2 hCJ0]
 
 end HPerimeterData
 

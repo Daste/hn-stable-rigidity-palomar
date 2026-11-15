@@ -87,7 +87,7 @@ lemma norm_fderiv_tiltC_le (hN : ChartNormal ch N) {y : E} (hy : y ∈ ch.U)
       (mul_le_mul_of_nonneg_left (norm_fst_le _) (norm_nonneg _))
   have ha1 : a ≤ 1 := by nlinarith [sq_nonneg t]
   have ht1 : |t| ≤ 1 := by
-    have : t ^ 2 ≤ 1 := by nlinarith [sq_nonneg a]
+    have : t ^ 2 ≤ 1 := by linarith [sq_nonneg a]
     rw [← sq_le_one_iff_abs_le_one]; exact this
   have hkey : |(D v).2| ≤ 2 * a * ‖D v‖ := by
     have e : |(D v).2| = |(D v).2| * (t ^ 2 + a ^ 2) := by rw [add_comm, hu]; ring
@@ -166,8 +166,8 @@ lemma exists_form_bound (hN : ChartNormal ch N) {K : Set E} (hK : IsCompact K)
   have hn2 : 0 ≤ zForm b ch N y := Finset.sum_nonneg fun _ _ => sq_nonneg _
   have hm : (0 : ℝ) ≤ 𝔪 := Nat.cast_nonneg _
   constructor
-  · rw [abs_of_nonneg hn1]; nlinarith [sq_nonneg (Bz * BL)]
-  · rw [abs_of_nonneg hn2]; nlinarith [sq_nonneg (2 * BN * BL + 2)]
+  · rw [abs_of_nonneg hn1]; linarith [sq_nonneg (Bz * BL)]
+  · rw [abs_of_nonneg hn2]; linarith [sq_nonneg (2 * BN * BL + 2)]
 
 end Densities
 

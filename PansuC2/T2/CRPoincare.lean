@@ -174,7 +174,7 @@ theorem bound_proj (hn : 2 ≤ Module.finrank ℂ V) (D : ℕ) {ψ : V → ℂ} 
     calc c ^ 2 * energy μ f ≤ c ^ 2 * (‖P (sres μ ψ)‖ ^ 2 / c) :=
           mul_le_mul_of_nonneg_left hE (sq_nonneg c)
       _ = c * ‖P (sres μ ψ)‖ ^ 2 := by field_simp
-  nlinarith
+  linarith
 
 /-! ### Density of polynomials (Stone–Weierstrass) -/
 
@@ -232,7 +232,7 @@ theorem exists_proj_close {ψ : V → ℂ} (hψ : Continuous ψ) {ε : ℝ} (hε
     _ ≤ C * (ε / (C + 1)) := mul_le_mul_of_nonneg_left h3.le (by simp only [C]; positivity)
     _ < ε := by
       rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
-      nlinarith [norm_nonneg (ContinuousMap.toLp (E := ℂ) 2 μ.toSphere ℂ :
+      linarith [norm_nonneg (ContinuousMap.toLp (E := ℂ) 2 μ.toSphere ℂ :
         C(sphere (0 : V) 1, ℂ) →L[ℂ] L2S μ)]
 
 /-! ### The CR Poincaré inequality -/

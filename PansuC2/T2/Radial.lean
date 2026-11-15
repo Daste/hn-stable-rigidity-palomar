@@ -261,7 +261,7 @@ lemma integral_partner_sq_le (j : ℕ) {F : ℝ → ℝ} (hF : Continuous F)
       have hnn : 0 ≤ cos u ^ j * (cos u * (-F u + ((j : ℝ) + 2) * (sin u / cos u) * G u) +
           sin u * G u) ^ 2 := mul_nonneg (pow_nonneg (cos_pos_of_mem_Ioo hu).le _) (sq_nonneg _)
       simp only [G] at this hnn ⊢
-      nlinarith)
+      linarith)
   have hbl : bdry j F (-(π / 2)) = 0 := by simp [bdry, cos_neg, cos_pi_div_two]
   have hbr : bdry j F (π / 2) = 0 := by simp [bdry, cos_pi_div_two]
   simp only [hbl, hbr, mul_zero, sub_zero, sub_self] at key

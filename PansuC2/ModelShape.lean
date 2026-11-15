@@ -140,7 +140,7 @@ theorem shape_model (hζ : ‖ζ‖ = 1) (hw : inner ℂ ζ w = 0) {u : ℝ} (hu
   simp only [Dnu, Zm, nuH, smul_add, smul_sub, smul_neg, smul_smul]
   rw [Real.tan_eq_sin_div_cos]
   match_scalars <;> apply Complex.ext <;> trig_simp <;> field_simp <;> ring_nf <;>
-    nlinarith [Real.sin_sq_add_cos_sq u]
+    linarith [Real.sin_sq_add_cos_sq u]
 
 /-- CKL-RIG Proposition 2.1: the horizontal shape operator (symmetric part of `X ↦ ∇^𝒟_X ν_H` on
 `𝒟 ∩ T𝒮`) is `Id + Z ⊗ Z`:

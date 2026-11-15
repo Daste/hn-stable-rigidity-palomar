@@ -113,6 +113,6 @@ theorem hasDerivAt_gprof {r : ℝ} (h0 : -1 < r) (h1 : r < 1) :
   have e : Real.sqrt (1 - r ^ 2) ^ 2 = 1 - r ^ 2 := Real.sq_sqrt hpos.le
   simp only [id]
   field_simp
-  nlinarith [e]
+  linarith [e]
 
 end PansuC2

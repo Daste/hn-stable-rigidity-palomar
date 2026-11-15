@@ -120,7 +120,7 @@ theorem jacobiForm_eq_zero_of_eqOn {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ
           RCLike.real_smul_eq_coe_smul (K := ℂ) (Real.sin t), inner_smul_left, inner_smul_right, hζe,
           norm_smul, norm_smul, hζ1, he1]
         simp only [mul_zero, map_zero, mul_one, add_zero, RCLike.norm_ofReal, sq_abs]
-        nlinarith [Real.cos_sq_add_sin_sq t]
+        linarith [Real.cos_sq_add_sin_sq t]
       have := norm_nonneg (c t)
       nlinarith
     have hc' : HasDerivAt c e 0 := by

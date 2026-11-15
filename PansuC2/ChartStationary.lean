@@ -68,7 +68,7 @@ lemma eq_zero_of_abs_le_mul {x K : ℝ} (h : ∀ ε : ℝ, 0 < ε → ε ≤ 1 �
   have hx' : 0 < |x| := abs_pos.mpr hx
   have hK : 0 < K := by
     have := h 1 one_pos le_rfl
-    nlinarith
+    linarith
   set ε := min 1 (|x| / (2 * K))
   have hε : 0 < ε := lt_min one_pos (by positivity)
   have h1 := h ε hε (min_le_left _ _)
@@ -84,7 +84,7 @@ lemma nonneg_of_forall_ge {x K : ℝ} (h : ∀ ε : ℝ, 0 < ε → ε ≤ 1 →
   push Not at hx
   have hK : 0 < K := by
     have := h 1 one_pos le_rfl
-    nlinarith
+    linarith
   set ε := min 1 (-x / (2 * K))
   have hε : 0 < ε := lt_min one_pos (div_pos (by linarith) (by positivity))
   have h1 := h ε hε (min_le_left _ _)

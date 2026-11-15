@@ -187,7 +187,7 @@ lemma abs_dFp_le (a : ℝ) : |dFp a| ≤ Real.pi / 2 + 1 := by
   have hpos : (0 : ℝ) < 1 + a ^ 2 := by positivity
   have h2 : |a / (1 + a ^ 2)| ≤ 1 := by
     rw [abs_div, abs_of_pos hpos, div_le_one hpos]
-    nlinarith [abs_nonneg a, sq_abs a, sq_nonneg (|a| - 1)]
+    linarith [abs_nonneg a, sq_abs a, sq_nonneg (|a| - 1)]
   exact (abs_add_le _ _).trans (add_le_add h1 h2)
 
 /-- **`|Y_ω + u∇u| ≤ C/|N_H|`** on compact parts of a chart (CKL-RIG Lemma 3.5), if `H₀ ≡ 2n` on

@@ -110,7 +110,7 @@ lemma weak_closed_core {F a P Q : E → ℝ} {F' : E → E →L[ℝ] ℝ} {P' Q'
             gcongr
             · exact hs.2
             · exact ht.2
-          _ ≤ h * M := by rw [hM]; nlinarith [hh0]
+          _ ≤ h * M := by rw [hM]; linarith [hh0]
       have hd : dist (y0 + s • v + t • w) y0 < δ := by
         rw [dist_eq_norm]; linarith
       obtain ⟨⟨hFd, hFv, hFw⟩, hPb, hQb⟩ := hball hd
@@ -164,7 +164,7 @@ lemma weak_closed_core {F a P Q : E → ℝ} {F' : E → E →L[ℝ] ℝ} {P' Q'
         simp only [X]; ring
       rw [← abs_of_pos (pow_pos hh0 2), ← abs_mul, ← abs_neg, hid, abs_of_pos (pow_pos hh0 2)]
       rw [abs_le] at e1 e2 e3 e4 ⊢
-      constructor <;> nlinarith [e1.1, e1.2, e2.1, e2.2, e3.1, e3.2, e4.1, e4.2]
+      constructor <;> linarith [e1.1, e1.2, e2.1, e2.2, e3.1, e3.2, e4.1, e4.2]
     exact le_of_mul_le_mul_right hX (pow_pos hh0 2)
   by_contra hX0
   have hXpos : 0 < |X| := abs_pos.mpr hX0

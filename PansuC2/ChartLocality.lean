@@ -220,7 +220,7 @@ lemma chart_forms_bound (hn : 2 ≤ Module.finrank ℂ V) (hN : IsUnitNormal S c
       have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left
         (mul_le_mul h2 h1 (norm_nonneg _) (by positivity)) (by norm_num : (0 : ℝ) ≤ 2))
         (inv_nonneg.mpr (norm_nonneg (gdens0 (c i) b y)))
-      nlinarith
+      linarith
     · rw [integral_add (hconst.const_mul _) (hinv.const_mul _), integral_const_mul,
         integral_const_mul, e1]
       have : Cχ * (Cg * (a * a') * μK + 2 * (Cg * a) * (Cg * a') * IK) =
@@ -230,17 +230,17 @@ lemma chart_forms_bound (hn : 2 ≤ Module.finrank ℂ V) (hN : IsUnitNormal S c
       (fun y hy => by rw [mul_one]; exact (hb y hy).2.2.2.2) hKm).trans ?_
     rw [integral_const_mul, e1]
     have : 0 ≤ Cχ * (2 * Cg ^ 2 * IK) * (a * a') := by positivity
-    nlinarith
+    linarith
   · refine (abs_setIntegral_weight_mul_le hKU hUm hχ hw0 (hconst.const_mul (Cg * a'))
       (fun y hy => by rw [mul_one]; exact (abs_pdot_le b W y).trans (hb y hy).1) hKm).trans ?_
     rw [integral_const_mul, e1]
     have : 0 ≤ Cχ * (2 * Cg ^ 2 * IK) * a' := by positivity
-    nlinarith
+    linarith
   · refine (abs_setIntegral_weight_mul_le hKU hUm hχε hwε0 (hconst.const_mul (Cg * a'))
       (fun y hy => by rw [mul_one]; exact (hb y hy).2.2.2.1) hKm).trans ?_
     rw [integral_const_mul, e1]
     have : 0 ≤ Cχ * (2 * Cg ^ 2 * IK) * a' := by positivity
-    nlinarith
+    linarith
 
 /-- **the forms δ𝓕_h, Hess_h on C¹ fields (bounds, locality)** (bounds): there is `C` with `|Hess_P(U,W)|, |Hess_V(U,W)| ≤ C|U|_{C¹}|W|_{C¹}` and
 `|δP₀[W]|, |δV[W]| ≤ C|W|_{C¹}` for all `C¹` fields (`|·|_{C¹}` on `Σ`; `n ≥ 2`). -/

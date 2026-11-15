@@ -459,8 +459,8 @@ lemma frameNorm_pos {M : (StableRigidity.Heis n)} (hM : M ≠ 0) : 0 < frameNorm
   apply Real.sqrt_pos.mpr
   by_contra hle
   push Not at hle
-  have h1 : ‖M.1‖ ^ 2 = 0 := by nlinarith [sq_nonneg ‖M.1‖, sq_nonneg M.2]
-  have h2 : M.2 ^ 2 = 0 := by nlinarith [sq_nonneg ‖M.1‖, sq_nonneg M.2]
+  have h1 : ‖M.1‖ ^ 2 = 0 := by linarith [sq_nonneg ‖M.1‖, sq_nonneg M.2]
+  have h2 : M.2 ^ 2 = 0 := by linarith [sq_nonneg ‖M.1‖, sq_nonneg M.2]
   apply hM
   refine Prod.ext ?_ ?_
   · simpa using h1

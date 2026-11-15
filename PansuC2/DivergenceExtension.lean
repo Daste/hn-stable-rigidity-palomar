@@ -103,7 +103,7 @@ lemma cut_error_bound' (hn : 2 ≤ Module.finrank ℂ V) (hN : ChartNormal ch N)
           have h1 := hBc z hzK
           calc ‖chartDet ch N b z‖ * ‖(N (ch.φ z)).1‖ ≤ Bc * (2 * τ) :=
                 mul_le_mul h1 hle (norm_nonneg _) hBc0
-            _ < r := by simp only [r, Bc']; nlinarith
+            _ < r := by simp only [r, Bc']; linarith
         rw [Set.indicator_of_mem hzB, norm_mul, Real.norm_eq_abs]
         calc |w z| * ‖fderiv ℝ (fun z => cutoff N τ (ch.φ z)) z (A z)‖
             ≤ Bw * (L / τ * BN * BA) := by

@@ -151,7 +151,7 @@ lemma wsq_sub_le {u v : Tst n} (hn : 2 ≤ n) (x₀ : X n) (ru rv : ℝ)
   set B := ⟪prodBasis hn i, jT n v⟫_ℝ - ⟪prodBasis hn i, x₀⟫_ℝ
   have e : ⟪prodBasis hn i, jT n u⟫_ℝ - ⟪prodBasis hn i, jT n v⟫_ℝ = A - B := by simp only [A, B]; ring
   rw [e]
-  have : (A - B) ^ 2 ≤ 2 * A ^ 2 + 2 * B ^ 2 := by nlinarith [sq_nonneg (A + B)]
+  have : (A - B) ^ 2 ≤ 2 * A ^ 2 + 2 * B ^ 2 := by linarith [sq_nonneg (A + B)]
   nlinarith
 
 /-! ### The theorem -/
@@ -224,7 +224,7 @@ theorem isJacobiField_iff (hn : 2 ≤ n) (φ : ℝ × JacobiSpectrum.V n → ℝ
         rw [map_sub, inner_sub_right]
         set A := ⟪b i, jT n (Ψ k)⟫_ℝ
         set B := ⟪b i, jT n (Ψ N)⟫_ℝ
-        have : A ^ 2 ≤ 2 * (A - B) ^ 2 + 2 * B ^ 2 := by nlinarith [sq_nonneg (A - 2 * B)]
+        have : A ^ 2 ≤ 2 * (A - B) ^ 2 + 2 * B ^ 2 := by linarith [sq_nonneg (A - 2 * B)]
         nlinarith
       linarith
     -- the coefficients outside the kernel vanish

@@ -50,7 +50,7 @@ def dilNormal (r : ℝ) (M : V × ℝ) : V × ℝ :=
 lemma dilQ_pos {r : ℝ} (hr : r ≠ 0) {M : V × ℝ} (hM : ‖M.1‖ ^ 2 + M.2 ^ 2 = 1) : 0 < dilQ r M := by
   unfold dilQ
   by_cases h : M.1 = 0
-  · rw [h, norm_zero] at hM ⊢; nlinarith
+  · rw [h, norm_zero] at hM ⊢; linarith
   · have : 0 < ‖M.1‖ := norm_pos_iff.mpr h
     positivity
 

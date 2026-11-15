@@ -490,7 +490,7 @@ theorem hasDerivAt_chart_Pc_deriv (hn : 2 ≤ Module.finrank ℂ V)
       by_cases hyA : y ∈ A t
       · rw [indicator_of_mem hyA, Real.norm_eq_abs]
         have h1 := abs_pdensDeriv_sub_le b (hMy y hy.1) (hM₂y y hy.1) (abs_le.mpr ht)
-          (by have := hyA.2; simp only [mem_ofPred_eq] at this; nlinarith [abs_nonneg t]) hy.2
+          (by have := hyA.2; simp only [mem_ofPred_eq] at this; linarith [abs_nonneg t]) hy.2
         have ht0' : 0 < |t| := abs_pos.mpr ht0
         simp only [q]
         rw [← mul_sub, abs_mul, abs_mul, abs_inv]

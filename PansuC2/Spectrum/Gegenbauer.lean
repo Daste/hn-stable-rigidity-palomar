@@ -401,7 +401,7 @@ theorem span_gegVec_dense {ϱ : ℝ} (hϱ : 1 / 2 ≤ ϱ) :
     exact (hp x (Ioo_subset_Icc_self h4)).le
   have h3 : M * (ε / 3 / (M + 1)) ≤ ε / 3 := by
     rw [mul_div_assoc', div_le_iff₀ (by positivity)]
-    nlinarith
+    linarith
   calc dist f (polyL hϱ p) ≤ dist f G + dist G (polyL hϱ p) := dist_triangle _ _ _
     _ < ε := by linarith
 

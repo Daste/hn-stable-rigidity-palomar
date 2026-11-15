@@ -105,7 +105,7 @@ lemma cos_pow_le (n : ℕ) (hn : 1 ≤ n) (u : ℝ) : cos u ^ (2 * n) ≤ cos u 
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 1 := ⟨n - 1, by omega⟩
   rw [show 2 * (k + 1) = 2 * k + 2 by ring, show 2 * k + 2 - 2 = 2 * k by omega, pow_add]
   have h0 : 0 ≤ cos u ^ (2 * k) := by rw [pow_mul]; positivity
-  have h1 : cos u ^ 2 ≤ 1 := by nlinarith [cos_sq_add_sin_sq u, sq_nonneg (sin u)]
+  have h1 : cos u ^ 2 ≤ 1 := by linarith [cos_sq_add_sin_sq u, sq_nonneg (sin u)]
   nlinarith
 
 lemma cos_pow_even_nonneg (k : ℕ) (u : ℝ) : 0 ≤ cos u ^ (2 * k) := by
@@ -396,8 +396,8 @@ theorem tendsto_H_comb (hn : 2 ≤ n) (e : κ → AngIndex n × ℕ) (a : κ →
     have h0 : 0 ≤ cos p.1 ^ (2 * n - 2) := by rw [hpow]; positivity
     have : (h1 (δs m) p.1 * B p - h1 (δs l) p.1 * B p) ^ 2 ≤
         2 * ((h1 (δs m) p.1 - 1) * B p) ^ 2 + 2 * ((h1 (δs l) p.1 - 1) * B p) ^ 2 := by
-      nlinarith [sq_nonneg ((h1 (δs m) p.1 - 1) * B p + (h1 (δs l) p.1 - 1) * B p)]
-    nlinarith [mul_le_mul_of_nonneg_left this h0]
+      linarith [sq_nonneg ((h1 (δs m) p.1 - 1) * B p + (h1 (δs l) p.1 - 1) * B p)]
+    linarith [mul_le_mul_of_nonneg_left this h0]
   intro ε hε
   obtain ⟨N, hN⟩ := (Metric.tendsto_atTop.1 hGlim) (ε / 4) (by positivity)
   refine ⟨N, fun m hm l hl => ?_⟩

@@ -94,11 +94,11 @@ lemma norm_projH_le (M : V × ℝ) (x : V) : ‖(projH M x : V)‖ ≤ 2 * ‖x�
 
 lemma norm_hor_le' (p : V × ℝ) (X : V) : ‖hor p X‖ ≤ (1 + ‖p.1‖) * ‖X‖ := by
   rw [hor, Prod.norm_def]
-  refine max_le (by nlinarith [norm_nonneg p.1, norm_nonneg X]) ?_
+  refine max_le (by linear_combination mul_nonneg (norm_nonneg p.1) (norm_nonneg X)) ?_
   rw [Real.norm_eq_abs, abs_neg]
   have := abs_rip_le (I • p.1) X
   rw [norm_smul, norm_I, one_mul] at this
-  nlinarith [norm_nonneg p.1, norm_nonneg X]
+  linarith [norm_nonneg p.1, norm_nonneg X]
 
 namespace HPerimeterData
 
@@ -231,7 +231,7 @@ theorem hessF_vertical_part (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finran
     have hu := hN.unit p hp
     have hNp := hNbS p hp
     have hT1 : |(N p).2| ≤ 1 := by
-      rw [abs_le]; constructor <;> nlinarith [norm_nonneg (N p).1, sq_nonneg (N p).2]
+      exact (sq_le_one_iff_abs_le_one _).mp (by linarith [sq_nonneg ‖(N p).1‖])
     have hsq : Real.sqrt (1 - (N p).2 ^ 2) = ‖(N p).1‖ := by
       rw [show 1 - (N p).2 ^ 2 = ‖(N p).1‖ ^ 2 by linarith, Real.sqrt_sq (norm_nonneg _)]
     -- the derivative of `a`
@@ -276,7 +276,7 @@ theorem hessF_vertical_part (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finran
         simp only [Y, alphaGradField]
         rw [norm_smul, Real.norm_eq_abs, abs_of_nonneg (sq_nonneg _), hα]
         exact mul_le_mul_of_nonneg_left ((norm_projH_le _ _).trans (by linarith)) (by positivity)
-      have hT2 : (N p).2 ^ 2 ≤ 1 := by nlinarith [norm_nonneg (N p).1]
+      have hT2 : (N p).2 ^ 2 ≤ 1 := by linarith [sq_nonneg ‖(N p).1‖]
       calc ‖Y p‖ * ‖(N p).1‖ ≤ (N p).2 ^ 2 / ‖(N p).1‖ ^ 2 *
             (2 * (m * (Cg * ‖(N p).1‖ * max BN 0 * (1 + max R 0)))) * ‖(N p).1‖ :=
             mul_le_mul_of_nonneg_right hY (norm_nonneg _)

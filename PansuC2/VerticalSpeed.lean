@@ -50,7 +50,7 @@ lemma hasDerivAt_gV_of_lt {s : ℝ} (h0 : 0 < s) (h1 : s < 1) : HasDerivAt gV (d
   have hsq2 : Real.sqrt (1 - s ^ 2) ^ 2 = 1 - s ^ 2 := Real.sq_sqrt hpos.le
   simp only [dgV, id]
   field_simp
-  nlinarith [hsq2]
+  linarith [hsq2]
 
 lemma gV_of_one_le {s : ℝ} (h : 1 ≤ s) : gV s = Real.pi / 2 := by
   have : 1 - s ^ 2 ≤ 0 := by nlinarith
@@ -181,7 +181,7 @@ theorem exists_deriv_gVc_bound :
     have hsq : (1 / 2 : ℝ) ≤ Real.sqrt (1 - s ^ 2) := by
       rw [Real.le_sqrt (by norm_num) (by nlinarith [sq_abs s, abs_nonneg s])]
       have := sq_abs s ▸ pow_le_pow_left₀ (abs_nonneg s) h 2
-      nlinarith
+      linarith
     calc |dgVc s| ≤ max M 0 := hb
       _ = (2 * max M 0) * (1 / 2) := by ring
       _ ≤ max 3 (2 * max M 0) * Real.sqrt (1 - s ^ 2) :=

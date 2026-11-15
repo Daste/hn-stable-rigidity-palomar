@@ -142,7 +142,7 @@ theorem exists_negDef_finrank_eq [DecidableEq ι] (j A : T →ₗ[ℝ] H) (μ : 
       have hr := hdiag i k
       have hab : |a i * a k| ≤ (a i ^ 2 + a k ^ 2) / 2 := by
         rw [abs_mul]
-        nlinarith [sq_nonneg (|a i| - |a k|), sq_abs (a i), sq_abs (a k)]
+        linarith [sq_nonneg (|a i| - |a k|), sq_abs (a i), sq_abs (a k)]
       have hprod : -(C * ε * ((a i ^ 2 + a k ^ 2) / 2)) ≤ a i * a k * r := by
         have h1 : |a i * a k * r| ≤ (a i ^ 2 + a k ^ 2) / 2 * (C * ε) := by
           rw [abs_mul]
@@ -175,10 +175,10 @@ theorem exists_negDef_finrank_eq [DecidableEq ι] (j A : T →ₗ[ℝ] H) (μ : 
     have hCε : C * ε * N ≤ δ / 2 := by
       have e : C * ε = δ / (2 * (N + 1)) := by simp only [ε]; field_simp
       rw [e, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by positivity)]
-      nlinarith
+      linarith
     have hpos : 0 ≤ ∑ i, a i ^ 2 := Finset.sum_nonneg fun i _ => sq_nonneg (a i)
     rw [← Finset.mul_sum]
-    nlinarith [mul_le_mul_of_nonneg_right hCε hpos]
+    linarith [mul_le_mul_of_nonneg_right hCε hpos]
   -- the span of the approximants
   have hli : LinearIndependent ℝ v := by
     rw [Fintype.linearIndependent_iff]

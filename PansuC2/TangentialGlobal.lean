@@ -303,7 +303,7 @@ theorem hessF_tangent (hn : 2 ≤ Module.finrank ℂ V) (h : Module.finrank ℝ 
   have hb := hC U (g - W) hU hgW a δ ha0 hδ.le ha hgε
   calc |σ.hessF b N hh U (g - W)| ≤ C * (a * δ) := hb
     _ = (C * a) * δ := by ring
-    _ ≤ (C * a + 1) * δ := by nlinarith
+    _ ≤ (C * a + 1) * δ := by linarith
     _ = ε := by simp only [δ]; field_simp
 
 /-- **tangential invariance of Hess_h, consequence**: `Hess_h(W₁, W₂)` depends only on the normal components

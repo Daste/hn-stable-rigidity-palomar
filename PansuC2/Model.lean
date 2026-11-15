@@ -220,7 +220,7 @@ lemma hasDerivAt_chart_coeff (u : ℝ) :
   have := h1.ofReal_comp.add (h2.ofReal_comp.mul_const I)
   refine HasDerivAt.congr_deriv this ?_
   apply Complex.ext <;> trig_simp <;> ring_nf <;>
-    nlinarith [Real.sin_sq_add_cos_sq u]
+    linarith [Real.sin_sq_add_cos_sq u]
 
 /-- CKL-RIG Proposition 2.1: meridians are horizontal (`Θ(∂_u ι) = 0`). -/
 lemma Θ_dιu {ζ : V} (hζ : ‖ζ‖ = 1) (u : ℝ) : Θ (ι u ζ) (dιu u ζ) = 0 := by

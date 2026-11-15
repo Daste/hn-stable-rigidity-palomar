@@ -149,7 +149,7 @@ theorem mu_mul_inner_eq_zero {c : ℝ} (hc : 1 ≤ c) (hw : ∀ i, 1 ≤ μ i + 
         have e1 : (t * a ^ 2 + e ^ 2 / t) / 2 = (t ^ 2 * a ^ 2 + e ^ 2) / (2 * t) := by
           field_simp
         rw [e1, le_div_iff₀ (by positivity)]
-        nlinarith
+        linarith
       rw [abs_mul, abs_mul]
       calc |μ i| * |a| * |e| ≤ c * (μ i + c) * (|a| * |e|) := by
             rw [mul_assoc]; exact mul_le_mul_of_nonneg_right (habs i) (by positivity)

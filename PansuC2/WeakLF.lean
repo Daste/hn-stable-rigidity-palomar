@@ -117,7 +117,7 @@ lemma norm_mul_fderiv_nuC_le (hN : ChartNormal ch N) {y : E} (hy : y ∈ ch.U)
     have h1 : ‖(N (ch.φ y)).1‖ * ‖w‖ ^ 2 ≤ ‖a‖ * ‖w‖ := by
       rw [← hrip]; exact (le_abs_self _).trans hcs
     have h2 : ‖(N (ch.φ y)).1‖ * ‖w‖ ≤ ‖a‖ :=
-      le_of_mul_le_mul_right (by nlinarith [h1] :
+      le_of_mul_le_mul_right (by linarith [h1] :
         ‖(N (ch.φ y)).1‖ * ‖w‖ * ‖w‖ ≤ ‖a‖ * ‖w‖) hwpos
     linarith
 
@@ -177,7 +177,7 @@ lemma exists_LFC_bound (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (h
   -- `cos²u α² ≤ 1`
   have hα : Real.cos (tiltC ch N y) ^ 2 * alphaC ch N y ^ 2 ≤ 1 := by
     rw [alphaC, Real.tan_eq_sin_div_cos, div_pow, mul_div_cancel₀ _ (pow_ne_zero 2 hc0)]
-    nlinarith [Real.sin_sq_add_cos_sq (tiltC ch N y), sq_nonneg (Real.cos (tiltC ch N y))]
+    linarith [Real.sin_sq_add_cos_sq (tiltC ch N y), sq_nonneg (Real.cos (tiltC ch N y))]
   have hα0 : 0 ≤ Real.cos (tiltC ch N y) ^ 2 * alphaC ch N y ^ 2 := by positivity
   -- `cos²u |𝔖|² ≤ m² B²`
   have hS : Real.cos (tiltC ch N y) ^ 2 * shapeSqC ch N y ≤ m ^ 2 * B ^ 2 := by
@@ -221,7 +221,7 @@ lemma exists_LFC_bound (hE : Module.finrank ℝ E = 2 * Module.finrank ℂ V) (h
             ≤ ‖(N (ch.φ y)).1‖ * ((‖fderiv ℝ (nuC ch N) y (liftC b ch N y X)‖ * ‖Y‖ +
               ‖fderiv ℝ (nuC ch N) y (liftC b ch N y Y)‖ * ‖X‖) / 2) := by
                 gcongr; linarith
-          _ ≤ B := by simp only [B]; nlinarith
+          _ ≤ B := by simp only [B]; linarith
       have h2 : 0 ≤ ‖(N (ch.φ y)).1‖ * |shapeFormL b ch N y X Y| := by positivity
       calc ‖(N (ch.φ y)).1‖ ^ 2 * shapeFormL b ch N y X Y ^ 2 =
           (‖(N (ch.φ y)).1‖ * |shapeFormL b ch N y X Y|) ^ 2 := by rw [mul_pow, sq_abs]

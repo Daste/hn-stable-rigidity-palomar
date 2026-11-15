@@ -146,7 +146,7 @@ lemma isOutwardNormalAt_of_cen {a : Heis V} {p : V × ℝ} {N : V × ℝ} (hN : 
   by_cases h0 : N.1 = 0
   · have h2 : N.2 = 1 ∨ N.2 = -1 := by
       rw [h0, norm_zero] at hN
-      have : (N.2 - 1) * (N.2 + 1) = 0 := by nlinarith
+      have : (N.2 - 1) * (N.2 + 1) = 0 := by linarith
       rcases mul_eq_zero.mp this with h | h
       · left; linarith
       · right; linarith

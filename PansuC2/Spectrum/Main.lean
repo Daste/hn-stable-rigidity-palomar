@@ -67,7 +67,7 @@ lemma ϱ_ge_of (hn : 2 ≤ n) {L : ℝ} (hL : 0 ≤ L) : (n : ℝ) - 1 ≤ Jacob
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
   by_contra hlt
   rw [not_le] at hlt
-  nlinarith [mul_pos (sub_pos.2 hlt) (show (0 : ℝ) < n + JacobiSpectrum.ϱ n L - 2 by linarith)]
+  linarith [mul_pos (sub_pos.2 hlt) (show (0 : ℝ) < n + JacobiSpectrum.ϱ n L - 2 by linarith)]
 
 lemma n_lt_ϱ_of (hn : 2 ≤ n) {L : ℝ} (hL : 2 * (n : ℝ) - 2 < L) : (n : ℝ) < JacobiSpectrum.ϱ n L := by
   have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
@@ -75,7 +75,7 @@ lemma n_lt_ϱ_of (hn : 2 ≤ n) {L : ℝ} (hL : 2 * (n : ℝ) - 2 < L) : (n : �
   have hh := half_le_ϱ n L
   by_contra hle
   rw [not_lt] at hle
-  nlinarith [mul_nonneg (sub_nonneg.2 hle) (show (0 : ℝ) ≤ n + JacobiSpectrum.ϱ n L - 1 by linarith)]
+  linarith [mul_nonneg (sub_nonneg.2 hle) (show (0 : ℝ) ≤ n + JacobiSpectrum.ϱ n L - 1 by linarith)]
 
 lemma eig_eq (d m k : ℕ) : JacobiSpectrum.eig n d m k =
     (JacobiSpectrum.ϱ n (JacobiSpectrum.bigΛ n d m) + k) ^ 2 - (n : ℝ) ^ 2 := rfl
@@ -97,7 +97,7 @@ theorem eig_classify (hn : 2 ≤ n) {d m k : ℕ} (hmd : m ≤ d) (hpar : Even (
       rcases Nat.lt_or_ge k 2 with hk | hk
       · rcases Nat.lt_or_ge k 1 with hk1 | hk1
         · obtain rfl : k = 0 := by omega
-          left; refine ⟨rfl, rfl, rfl, ?_⟩; push_cast; nlinarith
+          left; refine ⟨rfl, rfl, rfl, ?_⟩; push_cast; linarith
         · obtain rfl : k = 1 := by omega
           right; left; exact ⟨Or.inl ⟨rfl, rfl, rfl⟩, by push_cast; ring⟩
       · right; right
@@ -145,7 +145,7 @@ theorem eig_neg_set (hn : 2 ≤ n) :
       have hΛ : JacobiSpectrum.bigΛ n 0 0 = 0 := by simp [JacobiSpectrum.bigΛ]
       rw [hΛ, JacobiSpectrum.ϱ_zero n hn] at h
       have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
-      push_cast at h; nlinarith
+      push_cast at h; linarith
 
 /-- **Index one**: exactly one negative eigenvalue (`n ≥ 2`). -/
 theorem countBelow_zero (hn : 2 ≤ n) : JacobiSpectrum.countBelow n 0 = 1 := by
@@ -178,15 +178,15 @@ theorem eig_nonpos_set (hn : 2 ≤ n) :
         have hΛ : JacobiSpectrum.bigΛ n 0 0 = 0 := by simp [JacobiSpectrum.bigΛ]
         rw [hΛ, JacobiSpectrum.ϱ_zero n hn] at h
         have hn' : (2 : ℝ) ≤ n := by exact_mod_cast hn
-        push_cast at h; nlinarith
+        push_cast at h; linarith
     · refine ⟨⟨le_refl 0, ⟨0, rfl⟩, by omega⟩, ?_⟩
       rw [eig_eq]
       have hΛ : JacobiSpectrum.bigΛ n 0 0 = 0 := by simp [JacobiSpectrum.bigΛ]
       rw [hΛ, JacobiSpectrum.ϱ_zero n hn]
-      push_cast; nlinarith
+      push_cast; linarith
     · refine ⟨⟨le_refl 1, ⟨0, rfl⟩, by omega⟩, ?_⟩
       rw [eig_eq, JacobiSpectrum.ϱ_one_one n hn]
-      push_cast; nlinarith
+      push_cast; linarith
 
 theorem encard_eig_nonpos (hn : 2 ≤ n) :
     {q : ℕ × ℕ × ℕ × ℕ | JacobiSpectrum.IsIndex n q ∧

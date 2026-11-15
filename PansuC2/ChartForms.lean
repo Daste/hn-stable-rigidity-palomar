@@ -319,7 +319,8 @@ lemma norm_fderiv_comp_basis_le {W : V × ℝ → V × ℝ} {y : E} (hW : Differ
     _ ≤ (1 + ‖fderiv ℝ ch.φ y‖ * ∑ j, ‖b j‖) * (‖W (ch.φ y)‖ + ‖fderiv ℝ W (ch.φ y)‖) := by
         have : 0 ≤ ‖fderiv ℝ ch.φ y‖ * ∑ j, ‖b j‖ :=
           mul_nonneg hφ0 (Finset.sum_nonneg fun j _ => norm_nonneg _)
-        nlinarith [norm_nonneg (W (ch.φ y))]
+        linear_combination norm_nonneg (W (ch.φ y)) + mul_nonneg (norm_nonneg (W (ch.φ y))) this +
+          hW0
 
 lemma norm_eV (a : Fin 𝔪) : ‖(eV a : V)‖ = 1 := eV.orthonormal.1 a
 
@@ -331,7 +332,7 @@ lemma norm_gB_le {W : V × ℝ → V × ℝ} {y : E} (hW : DifferentiableAt ℝ 
   have hz : ‖(W (ch.φ y)).1‖ ≤ chartBeta b ch y * jetNorm W (ch.φ y) := by
     have : ‖(W (ch.φ y)).1‖ ≤ jetNorm W (ch.φ y) :=
       (norm_fst_le _).trans (le_add_of_nonneg_right (ContinuousLinearMap.opNorm_nonneg _))
-    nlinarith
+    linear_combination this + mul_nonneg (sub_nonneg.mpr hβ) hj
   refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr fun r => ?_
   refine (pi_norm_le_iff_of_nonneg (by positivity)).mpr fun col => ?_
   rw [Real.norm_eq_abs]
@@ -467,7 +468,7 @@ lemma abs_vmix_le {U W : V × ℝ → V × ℝ} {y : E} (hU : DifferentiableAt �
       jetNorm W (ch.φ y) * (‖fderiv ℝ detP (vA ch b y)‖ * (chartBeta b ch y * jetNorm U (ch.φ y))) :=
     mul_le_mul hWt e2 (abs_nonneg _) hjW
   have k3 := mul_le_mul_of_nonneg_left hD2 (abs_nonneg (ch.φ y).2)
-  nlinarith [k1, k2, k3]
+  linarith [k1, k2, k3]
 
 omit [FiniteDimensional ℂ V] in
 lemma exists_nonneg_bound {K : Set E} (hKc : IsCompact K) {F : Type*} [SeminormedAddCommGroup F]
@@ -588,8 +589,8 @@ lemma abs_hdensP_le (U W : V × ℝ → V × ℝ) (y : E) :
     rw [abs_div, abs_norm]; exact div_le_div_of_nonneg_right c2 hp.le
   have h3 : |rip G A * rip G B / ‖G‖ ^ 3| ≤ ‖A‖ * ‖B‖ / ‖G‖ := by
     rw [abs_div, abs_mul, abs_of_pos (pow_pos hp 3), div_le_div_iff₀ (pow_pos hp 3) hp]
-    have := mul_le_mul c3 c4 (abs_nonneg _) (by positivity)
-    nlinarith [norm_nonneg A, norm_nonneg B]
+    have := mul_le_mul_of_nonneg_right (mul_le_mul c3 c4 (abs_nonneg _) (by positivity)) hp.le
+    linear_combination this
   have : 2 * (‖A‖ * ‖B‖) / ‖G‖ = ‖A‖ * ‖B‖ / ‖G‖ + ‖A‖ * ‖B‖ / ‖G‖ := by ring
   rw [this]
   calc |rip A B / ‖G‖ + rip G M / ‖G‖ - rip G A * rip G B / ‖G‖ ^ 3|
