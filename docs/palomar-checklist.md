@@ -15,11 +15,11 @@ mechanical and need the people named.
 - [x] `lean-toolchain` is `leanprover/lean4:v4.35.0-rc2`: equal to Mathlib's `lean-toolchain` at the
       pinned revision (`v4.35.0-rc2`), and not older than the minimum `v4.35.0-rc2` of
       `toolchains.json` in `PalomarRegistry/PalomarSubmission`. (2026-10-29)
-- [x] Every `.lean` file starts with `module`; the largest file has 935 lines (cap: 10,000 physical
-      lines per file); `python3 scripts/check-lean-sources.py` passes. (2026-10-29)
-- [x] `lake build` succeeds (all targets, 9103 jobs); the only `sorry` are the 11 deliberate ones in
+- [x] Every `.lean` file starts with `module`; the largest file has 922 lines (cap: 10,000 physical
+      lines per file); `python3 scripts/check-lean-sources.py` passes. (2026-11-15)
+- [x] `lake build` succeeds (all targets, 9108 jobs); the only `sorry` are the 11 deliberate ones in
       `Challenge.lean`; no `axiom`, `native_decide` or `implemented_by` in the development.
-      (2026-10-29; re-run after every change to the sources)
+      (2026-11-15; re-run after every change to the sources)
 - [x] `Challenge.lean`: 310 lines, 17.6 KiB (preferred review surface: 300 lines and 32 KiB; hard
       limits: 1,000 lines and 100 KiB). Imports only `Mathlib`. (2026-10-29)
 - [x] `(cd docbuild && lake build PansuC2:docs)` with the CI environment (`MATHLIB_NO_CACHE_ON_UPDATE=1`,
@@ -35,6 +35,9 @@ mechanical and need the people named.
 - [x] `comparator.json` has no `external_kernels` field (Palomar rejects it; `enable_nanoda` is
       ignored by Palomar). (2026-10-29)
 - [x] Re-run on `ba62525` (2026-11-09): "Your solution is okay!" (Lean kernel, nanoda, con-ron).
+- [x] Re-run on `b16b334` after the clean-up of §8 (2026-11-15): "Your solution is okay!" (con-ron
+      accepts 71,721 declarations, nanoda, Lean kernel); `#print axioms`: only `propext`,
+      `Classical.choice`, `Quot.sound` for all 11 theorems.
 - [ ] Re-run both on the final commit.
 
 ## 3. `formalization.yaml`
@@ -115,3 +118,42 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
       <https://submit.palomar-registry.org/>; prove write access (GitHub sign-in); keep the status
       page link. A revision needs a new submission at a new SHA.
+
+## 8. Build and verification cost (2026-11-15)
+
+Measured on the 6-core, 15 GB development machine, shared with another build (load averages
+given), `lake` under `systemd-run --user --scope -p MemoryMax=6G`, Mathlib from `lake exe cache get`.
+
+| | before (`d92dfc5`) | after (`b16b334`) |
+|---|---|---|
+| `.lean` files under `PansuC2/` / lines | 167 / 56,057 | 172 / 51,039 |
+| clean `lake build`: wall time | 18 min 27 s (load ≈ 13) | 9 min 59 s (load ≈ 11) |
+| clean `lake build`: user CPU | 2,431 s | 1,925 s |
+| critical path of the module graph (sum of file times) | 1,004 s through 80 modules | 503 s through 41 modules |
+| slowest file | 58 s (`T2/ParamNorm`) | 58 s (`T2/NonlinearGlobal`) |
+| `verify-comparator.sh` on a built tree: wall time | 12 min 17 s (load ≈ 13) | 9 min 49 s (load ≈ 3) |
+| comparator peak RSS (per process, sampled with `ps`) | `leanexport` 6.3 GB, con-ron 1.9 GB, Lean kernel 1.0 GB, nanoda 0.8 GB | `leanexport` 6.2 GB, con-ron 1.9 GB, Lean kernel 1.0 GB, nanoda 0.8 GB |
+
+What changed (behaviour-preserving; statements, `Challenge.lean`, `comparator.json`, `Surface.lean`
+and `Spectrum/Surface.lean` untouched):
+* declarations outside the dependency closure of the 11 theorems removed (327 declarations, five
+  files, and the non-vacuity `example`s of unadvertised chart-model statements that needed them);
+  the sanity checks the README advertises are kept;
+* imports reduced to the modules actually used (`lake shake`, project imports only); `Solution`
+  imports the eight modules it uses;
+* the setup parts of nine modules of the chart-model chain split into their own files (the chain
+  waited for whole modules whose consumers used only their first definitions);
+* `nlinarith` replaced by `linarith` or an explicit `linear_combination` where no product of
+  hypotheses is needed (192 → 112 occurrences);
+* the roots of the chart-model chain import `PansuC2.Prelude` (the 43 Mathlib modules whose
+  declarations the development uses, plus its tactics) instead of all of Mathlib: about 3,600 of
+  Mathlib's 8,537 modules, import time per file 3 s → 2 s.
+
+Comparator phases (after, load ≈ 3): sandbox build replay < 1 min, `leanexport` (Challenge and
+Solution) 2 min 20 s, comparison 1 min, con-ron 1 min 20 s, nanoda 50 s, Lean kernel 3 min 45 s.
+The Lean kernel and the export dominate; both scale with the exported closure (70,954 → 71,721
+declarations, almost all of them Mathlib's), which the clean-up does not shrink. On a fresh runner
+the comparator also compiles the project in its sandbox, so there the build time above dominates.
+`/usr/bin/time -v` reports only 1.2 GB for the comparator because it does not see the sandboxed
+processes; the figures in the table are per-process peaks sampled every 10 s.
+

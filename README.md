@@ -25,7 +25,9 @@ keep their own licences.
   definitions of `Challenge.lean`; `PansuC2/Intermediate.lean` the chart-model form of the main
   theorem; `PansuC2/SurfaceSanity.lean` sanity checks of the surface definitions; `PansuC2/T1/` the
   bridge from the surface definitions to the chart model (Gauss–Green, perimeter and volume
-  identities, diffeomorphisms, stability) and the main theorem (`PansuC2/T1/Main.lean`).
+  identities, diffeomorphisms, stability) and the main theorem (`PansuC2/T1/Main.lean`);
+  `PansuC2/Prelude.lean` the part of Mathlib the chart-model modules import (the modules of the
+  Mathlib declarations the proofs use, and the tactics), instead of all of Mathlib.
 - `PansuC2/Spectrum/Surface.lean`: the definitions of the spectral part of `Challenge.lean`
   (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems.
 - `comparator.json`, `formalization.yaml`: Palomar metadata (`formalization.yaml` still has `TEMPLATE` values).
