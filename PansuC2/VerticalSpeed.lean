@@ -11,7 +11,7 @@ Checked numerically beforehand (script not included).
 -/
 module
 
-public import Mathlib
+public import PansuC2.Prelude
 
 @[expose] public section
 

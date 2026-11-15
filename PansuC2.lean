@@ -1,5 +1,6 @@
 module
 
+public import PansuC2.Prelude
 public import PansuC2.Basic
 public import PansuC2.Heisenberg
 public import PansuC2.Model

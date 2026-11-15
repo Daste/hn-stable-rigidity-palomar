@@ -17,7 +17,7 @@ gives finitely many such neighbourhoods; off the zeros `|G|` is bounded below.
 -/
 module
 
-public import Mathlib
+public import PansuC2.Prelude
 
 @[expose] public section
 

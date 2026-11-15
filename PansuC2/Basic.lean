@@ -9,7 +9,7 @@ The complex structure `J` on the horizontal bundle is multiplication by `I` (the
 -/
 module
 
-public import Mathlib
+public import PansuC2.Prelude
 
 @[expose] public section
 
