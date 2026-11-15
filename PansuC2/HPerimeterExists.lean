@@ -1,7 +1,6 @@
 /-
 Existence of the integration data `HPerimeterData` on a compact atlas hypersurface (a partition of
-unity subordinate to the charts with compact chart supports), and non-vacuity of the first-variation
-statements on the model sphere `𝒮_a` (`modelAtlas`).
+unity subordinate to the charts with compact chart supports).
 -/
 module
 

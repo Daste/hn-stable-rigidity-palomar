@@ -1,7 +1,7 @@
 /-
 CKL-RIG Theorem 1.1 , conditional on the analytic inputs.
 
-The hypersurface is modelled as in `ZeroEnergy.lean` (compact `S ⊆ V × ℝ` with an atlas of
+The hypersurface is modelled as in `UnitNormal.lean` (compact `S ⊆ V × ℝ` with an atlas of
 `C2Chart`s and a `C¹` unit normal). Integrals over `Σ` with respect to the horizontal perimeter
 measure `σ_H = cos u σ₁ = |N_H| σ₁` are written with a partition of unity `(χ_i)` subordinate to
 injective charts and the chart densities of `σ_H` (`sigmaHDensity`: `|N_H| √det(g₁-Gram of dφ)` with

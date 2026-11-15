@@ -1,7 +1,7 @@
 /-
 Horizontal calculus at a point of a chart ("Horizontal calculus on Σ", "Horizontal shape
 operator"; , CKL-RIG (2.7) and the centre energy density `𝔢`), for a hypersurface given by an atlas of
-`C2Chart`s with a unit normal (`IsUnitNormal`, `ZeroEnergy.lean`).
+`C2Chart`s with a unit normal (`IsUnitNormal`, `UnitNormal.lean`).
 
 At `p = φ(y)`:
 * the horizontal tangent space `𝒟 ∩ T_pΣ` is identified with `horSpace (N p) = (ℝ N_H)^⊥ ⊆ V`

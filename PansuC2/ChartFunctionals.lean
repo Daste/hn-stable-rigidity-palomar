@@ -258,7 +258,7 @@ lemma chartDet_sq (hN : ChartNormal ch N) (b : Module.Basis (Fin 𝔪) ℝ E) {y
     simpa [frameLin] using this
 
 /-- **Coherence (pointwise).** `|G_φ| = |N_H| √det(g₁-Gram of ∂φ)`: the cofactor density of the
-chart is the `σ_H` chart density `sigmaHDensity` of `Rigidity.lean`. -/
+chart is the `σ_H` chart density `sigmaHDensity` of `HPerimeterData.lean`. -/
 theorem norm_cofG_chart (hN : ChartNormal ch N) (b : Module.Basis (Fin 𝔪) ℝ E) {y : E}
     (hy : y ∈ ch.U) : ‖cofG b ch.φ y‖ = sigmaHDensity ch N b y := by
   rw [cofG_chart hN b hy, norm_smul, norm_neg, sigmaHDensity, ← chartDet_sq hN b hy,

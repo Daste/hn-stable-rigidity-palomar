@@ -1,7 +1,6 @@
 /-
-Non-vacuity of the converse of CKL-RIG Proposition 2.2: an explicit `C²` atlas of the left translates
-`𝒮_a` of the unit Pansu surface, with its outward unit normal (`C¹` along the charts), satisfies
-`ZeroCentreEnergy`.
+An explicit `C²` atlas of the left translates `𝒮_a` of the unit Pansu surface, with its outward unit
+normal (`C¹` along the charts).
 
 Charts (modelled on `E = V`, `dim_ℝ V = 2n`):
 * two polar graph charts `z ↦ (z, ±g(|z|))` over the open unit ball (`g(|z|)` is `C²` there,

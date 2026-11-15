@@ -377,6 +377,4 @@ theorem horizontal_constancy_hypersurface [FiniteDimensional ℂ V] (hV : 2 ≤ 
   intro p hp q hq
   exact hlc.apply_eq_of_preconnectedSpace ⟨p, hp⟩ ⟨q, hq⟩
 
-/-! ### Non-vacuity of the hypotheses: the flat hypersurface `{t = 0}` -/
-
 end PansuC2

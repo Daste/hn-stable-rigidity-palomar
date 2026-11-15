@@ -568,12 +568,4 @@ theorem C2_rigidity_general (hn : 2 ≤ Module.finrank ℂ V)
   obtain ⟨a, r, hr, h1, h2, h3, -, -⟩ := C2_rigidity_general_radius hn hE hS c hN σ hst h0
   exact ⟨a, r, hr, h1, h2, h3⟩
 
-/-! ### Non-vacuity on the model -/
-
-section Model
-
-variable [MeasurableSpace V] [BorelSpace V]
-
-end Model
-
 end PansuC2
