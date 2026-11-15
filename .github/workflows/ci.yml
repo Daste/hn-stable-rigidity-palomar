@@ -130,6 +130,13 @@ jobs:
     # cache first, without the project build, so every run compiled all.)
     timeout-minutes: 120
     steps:
+      # The runner has about 14 GB free; Mathlib, the project build and the
+      # compressed copy of `.lake` that lean-action saves to the cache exceed
+      # it ("No space left on device" while saving). Drop unused preinstalled tools.
+      - name: Free disk space on the runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
