@@ -2,16 +2,19 @@
 T2, step R4b: **the second variation of the unit Pansu sphere along fields vanishing near the
 poles is the model Jacobi form, and it is nonnegative on the volume constraint.**
 
-For `n ≥ 2`, a global defining function `ρ` of the unit Pansu ball `𝔅` (normal `N = unitN ρ`),
-any atlas of `∂𝔅` with a partition of unity and any basis, and a smooth field `U` vanishing on
-`{|z| < ε}`:
-* `hessF_eq_Qmodel`, `deltaV_eq_volModel`: `Hess_{2n}(U, U) = Q(φ̃)` and `δV[U] = ∫∫ cos^{2n}u φ̃`,
-  where `φ̃(u, ζ) = φ_U(ι(u, ζ))` is the normal speed in the coordinates `(u, ζ)` (CKL-JS
-  Corollary 1.2 on `C¹_c(𝒮_reg)`, CKL-JS (3.6); proof: chart independence
-  (`Var.hessF_indep`), the partition `ballPart`, the local pairing (`HPerimeterData.localPairing`,
-   CKL-JS Proposition 2.9), the first variation formula, and the meridian chart densities);
-* `hessF_nonneg_of_vanishing`: if moreover `δV[U] = 0` then `Hess_{2n}(U, U) ≥ 0`
-  (`Slice.pansu_model_stability`).
+For `n ≥ 2`, a global defining function `ρ` of the unit Pansu ball `𝔅` (normal `N = unitN ρ`) and a
+`C¹` field `U` vanishing on `∂𝔅 ∩ {|z| < 2δ}`, with the partition `ballPart δ`:
+* `hessF_eq_Qmodel`: `Hess_{2n}(U, U) = Q(φ̃)` and `δV[U] = ∫∫ cos^{2n}u φ̃`, where
+  `φ̃(u, ζ) = φ_U(ι(u, ζ))` (`pullφ`, jointly `C¹`) is the normal speed in the coordinates `(u, ζ)`
+  (CKL-JS Corollary 1.2 on `C¹_c(𝒮_reg)`, CKL-JS (3.6); proof: the local pairing
+  (`HPerimeterData.localPairing`, CKL-JS Proposition 2.9), the first variation formula, and the
+  meridian chart densities);
+* `hessF_nonneg_of_vanishing`: for smooth `U` vanishing on `{|z| < ε}` with `δV[U] = 0`,
+  `Hess_{2n}(U, U) ≥ 0` for every atlas and basis (chart independence `Var.hessF_indep`, then
+  `Slice.pansu_model_stability`).
+
+The statement in terms of the surface definitions (`perimeterAlong`, `JacobiSpectrum.jacobiForm`)
+is `PansuC2.Spectrum.hasDerivAt_energyAlong` (`PansuC2/Spectrum/Bridge.lean`).
 -/
 module
 
@@ -198,43 +201,35 @@ lemma jacobiDensity_eq_zero_of_eventually {φ : ℝ → EuclideanSpace ℂ (Fin 
 
 variable {ρ : StableRigidity.Heis n → ℝ} {O : Set (StableRigidity.Heis n)}
 
-/-- **R4b**: for `n ≥ 2`, a smooth field `U` vanishing on `{|z| < ε}` with `δV[U] = 0` has
-`Hess_{2n}(U, U) ≥ 0`, for every atlas of `∂𝔅` with a partition of unity and every basis
-(normal `unitN ρ` of a defining function of `𝔅`). -/
-theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
-    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
-    [MeasurableSpace E] [BorelSpace E] {ι : Type*}
-    {c : ι → C2Chart E (frontier (StableRigidity.pansuBall n))}
-    (σ : HPerimeterData (frontier (StableRigidity.pansuBall n)) c)
-    (b : Module.Basis (Fin (Module.finrank ℝ (EuclideanSpace ℂ (Fin n)))) ℝ E)
-    {U : StableRigidity.Heis n → StableRigidity.Heis n} (hU : ContDiff ℝ ∞ U)
-    {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2)
-    (hU0 : ∀ p : StableRigidity.Heis n, ‖p.1‖ < ε → U p = 0)
-    (hV : σ.deltaV b (unitN ρ) U = 0) :
-    0 ≤ σ.hessF b (unitN ρ) (2 * n) U U := by
+/-- **R4b, the identity** (CKL-JS Corollary 1.2 on fields vanishing near the poles, with CKL-JS
+(3.6) and Corollary 3.2): for `n ≥ 2`, a `C¹` field `U` vanishing on `∂𝔅 ∩ {|z| < 2δ}` has, with the
+partition `ballPart δ`, `Hess_{2n}(U, U) = Q(φ̃)` and `δV[U] = ∫_I∫_S cos^{2n}u φ̃`, where
+`φ̃ = pullφ φ_U` (jointly `C¹`) is the normal speed `φ_U = speedFn (unitN ρ) U` in the coordinates
+`(u, ζ)`. -/
+theorem hessF_eq_Qmodel (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
+    {U : StableRigidity.Heis n → StableRigidity.Heis n} (hU1 : ContDiff ℝ 1 U)
+    {δ : ℝ} (hδ : 0 < δ) (hδ' : δ ≤ 1 / 4)
+    (hU0 : ∀ p ∈ frontier (StableRigidity.pansuBall n), ‖p.1‖ < 2 * δ → U p = 0) :
+    (ballPart hδ hδ').hessF ((ballPart hδ hδ').cbasis rfl) (unitN ρ) (2 * n) U U =
+        Slice.Qmodel (ballONB n).toBasis.addHaar (pullφ (speedFn (unitN ρ) U)) ∧
+      (ballPart hδ hδ').deltaV ((ballPart hδ hδ').cbasis rfl) (unitN ρ) U =
+        Slice.volModel (ballONB n).toBasis.addHaar (pullφ (speedFn (unitN ρ) U)) ∧
+      ContDiff ℝ 1 (uncurry (pullφ (speedFn (unitN ρ) U))) := by
   have hn' : 2 ≤ Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) := by
     rw [finrank_euclideanSpace_fin]; exact hn
   haveI : Nontrivial (EuclideanSpace ℂ (Fin n)) :=
     Module.nontrivial_of_finrank_pos (R := ℂ) (by omega)
   set N := unitN ρ with hNdef
-  set δ := ε / 2 with hδdef
-  have hδ : 0 < δ := by positivity
-  have hδ' : δ ≤ 1 / 4 := by linarith
+  set ε := 2 * δ with hεdef
+  have hε : 0 < ε := by positivity
   set σ' := ballPart (n := n) hδ hδ'
   have hfr : Module.finrank ℝ (EuclideanSpace ℂ (Fin n)) =
       Module.finrank ℝ (EuclideanSpace ℂ (Fin n)) := rfl
   set b' := σ'.cbasis hfr
-  have hΩ := Inv.isOpen_pansuBall (n := n)
-  have hb := Inv.isBounded_pansuBall (n := n)
-  -- chart independence
-  have hH : σ.hessF b N (2 * n) U U = σ'.hessF b' N (2 * n) U U :=
-    Var.hessF_indep hn hΩ hb hD σ σ' b b' hU _
-  have hV' : σ'.deltaV b' N U = 0 := (Var.deltaV_indep hΩ hb hD σ' σ b' b hU).trans hV
   have hN : IsUnitNormal (frontier (StableRigidity.pansuBall n)) (ballAtlas n) N :=
     isUnitNormal_unitN hD _
   have hNS := unitN_eq_Nmod hD
   have hHZ := ballAtlas_HZeroEq_unitN hD
-  have hU1 : ContDiff ℝ 1 U := hU.of_le (by simp)
   set f := speedFn N U with hfdef
   -- the local pairing
   set K := frontier (StableRigidity.pansuBall n) ∩ {p : StableRigidity.Heis n | ε ≤ ‖p.1‖}
@@ -248,7 +243,7 @@ theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.
     simp only [mem_setOf_eq] at this
     linarith
   have hUK : ∀ p ∈ frontier (StableRigidity.pansuBall n), p ∉ K → U p = 0 := fun p hp hpK =>
-    hU0 p (by by_contra h; exact hpK ⟨hp, not_lt.mp h⟩)
+    hU0 p hp (by by_contra h; exact hpK ⟨hp, not_lt.mp h⟩)
   have hJ : σ'.hessF b' N (2 * n) U U = σ'.jacobiForm N f f :=
     σ'.localPairing hn' (finrank_real_of_complex _) hfr (isCompact_frontier_pansuBall n) hN
       K hK inter_subset_left hKreg _
@@ -257,18 +252,18 @@ theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.
   -- the volume constraint as an integral
   have hFV := σ'.firstVariation hn' hfr hN
   have hVI := deltaV_eq_integral_speed σ' b' hFV hHZ hU1
-  rw [hV'] at hVI
   -- `f` near the poles
   have hf0 : ∀ p ∈ (surfP : Set (StableRigidity.Heis n)), ‖p.1‖ < ε → f p = 0 :=
-    fun p _ hp => speedFn_eq_zero_of (hU0 p hp)
+    fun p hp hp' => speedFn_eq_zero_of (hU0 p (by rwa [← surfP_eq_frontier]) hp')
   have hFz : ∀ i, ∀ y ∈ (ballAtlas n i).U, ‖((ballAtlas n i).φ y).1‖ < 2 * δ →
       (fun z => f ((ballAtlas n i).φ z)) =ᶠ[𝓝 y] fun _ => 0 := by
     intro i y hy hz
     have hc : ContinuousAt (fun z => ‖((ballAtlas n i).φ z).1‖) y :=
       ((ballAtlas n i).contDiff.continuousOn.continuousAt
         ((ballAtlas n i).isOpen.mem_nhds hy)).fst.norm
-    filter_upwards [hc.eventually (gt_mem_nhds hz)] with z hz'
-    exact speedFn_eq_zero_of (hU0 _ (by rw [hδdef] at hz'; linarith))
+    filter_upwards [hc.eventually (gt_mem_nhds hz), (ballAtlas n i).isOpen.mem_nhds hy]
+      with z hz' hzU
+    exact speedFn_eq_zero_of (hU0 _ ((ballAtlas n i).mapsTo hzU) hz')
   -- reduction to the meridian chart
   have hint1 := integral_ballPart hδ hδ' N (fun i y => speedC (ballAtlas n i) N U y)
     (fun i y hy hz => (hFz i y hy hz).self_of_nhds)
@@ -294,28 +289,13 @@ theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.
   have hzero : ∀ u ζ, ‖ζ‖ = 1 → -(Real.pi / 2) < u → Real.pi / 2 - δ₀ ≤ |u| →
       uncurry φ =ᶠ[𝓝 (u, ζ)] fun _ => 0 := fun u ζ hζ hu hua =>
     pullφ_eventually_zero hε (by linarith) hf0 hζ hu (by simp only [δ₀] at hua; linarith)
-  -- the volume constraint in `(u, ζ)`
-  have hvol : Slice.volModel μ φ = 0 := by
-    have e1 := integral_bigDom_polar μ (fun u ζ => Real.cos u ^ (2 * n) * φ u ζ)
-      ((Real.continuous_cos.comp continuous_fst).pow _ |>.mul hφ.continuous) hδ₀
-      (fun u ζ hζ hu hua => by
-        rw [show φ u ζ = 0 from (hzero u ζ hζ hu hua).self_of_nhds, mul_zero])
-    rw [hdim] at e1
-    have e2 : Slice.volModel μ φ = ∫ w in bigDom,
-        sigmaHDensity (ballAtlas n none) N (ballONB n).toBasis w *
-          speedC (ballAtlas n none) N U w ∂μ := by
-      rw [Slice.volModel, finrank_euclideanSpace_fin, ← e1]
-      refine setIntegral_congr_fun isOpen_bigDom.measurableSet fun w hw => ?_
-      rw [sigmaH_ball hD hw, ← speedFn_comp, ballAtlas_none_φ, ← hfdef, hfφ w hw]
-      ring
-    rw [e2, ← hint1, ← hVI]
-  -- the Jacobi form in `(u, ζ)`
-  have hQ : σ'.jacobiForm N f f = Slice.Qmodel μ φ := by
+  refine ⟨?_, ?_, hφ⟩
+  · -- the Jacobi form in `(u, ζ)`
     have e1 := integral_bigDom_polar μ (fun u ζ => Slice.jacobiDensity n φ u ζ)
       (Slice.continuous_jacobiDensity n hφ) hδ₀
       (fun u ζ hζ hu hua => jacobiDensity_eq_zero_of_eventually (hzero u ζ hζ hu hua) n)
     rw [hdim] at e1
-    rw [Slice.Qmodel, finrank_euclideanSpace_fin, ← e1, HPerimeterData.jacobiForm, hint2]
+    rw [hJ, Slice.Qmodel, finrank_euclideanSpace_fin, ← e1, HPerimeterData.jacobiForm, hint2]
     refine setIntegral_congr_fun isOpen_bigDom.measurableSet fun w hw => ?_
     rw [sigmaH_ball hD hw, jacDens_ball hD hφ hfφ hw]
     have hc := (cos_pos_of_abs_lt (abs_polarB_fst_lt hw)).ne'
@@ -326,8 +306,50 @@ theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.
     rw [hpow]
     field_simp
     ring
-  rw [hH, hJ, hQ]
-  exact Slice.pansu_model_stability μ hn' hφ hvol
+  · -- the volume constraint in `(u, ζ)`
+    have e1 := integral_bigDom_polar μ (fun u ζ => Real.cos u ^ (2 * n) * φ u ζ)
+      ((Real.continuous_cos.comp continuous_fst).pow _ |>.mul hφ.continuous) hδ₀
+      (fun u ζ hζ hu hua => by
+        rw [show φ u ζ = 0 from (hzero u ζ hζ hu hua).self_of_nhds, mul_zero])
+    rw [hdim] at e1
+    rw [hVI, hint1, Slice.volModel, finrank_euclideanSpace_fin, ← e1]
+    refine setIntegral_congr_fun isOpen_bigDom.measurableSet fun w hw => ?_
+    rw [sigmaH_ball hD hw, ← speedFn_comp, ballAtlas_none_φ, ← hfdef, hfφ w hw]
+    ring
+
+/-- **R4b**: for `n ≥ 2`, a smooth field `U` vanishing on `{|z| < ε}` with `δV[U] = 0` has
+`Hess_{2n}(U, U) ≥ 0`, for every atlas of `∂𝔅` with a partition of unity and every basis
+(normal `unitN ρ` of a defining function of `𝔅`). -/
+theorem hessF_nonneg_of_vanishing (hn : 2 ≤ n) (hD : IsDefFun (StableRigidity.pansuBall n) ρ O)
+    {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+    [MeasurableSpace E] [BorelSpace E] {ι : Type*}
+    {c : ι → C2Chart E (frontier (StableRigidity.pansuBall n))}
+    (σ : HPerimeterData (frontier (StableRigidity.pansuBall n)) c)
+    (b : Module.Basis (Fin (Module.finrank ℝ (EuclideanSpace ℂ (Fin n)))) ℝ E)
+    {U : StableRigidity.Heis n → StableRigidity.Heis n} (hU : ContDiff ℝ ∞ U)
+    {ε : ℝ} (hε : 0 < ε) (hε' : ε ≤ 1 / 2)
+    (hU0 : ∀ p : StableRigidity.Heis n, ‖p.1‖ < ε → U p = 0)
+    (hV : σ.deltaV b (unitN ρ) U = 0) :
+    0 ≤ σ.hessF b (unitN ρ) (2 * n) U U := by
+  have hn' : 2 ≤ Module.finrank ℂ (EuclideanSpace ℂ (Fin n)) := by
+    rw [finrank_euclideanSpace_fin]; exact hn
+  set δ := ε / 2 with hδdef
+  have hδ : 0 < δ := by positivity
+  have hδ' : δ ≤ 1 / 4 := by linarith
+  set σ' := ballPart (n := n) hδ hδ'
+  set b' := σ'.cbasis rfl
+  have hΩ := Inv.isOpen_pansuBall (n := n)
+  have hb := Inv.isBounded_pansuBall (n := n)
+  -- chart independence
+  have hH : σ.hessF b (unitN ρ) (2 * n) U U = σ'.hessF b' (unitN ρ) (2 * n) U U :=
+    Var.hessF_indep hn hΩ hb hD σ σ' b b' hU _
+  have hV' : σ'.deltaV b' (unitN ρ) U = 0 :=
+    (Var.deltaV_indep hΩ hb hD σ' σ b' b hU).trans hV
+  obtain ⟨hQ, hvol, hφ⟩ := hessF_eq_Qmodel hn hD (hU.of_le (by simp)) hδ hδ'
+    (fun p _ hp => hU0 p (by rw [hδdef] at hp; linarith))
+  rw [hV'] at hvol
+  rw [hH, hQ]
+  exact Slice.pansu_model_stability _ hn' hφ hvol.symm
 
 end Ball
 

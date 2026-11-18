@@ -148,6 +148,7 @@ public import PansuC2.Spectrum.KernelAbstract
 public import PansuC2.Spectrum.KernelEnergy
 public import PansuC2.Spectrum.KernelBasis
 public import PansuC2.Spectrum.Kernel
+public import PansuC2.Spectrum.Bridge
 public import PansuC2.T2.SphereIBP
 public import PansuC2.T2.Slice
 public import PansuC2.T2.CRForms

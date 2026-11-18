@@ -187,11 +187,21 @@ Not covered by `countBelow_eq`:
    `c tan u + ⟨v, ζ⟩` is a weak solution, `Q(φ, ψ) = 0` for every test `ψ` (`Q` bilinear by
    polarization), and that it is the normal speed of the translation field `K_a + cT` on `𝒮`. With
    `dim ker L = 2n + 1` this gives the kernel exactly, through the operator interpretation.
+   *Status:* the kernel is advertised as `isJacobiField_iff`; the identification of
+   `c tan u + ⟨v, ζ⟩` with the normal speed of `K_v + cT` is proved in the development, not on the
+   surface: `PansuC2.Spectrum.isNormalSpeed_transSpeed` (`PansuC2/Spectrum/Bridge.lean`; the velocity
+   of `τ ↦ heisMul (τv, τc) p`, normal speed `df_p(v)/|∇_H f|` for any local defining function `f`;
+   sanity check `isNormalSpeed_dilation`, CKL-JS (5.6)). Not checked by the comparator.
 2. **The link to the second variation of `𝒮`** (CKL-JS Corollary 1.2): `d²/dτ²|₀ [P_H − 2nV](Φ_τ 𝔅)
-   = Q[φ]`, `φ` the normal speed in the coordinates `(u, ζ)`. The development already proves it for
-   fields vanishing near the poles (`MB.hessF_eq_Qmodel`, in the chart model). Advertising it on the
-   surface would anchor the coordinate statement to the geometry; it needs the parametrization
-   `Ψ(u, ζ)` and the normal speed on the surface.
+   = Q[φ]`, `φ` the normal speed in the coordinates `(u, ζ)`. *Status:* proved in the development,
+   stated with the surface definitions, for jointly smooth families whose velocity vanishes near the
+   poles: `PansuC2.Spectrum.hasDerivAt_energyAlong` (`P_H − 2nV`, arbitrary such families) and
+   `hasDerivAt_perimeterAlong_of_vp` (`P_H`, `IsVolumePreservingVariation`), with the parametrization
+   `pansuParam` (CKL-JS §3.3) and the normal speed `IsNormalSpeed` local to
+   `PansuC2/Spectrum/Bridge.lean`. Chart-model form: `MB.hessF_eq_Qmodel`; the two transcriptions of
+   (3.6) agree, `jacobiForm_eq_Qmodel`. Not advertised and not checked by the comparator (decision:
+   the statement surface stays as it is). Not covered: fields moving the poles (the source's pole
+   estimates).
 
 ### Proof plan (pre-formalization; all steps now done in `PansuC2/Spectrum/`)
 
@@ -268,7 +278,7 @@ Verdicts (2026-10-29, re-checked against CKL-JS v1; see §4):
 | `energyNormSq` | CKL-JS (4.1) | faithful on test functions (the only arguments it is applied to: differences of test functions) |
 | `jacobiPair` | CKL-JS (3.6) | faithful: the polarization of `jacobiForm`; bilinear on test functions since `gradbNorm²` is a quadratic form |
 | `IsJacobiField` | CKL-JS Prop 4.3, `Dom L` | faithful given Prop 4.3 (quoted): energy-Cauchy test functions converge in `E_n` (complete, `‖·‖_X ≤ ‖·‖_E`) to the `X`-limit `φ`, and `Q(φ, ·) = 0` on the dense `C_c^∞` means `φ ∈ Dom L`, `Lφ = 0`; conversely every element of `E_n` is such a limit. No junk value: the `X`-distance is a lower integral and `φ` is a.e. measurable |
-| `transSpeed` | CKL-JS §6 | faithful to the source's formula `c tan u + ⟨v, ζ⟩_{ℝ^{2n}}` (`⟨v, ζ⟩_{ℝ^{2n}} = Re⟨v, ζ⟩_ℂ`); the identification with `⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is quoted, not formalized |
+| `transSpeed` | CKL-JS §6 | faithful to the source's formula `c tan u + ⟨v, ζ⟩_{ℝ^{2n}}` (`⟨v, ζ⟩_{ℝ^{2n}} = Re⟨v, ζ⟩_ℂ`); the identification with `⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is not on the surface; proved in the development (`PansuC2.Spectrum.isNormalSpeed_transSpeed`, not compared) |
 | `isJacobiField_iff` | CKL-JS Thm 1.3, last sentence | faithful (add-on): both directions; the `⇐` direction shows that `IsJacobiField` is not vacuous. Rotations about the `t`-axis give speed `0`, consistent with the statement |
 
 New sanity lemmas (proved, `PansuC2/Spectrum/MainSanity.lean`, not advertised): `countBelow_mono`,

@@ -78,69 +78,78 @@ theorem countBelow_eq_zero_iff (hn : 2 ≤ n) (s : ℝ) :
   · rintro hs ⟨d, m, k, l⟩ ⟨⟨hmd, -, -⟩, hlt⟩
     exact absurd (hs.trans (one_sub_two_mul_le_eig hn hmd k)) (not_le.2 hlt)
 
+/-- A differentiable function vanishing on `I × S^{2n−1}` has `∂_u φ = 0` there. -/
+lemma du_eq_zero_of_eqOn {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ : Differentiable ℝ φ)
+    (h0 : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n, φ (u, ζ) = 0) :
+    ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n,
+      JacobiSpectrum.du φ (u, ζ) = 0 := by
+  have hI : IsOpen JacobiSpectrum.I := isOpen_Ioo
+  intro u hu ζ
+  have hd : HasDerivAt (fun t => φ (t, (ζ : JacobiSpectrum.V n)))
+      (fderiv ℝ φ (u, ζ) (1, 0)) u := by
+    have := (hφ (u, ζ)).hasFDerivAt.comp_hasDerivAt u
+      ((hasDerivAt_id u).prodMk (hasDerivAt_const u (ζ : JacobiSpectrum.V n)))
+    exact this
+  have hz : (fun t => φ (t, (ζ : JacobiSpectrum.V n))) =ᶠ[𝓝 u] fun _ => 0 := by
+    filter_upwards [hI.mem_nhds hu] with t ht using h0 t ht ζ
+  exact hd.unique ((hasDerivAt_const u (0 : ℝ)).congr_of_eventuallyEq hz)
+
+/-- A differentiable function vanishing on `I × S^{2n−1}` has vanishing derivative along
+`0 × ξ_ζ` there (`ξ_ζ` is tangent to the sphere). -/
+lemma fderiv_ξ_eq_zero_of_eqOn {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ : Differentiable ℝ φ)
+    (h0 : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n, φ (u, ζ) = 0) :
+    ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n, ∀ w ∈ JacobiSpectrum.ξ ζ,
+      fderiv ℝ φ (u, ζ) (0, w) = 0 := by
+  intro u hu ζ w hw
+  have hζw : ⟪(ζ : JacobiSpectrum.V n), w⟫_ℂ = 0 :=
+    (Submodule.mem_orthogonal_singleton_iff_inner_right).1 hw
+  have hζ1 : ‖(ζ : JacobiSpectrum.V n)‖ = 1 := by simp
+  -- reduce to `‖w‖ = 1` by linearity
+  rcases eq_or_ne w 0 with rfl | hw0
+  · rw [Prod.mk_zero_zero, map_zero]
+  set e : JacobiSpectrum.V n := ‖w‖⁻¹ • w
+  have he1 : ‖e‖ = 1 := by simp [e, norm_smul, hw0]
+  have hζe : ⟪(ζ : JacobiSpectrum.V n), e⟫_ℂ = 0 := by
+    simp [e, hζw]
+  -- the great circle `cos t • ζ + sin t • e` lies on the sphere
+  set c : ℝ → JacobiSpectrum.V n := fun t => Real.cos t • (ζ : JacobiSpectrum.V n) + Real.sin t • e
+  have hc : ∀ t, ‖c t‖ = 1 := by
+    intro t
+    have h2 : ‖c t‖ ^ 2 = 1 := by
+      simp only [c]
+      rw [@norm_add_sq ℂ, RCLike.real_smul_eq_coe_smul (K := ℂ) (Real.cos t),
+        RCLike.real_smul_eq_coe_smul (K := ℂ) (Real.sin t), inner_smul_left, inner_smul_right, hζe,
+        norm_smul, norm_smul, hζ1, he1]
+      simp only [mul_zero, map_zero, mul_one, add_zero, RCLike.norm_ofReal, sq_abs]
+      linarith [Real.cos_sq_add_sin_sq t]
+    have := norm_nonneg (c t)
+    nlinarith
+  have hc' : HasDerivAt c e 0 := by
+    have := ((Real.hasDerivAt_cos 0).smul_const (ζ : JacobiSpectrum.V n)).add
+      ((Real.hasDerivAt_sin 0).smul_const e)
+    exact this.congr_deriv (by simp)
+  have hd : HasDerivAt (fun t => φ (u, c t)) (fderiv ℝ φ (u, ζ) (0, e)) 0 := by
+    have hc0 : c 0 = ζ := by simp [c]
+    have := (hφ (u, c 0)).hasFDerivAt.comp_hasDerivAt (0 : ℝ)
+      ((hasDerivAt_const (0 : ℝ) u).prodMk hc')
+    rw [hc0] at this
+    exact this
+  have hz : (fun t => φ (u, c t)) = fun _ => 0 := by
+    funext t
+    exact h0 u hu ⟨c t, by simpa using hc t⟩
+  rw [hz] at hd
+  have he0 : fderiv ℝ φ (u, ζ) (0, e) = 0 := ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).unique hd).symm
+  have hwe : ((0 : ℝ), w) = ‖w‖ • ((0 : ℝ), e) := by
+    simp [e, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.2 hw0)]
+  rw [hwe, map_smul, he0, smul_zero]
+
 /-- A differentiable function vanishing on `I × S^{2n−1}` has `Q[φ] = ‖φ‖²_X = 0`: the form and the
 norm only see the restriction to `I × S^{2n−1}` (`∂_u` and `∇_b` are tangential derivatives). -/
 theorem jacobiForm_eq_zero_of_eqOn {φ : ℝ × JacobiSpectrum.V n → ℝ} (hφ : Differentiable ℝ φ)
     (h0 : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n, φ (u, ζ) = 0) :
     JacobiSpectrum.jacobiForm n φ = 0 ∧ JacobiSpectrum.normSqX n φ = 0 := by
-  have hI : IsOpen JacobiSpectrum.I := isOpen_Ioo
-  -- `∂_u φ = 0` on `I × S`
-  have hdu : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n,
-      JacobiSpectrum.du φ (u, ζ) = 0 := by
-    intro u hu ζ
-    have hd : HasDerivAt (fun t => φ (t, (ζ : JacobiSpectrum.V n)))
-        (fderiv ℝ φ (u, ζ) (1, 0)) u := by
-      have := (hφ (u, ζ)).hasFDerivAt.comp_hasDerivAt u
-        ((hasDerivAt_id u).prodMk (hasDerivAt_const u (ζ : JacobiSpectrum.V n)))
-      exact this
-    have hz : (fun t => φ (t, (ζ : JacobiSpectrum.V n))) =ᶠ[𝓝 u] fun _ => 0 := by
-      filter_upwards [hI.mem_nhds hu] with t ht using h0 t ht ζ
-    exact hd.unique ((hasDerivAt_const u (0 : ℝ)).congr_of_eventuallyEq hz)
-  -- the derivative of `φ` vanishes on `0 × ξ_ζ`
-  have hξ : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n, ∀ w ∈ JacobiSpectrum.ξ ζ,
-      fderiv ℝ φ (u, ζ) (0, w) = 0 := by
-    intro u hu ζ w hw
-    have hζw : ⟪(ζ : JacobiSpectrum.V n), w⟫_ℂ = 0 :=
-      (Submodule.mem_orthogonal_singleton_iff_inner_right).1 hw
-    have hζ1 : ‖(ζ : JacobiSpectrum.V n)‖ = 1 := by simp
-    -- reduce to `‖w‖ = 1` by linearity
-    rcases eq_or_ne w 0 with rfl | hw0
-    · rw [Prod.mk_zero_zero, map_zero]
-    set e : JacobiSpectrum.V n := ‖w‖⁻¹ • w
-    have he1 : ‖e‖ = 1 := by simp [e, norm_smul, hw0]
-    have hζe : ⟪(ζ : JacobiSpectrum.V n), e⟫_ℂ = 0 := by
-      simp [e, hζw]
-    -- the great circle `cos t • ζ + sin t • e` lies on the sphere
-    set c : ℝ → JacobiSpectrum.V n := fun t => Real.cos t • (ζ : JacobiSpectrum.V n) + Real.sin t • e
-    have hc : ∀ t, ‖c t‖ = 1 := by
-      intro t
-      have h2 : ‖c t‖ ^ 2 = 1 := by
-        simp only [c]
-        rw [@norm_add_sq ℂ, RCLike.real_smul_eq_coe_smul (K := ℂ) (Real.cos t),
-          RCLike.real_smul_eq_coe_smul (K := ℂ) (Real.sin t), inner_smul_left, inner_smul_right, hζe,
-          norm_smul, norm_smul, hζ1, he1]
-        simp only [mul_zero, map_zero, mul_one, add_zero, RCLike.norm_ofReal, sq_abs]
-        linarith [Real.cos_sq_add_sin_sq t]
-      have := norm_nonneg (c t)
-      nlinarith
-    have hc' : HasDerivAt c e 0 := by
-      have := ((Real.hasDerivAt_cos 0).smul_const (ζ : JacobiSpectrum.V n)).add
-        ((Real.hasDerivAt_sin 0).smul_const e)
-      exact this.congr_deriv (by simp)
-    have hd : HasDerivAt (fun t => φ (u, c t)) (fderiv ℝ φ (u, ζ) (0, e)) 0 := by
-      have hc0 : c 0 = ζ := by simp [c]
-      have := (hφ (u, c 0)).hasFDerivAt.comp_hasDerivAt (0 : ℝ)
-        ((hasDerivAt_const (0 : ℝ) u).prodMk hc')
-      rw [hc0] at this
-      exact this
-    have hz : (fun t => φ (u, c t)) = fun _ => 0 := by
-      funext t
-      exact h0 u hu ⟨c t, by simpa using hc t⟩
-    rw [hz] at hd
-    have he0 : fderiv ℝ φ (u, ζ) (0, e) = 0 := ((hasDerivAt_const (0 : ℝ) (0 : ℝ)).unique hd).symm
-    have hwe : ((0 : ℝ), w) = ‖w‖ • ((0 : ℝ), e) := by
-      simp [e, smul_smul, mul_inv_cancel₀ (norm_ne_zero_iff.2 hw0)]
-    rw [hwe, map_smul, he0, smul_zero]
+  have hdu := du_eq_zero_of_eqOn hφ h0
+  have hξ := fderiv_ξ_eq_zero_of_eqOn hφ h0
   have hgb : ∀ u ∈ JacobiSpectrum.I, ∀ ζ : JacobiSpectrum.Sph n,
       JacobiSpectrum.gradbNorm φ (u, ζ) = 0 := by
     intro u hu ζ

@@ -29,7 +29,8 @@ keep their own licences.
   `PansuC2/Prelude.lean` the part of Mathlib the chart-model modules import (the modules of the
   Mathlib declarations the proofs use, and the tactics), instead of all of Mathlib.
 - `PansuC2/Spectrum/Surface.lean`: the definitions of the spectral part of `Challenge.lean`
-  (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems.
+  (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems;
+  `PansuC2/Spectrum/Bridge.lean` the internal link between the two halves of the surface (below).
 - `comparator.json`, `formalization.yaml`: Palomar metadata (`formalization.yaml` still has `TEMPLATE` values).
 
 ## Structure of the development
@@ -108,7 +109,8 @@ Bochner integral lets a function outside `X` pass; the energy condition is neede
 second solution of the radial equation is also a weak solution. The rotations `(z, t) ↦ (Uz, t)`,
 `U ∈ U(n)`, preserve `𝒮`, so their generators are tangent and have speed `0`; modulo this stabilizer
 the symmetries of `ℍⁿ` form a `(2n + 1)`-dimensional family, the nullity. The geometric formula
-`c tan u + ⟨v, ζ⟩ = ⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is the source's computation and is not formalized.
+`c tan u + ⟨v, ζ⟩ = ⟨K_v + cT, N⟩/|N_b| ∘ Ψ` is not on the statement surface; it is proved in the
+development, `PansuC2.Spectrum.isNormalSpeed_transSpeed` (see "The link between the two halves" below).
 Proof: `PansuC2/Spectrum/Kernel*.lean` (weighted Parseval in the eigenbasis; the eigenvalue-`0`
 basis functions are `∝ tan u` and `Re⟨u_ℓ, ζ⟩`).
 
@@ -141,6 +143,44 @@ orthogonal basis of `X` of eigenfunctions of `Q` (abstract counting lemma
 `PansuC2.Spectrum.iSup_finrank_eq_encard`). They are needed only to read `N` as the counting
 function of `L`. More detail: `docs/statement-review.md` §2–3.
 
+## The link between the two halves (internal, `PansuC2/Spectrum/Bridge.lean`)
+
+On the surface, `StableRigidity` defines stability geometrically and `JacobiSpectrum` works with
+formulas in the coordinates `(u, ζ)`; `jacobiForm` and `transSpeed` are transcriptions of CKL-JS
+(3.6) and §6. The module `PansuC2/Spectrum/Bridge.lean` ties them together with theorems stated
+against the surface definitions (`pansuBall`, `pansuSphere`, `perimeterAlong`,
+`IsVolumePreservingVariation`, `heisMul`, `heisDil`, `jacobiForm`, `transSpeed`) and a few
+definitions local to the module. They are ordinary theorems of the development, **not advertised in
+`Challenge.lean` and not checked by `lake comparator`**.
+
+* Definitions: `horGradNorm f p = (Σ_j (X_j f)² + (Y_j f)²)^{1/2}`; `IsNormalSpeed Ω p v s`: `s` is the
+  normalized normal speed `φ_v = ⟨v, N⟩/|N_b|` of CKL-JS §1.1, §2 (`N` the outward unit normal for
+  `g_Θ`, in which `X_j, Y_j, T` are orthonormal; `N_b` its horizontal part), computed from a `C¹`
+  local defining function `f` (`Ω = {f < 0}` near `p`) as `df_p(v)/|∇_H f|(p)`, independent of `f`
+  (`isNormalSpeed_unique`); `pansuParam n (u, ζ) = (cos u e^{−iu} ζ, (u + sin u cos u)/2)`, the
+  coordinates of CKL-JS §3.3 (Corollary 3.2), a bijection of `I × S^{2n−1}` onto `𝒮 ∖ {z = 0}`
+  (`pansuParam_bijOn`); `energyAlong n Ψ τ = P_H(Ψ_τ 𝔅) − 2n|Ψ_τ 𝔅|`.
+* `isNormalSpeed_transSpeed` (CKL-JS §6, proof of Theorem 1.3): at `Ψ(u, ζ)`, the velocity at `τ = 0`
+  of the left translations `τ ↦ (τv, τc) · p` (generator `K_v + cT`) has normal speed
+  `transSpeed n c v (u, ζ)`. Sanity check of the normalization, `isNormalSpeed_dilation`: the
+  dilation field `(z, 2t)` has speed `1 + u tan u`, CKL-JS (5.6).
+* `hasDerivAt_energyAlong` (CKL-JS Corollary 1.2, (1.2), for jointly `C^∞` families `Ψ` with
+  `Ψ₀ = Id` whose velocity `W` vanishes on `𝒮 ∩ {|z| < ε}`): `τ ↦ (P_H − 2nV)(Ψ_τ 𝔅)` is
+  differentiable near `0`, has derivative `0` at `0`, and its derivative has derivative `jacobiForm n φ`
+  at `0`, for every `C¹` function `φ` on `ℝ × ℂⁿ` equal on `I × S^{2n−1}` to the normal speed of `W` at
+  `Ψ(u, ζ)` (`jacobiForm` only sees `I × S^{2n−1}`, `jacobiForm_congr`); such `φ` exist
+  (`exists_isNormalSpeed`, `exists_hasDerivAt_energyAlong`). `hasDerivAt_perimeterAlong_of_vp`: the
+  same for `P_H` along volume-preserving variations (`IsVolumePreservingVariation`).
+* Deviations from CKL-JS Corollary 1.2: the source allows jointly `C³` families, flows of `C²` fields
+  and arbitrary `C¹` surface fields (including fields moving the poles, by its pole estimates); here
+  the families are jointly `C^∞` and the velocity vanishes near the poles. The general case is used
+  in the development only through the limit `MB.tendsto_cut` (stability), not as an identity with
+  `jacobiForm`.
+* The two transcriptions of CKL-JS (3.6), the surface `jacobiForm` and the development's
+  `Slice.Qmodel`, agree (`jacobiForm_eq_Qmodel`), with the same normalization of `dω`
+  (`ballONB_addHaar_eq_volume`); this normalization matters for the identity with `P''(0)`, whereas the
+  counting function does not depend on it.
+
 ## Status (2026-10-28)
 
 * **Jacobi spectrum, advertised and proved** (namespace `JacobiSpectrum`; `Challenge.lean` ↔
@@ -154,9 +194,10 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
     `c tan u + ⟨v, ζ⟩`.
 
   The operator enters only through its eigenvalue counting function `countBelow n s`; see
-  "The counting formulation of the Jacobi spectrum" above. Not formalized: CKL-JS Corollary 1.2
-  (`B_{2n} = Q`) on the surface (the development proves it for fields vanishing near the poles,
-  `MB.hessF_eq_Qmodel`).
+  "The counting formulation of the Jacobi spectrum" above. Not on the statement surface: CKL-JS
+  Corollary 1.2 (`B_{2n} = Q`); the development proves it, stated with the surface definitions, for
+  smooth families whose velocity vanishes near the poles (`PansuC2.Spectrum.hasDerivAt_energyAlong`,
+  see "The link between the two halves" above; not checked by the comparator).
 
 * **Advertised and proved** (`Challenge.lean` ↔ `Solution.lean`; `./scripts/verify-comparator.sh`:
   Lean kernel, nanoda and con-ron accept, "Your solution is okay!"; axioms `propext`,
@@ -281,9 +322,10 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
     (CKL-JS (3.4)), `|∇^H f|² = f_u² + |∇_b f|²/cos²u`, `σ_H` density `cos^{2n}u/r^{2n−1}`
     (CKL-JS Corollary 3.2, Gram determinant in an adapted orthonormal basis), polar coordinates;
     `Var.hessF_indep`, `Var.deltaV_indep` (the chart forms do not depend on the atlas);
-    **`MB.hessF_nonneg_of_vanishing`**: for a smooth field vanishing near the poles with
-    `δV = 0`, `Hess_{2n}(U, U) = Q_model(φ̃) ≥ 0` (CKL-JS Corollary 1.2 + CKL-JS (3.6) +
-    CKL-JS Corollary 1.4 on fields supported in `𝒮_reg`).
+    **`MB.hessF_eq_Qmodel`**: for a `C¹` field vanishing near the poles,
+    `Hess_{2n}(U, U) = Q_model(φ̃)` and `δV[U] = ∫∫ cos^{2n}u φ̃` (CKL-JS Corollary 1.2 + CKL-JS
+    (3.6)); **`MB.hessF_nonneg_of_vanishing`**: with `δV = 0`, `Hess_{2n}(U, U) ≥ 0` (CKL-JS
+    Corollary 1.4 on fields supported in `𝒮_reg`).
   * R4a, `HessCutoff`: **`MB.tendsto_cut`**: with the pole cut-offs `χ_t`,
     `Hess(χ_t W, χ_t W) → Hess(W, W)` and `δV[χ_t W] → δV[W]` (dominated convergence; domination
     `M(1 + |z|⁻³)`, integrable since `2n ≥ 4`; CKL-JS Proposition 5.1 is used only through this
@@ -314,6 +356,9 @@ function of `L`. More detail: `docs/statement-review.md` §2–3.
 | CKL-RIG Lemma 3.1 (second part) for nonlinear volume-preserving variations: `P'(0) = 0`, `P''(0) = Hess_h(W,W)` when `H₀ ≡ h` | `PansuC2.Var.vp_derivs_of_HZeroEq` | proved, intermediate (T2 step R5) |
 | CKL-RIG Thm 1.1 (i) ⇒ (ii) (CKL-JS Cor. 1.4 via Cor. 1.2, Thm 1.1), for the bounded side `a · δ_r 𝔅` | `StableRigidity.pansu_stable` (proof `PansuC2.MB.pansu_stable_hyps`) | advertised, proved |
 | regularity of `P_H` along variations (CKL-JS Thm 1.1 (i), Prop. 2.6): differentiability conjuncts automatic | `StableRigidity.isVolumePreservingStable_iff` (proof `PansuC2.MB.isVolumePreservingStable_iff`) | advertised, proved |
+| CKL-JS Corollary 1.2 for jointly smooth families with velocity vanishing near the poles, with the surface `jacobiForm` | `PansuC2.Spectrum.hasDerivAt_energyAlong`, `hasDerivAt_perimeterAlong_of_vp` (`PansuC2/Spectrum/Bridge.lean`) | proved, internal (not compared) |
+| CKL-JS §6: normal speed of `K_v + cT` is `transSpeed`; CKL-JS (5.6) for the dilation | `PansuC2.Spectrum.isNormalSpeed_transSpeed`, `isNormalSpeed_dilation` | proved, internal (not compared) |
+| CKL-JS §3.3, Corollary 3.2: the coordinates `Ψ(u, ζ)` of `𝒮_reg` | `PansuC2.Spectrum.pansuParam`, `pansuParam_bijOn` | proved, internal |
 | CKL-JS Corollary 1.4 for smooth ambient fields on `𝒮` (`Hess_{2n} ≥ 0` on `δV = 0`) | `PansuC2.MB.hessF_nonneg` (R4b: `MB.hessF_nonneg_of_vanishing`, R4a: `MB.tendsto_cut`) | proved, intermediate |
 | CKL-RIG Proposition 2.1 and CKL-JS Corollary 3.2 in the meridian chart (`H₀ = 2n`, `q = (2n−2)sec²u`, `σ_H = cos^{2n}u du dω`) | `PansuC2.MB.model_H0C_merid`, `model_qC_merid`, `sigmaH_merid` | proved, intermediate |
 | separation: bounded nonempty open `Ω` with `∂Ω = a · δ_r 𝒮` is `a · δ_r 𝔅` (implicit in CKL-RIG Thm 1.1) | `StableRigidity.eq_transDil_pansuBall_of_frontier` (proof `PansuC2.Sep.eq_transDil_pansuBall_of_frontier`) | advertised, proved |

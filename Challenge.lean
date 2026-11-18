@@ -27,8 +27,13 @@ variations; for the spectrum, integrals of smooth compactly supported functions.
 `isJacobiField_iff`: the kernel of the Jacobi operator consists exactly of the normal speeds of
 the Heisenberg translations (CKL-JS Thm 1.3, last sentence).
 
-Not formalized: CKL-RIG Thm 1.1 (iii) (stationary with index one), `H_Σ = h` in its addendum, and
-CKL-JS Corollary 1.2 (the Jacobi form is the second variation of `P_H − 2nV` on `𝒮`).
+Not formalized: CKL-RIG Thm 1.1 (iii) (stationary with index one) and `H_Σ = h` in its addendum.
+
+Not on this surface, proved in the development (`PansuC2/Spectrum/Bridge.lean`, not checked by the
+comparator): CKL-JS Corollary 1.2 (the Jacobi form is the second variation of `P_H − 2nV` on `𝒮`)
+for smooth families whose velocity vanishes near the poles (`hasDerivAt_energyAlong`), and that
+`transSpeed` is the normal speed of the left translations by `(τv, τc)` (`isNormalSpeed_transSpeed`).
+These link the two halves of this file.
 -/
 
 open MeasureTheory Set Filter Topology
