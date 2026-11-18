@@ -47,14 +47,15 @@ except for the two `author_endorsement` placeholders. `TODO(CKL)` and `TODO(Dari
 file mark what is left; those values stay `TEMPLATE` so that the validator keeps reporting them.
 
 - [ ] `sources[0].author_endorsement`, `sources[1].author_endorsement` — **CKL**.
-- [ ] `classification.arxiv`: `math.DG` entered; primary category and a possible second one to
-      confirm — **CKL**.
-- [ ] `sources[*].contributors`, `related_formalizations` (now `[]`), people in
-      `acknowledgements` — **CKL**, optional.
+- [ ] `classification.arxiv`: `math.DG` and `math.FA` (CKL-JS is cross-listed there) entered — **CKL**
+      to confirm.
+- [ ] `sources[*].contributors`, people in `acknowledgements` — **CKL**, optional.
+- [x] `related_formalizations`: the companion `hn-isoperimetry-palomar` (`other`) and
+      `h1-isoperimetry-palomar` (`independent`). (2026-11-18) Pin the ids to commits once public — **Dario**.
 - [x] `review.status: agent-reviewed`, reviewers = the fresh model review passes (Dario, 2026-10-29); <!-- private-refs: ok -->
       **CKL** to update if they review.
-- [ ] `automation.methods[0].prompting_notes` — **Dario**; deferred (the session logs before 2026-10-22
-      are on another machine).
+- [x] `automation.methods[0].prompting_notes`: sample prompts and the trimming of the development. (2026-11-18)
+- [x] `automation.methods[0].cost.wall_time` updated with the clean-up of 2026-11-09 to 2026-11-15. (2026-11-18)
 - [x] `project.*`, `msc2020` (the 6 printed codes), `sources[*].type: paper`, the CKL-JS
       relationship (`formalizes`) and note, `status`, `automation` (other fields; `wall_time` ≈ 40 h: ≈ 20 h from commits and session logs, doubled for the earlier Lean development, by its size), `fidelity`,
       `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),

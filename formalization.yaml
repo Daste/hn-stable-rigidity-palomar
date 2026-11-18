@@ -10,16 +10,50 @@ version: "v0.4"
 
 project:
   name: "Stable rigidity and Jacobi spectrum of Pansu spheres in the Heisenberg groups"
-  description: >-
-    Lean 4 + Mathlib formalization of two preprints of Chen, Kao and Lien on
-    the Heisenberg group H^n, n >= 2. From CKL-RIG (arXiv:2610.03900): the
-    boundary of a bounded nonempty open set with C2 boundary is
-    volume-preserving stable for the horizontal perimeter if and only if it
-    is a left translate of a Heisenberg dilate of the unit Pansu sphere, with
-    the radius 2n/h. From CKL-JS (arXiv:2610.03899): the Jacobi spectrum of
-    the unit Pansu sphere with multiplicities, in a counting formulation
-    (Morse index one, nullity 2n+1), and the identification of the kernel
-    with the normal speeds of the infinitesimal Heisenberg translations.
+  description: |-
+    This repository is a Lean 4 + Mathlib formalization, for the Heisenberg
+    groups H^n with n >= 2, of the characterization of the Pansu spheres by
+    stability and of the computation of the Jacobi spectrum of the unit Pansu
+    sphere, as proved by W.-C. Chen, W.-T. Kao and C.-K. Lien (CKL-RIG and
+    CKL-JS, listed below). The boundary of a bounded nonempty open set with C2
+    boundary is volume-preserving stable for the horizontal perimeter if and
+    only if it is a left translate of a Heisenberg dilate of the unit Pansu
+    sphere, with the radius 2n/h. The Jacobi operator of the unit Pansu sphere
+    has the spectrum of CKL-JS with its multiplicities, in a counting
+    formulation (Morse index one, nullity 2n+1), and its kernel consists of the
+    normal speeds of the infinitesimal Heisenberg translations.
+
+    Their preprints on Pansu's isoperimetric conjecture in the Heisenberg
+    groups H^n are formalized in three independent repositories.
+      1) hn-stable-rigidity-palomar (this repository), stable rigidity and Jacobi spectrum of the Pansu spheres, n >= 2
+           CKL-RIG - "Stable Rigidity in the Heisenberg Groups", arXiv:2610.03900
+           CKL-JS - "The Jacobi Spectrum and Global Second Variation of Pansu Spheres", arXiv:2610.03899
+      2) hn-isoperimetry-palomar, the sharp isoperimetric inequality, n >= 2
+           CKL-ISO - "The Isoperimetric Inequality in Higher-Dimensional Heisenberg Groups", arXiv:2610.03905
+           CKL-QR - "Quantitative Centre Rigidity under Riemannian Approximation in Heisenberg Groups", arXiv:2610.03904
+      3) h1-isoperimetry-palomar, the sharp isoperimetric inequality, n = 1
+           CKL-N1 - "The Sharp Isoperimetric Inequality in the First Heisenberg Group", arXiv:2610.07632
+
+    This repository formalizes CKL-RIG Theorem 1.1, (i) <=> (ii), following its
+    proof (Sections 2-4 and the appendices), and CKL-JS Theorem 1.3, computing
+    the counting function from an explicit orthogonal basis of eigenfunctions
+    instead of through the Friedrichs operator. From CKL-JS it also adapts the
+    first and second variation framework (Section 2), the coordinates and the
+    Jacobi form of the unit Pansu sphere (Corollary 3.2, (3.6)) and the
+    eigenvalue bound of Proposition 4.2; the stability of the Pansu spheres
+    (Corollary 1.4) is proved by a different route, and the second variation
+    formula of Corollary 1.2 is proved for velocities vanishing near the poles,
+    outside the statement surface. CKL-ISO and CKL-QR are not used; they are
+    the targets of repository 2.
+
+    No other literature is formalized or adapted; apart from CKL-RIG and CKL-JS
+    the proofs use only Mathlib. The Glazman lemma is quoted, not formalized,
+    to read the counting function as the eigenvalue counting function of the
+    Friedrichs Jacobi operator (together with CKL-JS Proposition 4.3); the
+    proofs do not use it.
+
+    The formalization was entirely AI-driven; all descriptions of inner details
+    beyond the statements in Challenge.lean might be partially mistaken.
   # Required nonempty list of name strings or mappings with a nonempty name.
   # Agreed with Chen-Kao-Lien: Dario Sterzi is author and responsible
   # maintainer of this formalization; the source papers keep their authors in
@@ -35,9 +69,9 @@ project:
 classification:
   # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
   # MSC 2020 identifiers such as 03B35.
-  # TODO(CKL): confirm the arXiv categories (the primary category of both
-  # preprints, and whether a second one such as math.SP or math.AP fits).
-  arxiv: ["math.DG"]
+  # math.DG as for both preprints; math.FA as for CKL-JS, which is
+  # cross-listed there. TODO(CKL): confirm.
+  arxiv: ["math.DG", "math.FA"]
   # Union of the codes printed in the two preprints: CKL-RIG "Primary 53C17,
   # 53C24; Secondary 49Q10, 53C42", CKL-JS "Primary 53C17, 49Q10; Secondary
   # 35P15, 32V20".
@@ -58,7 +92,7 @@ sources:
       - "Chun-Kai Lien"
     id: "arXiv:2610.03900v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2610.03900v1"
+    location: "Theorem 1.1, (i) <=> (ii), and the radius in its addendum (Lemma 3.1)"
     relationship: "formalizes"
     note: >-
       Theorem 1.1 (Stability rigidity), equivalence (i) <=> (ii) with the
@@ -66,7 +100,8 @@ sources:
       addendum are not formalized. Cited as CKL-RIG in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
     # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
-    # declined, n/a, other.
+    # declined, n/a, other. Suggested: endorsed (you agree that this
+    # formalization represents your result).
     author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
   - title: "The Jacobi Spectrum and Global Second Variation of Pansu Spheres"
     authors:
@@ -75,7 +110,7 @@ sources:
       - "Chun-Kai Lien"
     id: "arXiv:2610.03899v1"
     type: "paper"
-    location: "https://arxiv.org/abs/2610.03899v1"
+    location: "Theorem 1.3; Corollary 1.4 (adapted); Theorem 1.1 (i) and Proposition 2.6"
     relationship: "formalizes"
     note: >-
       Theorem 1.3 (Jacobi spectrum of the unit Pansu sphere) is formalized in
@@ -92,17 +127,35 @@ sources:
       4.2, and a radial Poincare inequality with the dilation pairing (5.7)),
       not through Theorem 1.3. The regularity part of Theorem 1.1 /
       Proposition 2.6 is formalized for jointly smooth families. Corollary 1.2
-      (the Jacobi form is the second variation of P_H - 2nV) is not
-      formalized. Cited as CKL-JS in the Lean sources.
+      (the Jacobi form is the second variation of P_H - 2nV) is not on the
+      statement surface; it is proved in the development, stated with the
+      surface definitions, for smooth families whose velocity vanishes near
+      the poles (PansuC2.Spectrum.hasDerivAt_energyAlong, not checked by the
+      comparator). Cited as CKL-JS in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
     # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
-    # declined, n/a, other.
+    # declined, n/a, other. Suggested: endorsed (you agree that this
+    # formalization represents your result).
     author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
 
-# None public at submission time. TODO(CKL): add the formalizations of the
-# other preprints of the series here once they are public (relationship:
-# independent or other).
-related_formalizations: []
+# TODO(Dario): pin the ids to the submitted commits once the repositories are
+# public.
+related_formalizations:
+  - id: "https://github.com/Daste/hn-isoperimetry-palomar"
+    title: "The sharp isoperimetric inequality in the Heisenberg groups H^n, n >= 2"
+    relationship: "other"
+    note: >-
+      Companion formalization of CKL-ISO and CKL-QR (arXiv:2610.03905,
+      arXiv:2610.03904). Its statement surface uses the definitions of this
+      repository up to the namespace; it is a separate Lean development, which
+      proves the parts of CKL-RIG and CKL-JS it needs in its own form and does
+      not import this repository.
+  - id: "https://github.com/alex890111kai-ship-it/h1-isoperimetry-palomar"
+    title: "The Sharp Isoperimetric Inequality in the First Heisenberg Group"
+    relationship: "independent"
+    note: >-
+      Formalization by W.-C. Chen, W.-T. Kao and C.-K. Lien of the case n = 1
+      (CKL-N1, arXiv:2610.07632); independent development.
 
 status:
   scope: >-
@@ -114,8 +167,9 @@ status:
     kernel; the automatic differentiability of perimeter and volume along
     smooth variations (CKL-JS Theorem 1.1 (i), Proposition 2.6). Not
     formalized: CKL-RIG Theorem 1.1 (iii) (stationary with index one), the
-    identity H = h > 0 of its addendum, CKL-JS Corollary 1.2, and the
-    operator-theoretic inputs of the counting formulation (Glazman lemma,
+    identity H = h > 0 of its addendum, CKL-JS Corollary 1.2 on the statement
+    surface (proved internally for velocities vanishing near the poles, see
+    review notes), and the operator-theoretic inputs of the counting formulation (Glazman lemma,
     CKL-JS Proposition 4.3), which are quoted.
   # Count the proof development, excluding Challenge.lean's deliberate sorry.
   sorry_count: 0
@@ -133,15 +187,48 @@ automation:
         separate fresh review passes for the statement surface.
       cost:
         wall_time: >-
-          About 40 hours of interactive, mostly sequential sessions: about 20
-          hours between 2026-10-18 and 2026-10-29 (estimated from commit
-          timestamps and session logs) and about as much for an earlier Lean
-          development, ported into this repository on 2026-10-18 (estimated
-          from its size, about 36,000 of the 57,000 lines of Lean).
+          About 40 hours of interactive, mostly sequential sessions up to
+          2026-10-29: about 20 hours between 2026-10-18 and 2026-10-29
+          (estimated from commit timestamps and session logs) and about as
+          much for an earlier Lean development, ported on 2026-10-18 (estimated
+          from its size, about 36,000 of the then 57,000 lines of Lean). A
+          clean-up between 2026-11-09 and 2026-11-15 (proof simplification,
+          module splitting, CI) is not separately recorded; after it the
+          repository has about 52,000 lines of Lean.
         spend_usd: "subscription-based (Claude Max)" # private-refs: ok
         hardware: "local Linux workstation for Lean builds (2 cores); model hosted by the provider"
-      # TODO(Dario): representative prompting notes.
-      prompting_notes: "TEMPLATE: representative prompting notes, or n/a"
+      prompting_notes: >-
+        A reworked LaTeX account of the preprints, with unduplicated and
+        simplified notation, was produced first, and the formalization worked
+        from it. Sample prompts for the rework (spelling corrected): "The goal
+        of this new folder is to assemble a streamlined argument of the
+        headline result of the following preprints and to check that it is
+        correct, namely the validity of Pansu's conjecture in
+        higher-dimensional Heisenberg groups." "Look up the external theorems.
+        [...] Then build a single LaTeX file with the whole argument. That
+        would have to have complete proofs." "I don't want the article to quote
+        other results by Chen-Kao-Lien without proving them. Incorporate all
+        that is needed from those preprints here." "Any notation that gets
+        introduced in the paper and is not absolutely standard should be
+        introduced before its first use." "Fix the notation a bit, avoiding
+        clashes with standard notations [...] and finding pre-existing notation
+        where possible." "Look for simplifications of the arguments and
+        proofs." "Alas this still sort of fails at being more readable than the
+        original papers. Make an attempt from zero at reorganizing the argument
+        from the original papers." Sample prompts for the formalization
+        (spelling corrected): "Google online best practices for Lean
+        autoformalization. Keep in mind that I am on a limited token budget,
+        and I can mainly trade time for lower budget usage [...]." "Brainstorm
+        with the subagent about how to do the harder parts [...]. Look online
+        for similar stuff that has already been formalized, and see what you
+        can come up with." "Start an adversarial review in the background and
+        use this session to try to close the gap (Pansu boundary -> Pansu
+        bulk); the proof should be something very trivial and short." Once the
+        statement surface (Challenge.lean) was nearly final and the proof
+        compiled, a single broad prompt asked to trim the development down
+        (2026-11-14 to 2026-11-15: removal of declarations outside the
+        dependency closure of the Solution theorems, narrower imports, cheaper
+        tactics); the Lean sources went from 56,620 to 51,601 lines (-9%).
   spend_usd: "subscription-based (Claude Max)" # private-refs: ok
   notes: >-
     Two stages. First, a detailed LaTeX note working out the arguments of
@@ -170,7 +257,11 @@ fidelity:
     operator; the equivalence uses the Glazman lemma and CKL-JS Proposition
     4.3, quoted. (7) pansu_stable is stated for the open set a . delta_r(unit
     Pansu ball); every other open set with that boundary is covered by
-    eq_transDil_pansuBall_of_frontier. Details: README "Deviations" and
+    eq_transDil_pansuBall_of_frontier. (8) The surface does not state the
+    link between the two halves (the second variation of the Pansu sphere and the
+    coordinate formulas jacobiForm, transSpeed); it is proved internally in
+    PansuC2/Spectrum/Bridge.lean (CKL-JS Corollary 1.2 only for velocities
+    vanishing near the poles). Details: README "Deviations" and
     docs/statement-review.md.
 
 review:
@@ -184,7 +275,17 @@ review:
     CKL-RIG and CKL-JS (arXiv v1) by fresh review passes that saw only the
     statement surface, the README and the preprints, plus targeted checks by
     hand and sanity lemmas in Lean (docs/statement-review.md). Proofs are
-    checked by lake comparator (Lean kernel, nanoda, con-ron).
+    checked by lake comparator (Lean kernel, nanoda, con-ron). The two halves
+    of the surface (geometric stability; coordinate formulas jacobiForm and
+    transSpeed) are linked by internal theorems of PansuC2/Spectrum/Bridge.lean,
+    stated with the surface definitions but not advertised and not compared:
+    isNormalSpeed_transSpeed (the normal speed of the left translations
+    generated by K_v + cT is transSpeed, CKL-JS Section 6),
+    hasDerivAt_energyAlong and hasDerivAt_perimeterAlong_of_vp (CKL-JS
+    Corollary 1.2 for jointly smooth families whose velocity vanishes near the
+    poles: the second derivative of P_H - 2nV, resp. of P_H along
+    volume-preserving variations, is jacobiForm of the normal speed in the
+    coordinates of CKL-JS Corollary 3.2).
 
 alignment:
   # The surface has two namespaces, StableRigidity and JacobiSpectrum; the
