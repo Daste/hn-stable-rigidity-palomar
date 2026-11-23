@@ -70,7 +70,7 @@ classification:
   # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
   # MSC 2020 identifiers such as 03B35.
   # math.DG as for both preprints; math.FA as for CKL-JS, which is
-  # cross-listed there. TODO(CKL): confirm.
+  # cross-listed there.
   arxiv: ["math.DG", "math.FA"]
   # Union of the codes printed in the two preprints: CKL-RIG "Primary 53C17,
   # 53C24; Secondary 49Q10, 53C42", CKL-JS "Primary 53C17, 49Q10; Secondary
@@ -99,10 +99,7 @@ sources:
       radius of its addendum; (ii) <=> (iii) and the mean-curvature part of the
       addendum are not formalized. Cited as CKL-RIG in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
-    # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
-    # declined, n/a, other. Suggested: endorsed (you agree that this
-    # formalization represents your result).
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+    author_endorsement: "endorsed"
   - title: "The Jacobi Spectrum and Global Second Variation of Pansu Spheres"
     authors:
       - "Wei-Chun Chen"
@@ -133,10 +130,7 @@ sources:
       the poles (PansuC2.Spectrum.hasDerivAt_energyAlong, not checked by the
       comparator). Cited as CKL-JS in the Lean sources.
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
-    # TODO(CKL): one of participated, endorsed, no-response, not-contacted,
-    # declined, n/a, other. Suggested: endorsed (you agree that this
-    # formalization represents your result).
-    author_endorsement: "TEMPLATE: participated, endorsed, no-response, not-contacted, declined, n/a, or other"
+    author_endorsement: "endorsed"
 
 # TODO(Dario): pin the ids to the submitted commits once the repositories are
 # public.
