@@ -38,18 +38,19 @@ mechanical and need the people named.
 - [x] Re-run on `b16b334` after the clean-up of §8 (2026-11-15): "Your solution is okay!" (con-ron
       accepts 71,721 declarations, nanoda, Lean kernel); `#print axioms`: only `propext`,
       `Classical.choice`, `Quot.sound` for all 11 theorems.
-- [ ] Re-run both on the final commit.
+- [ ] Re-run both on the final commit. (The CI build and comparator job passed at `3bd778a`, 2026-11-23,
+      run 45165904389.)
 
 ## 3. `formalization.yaml`
 
 Filled on 2026-10-29. The file validates against `schema/v0.4.schema.json` (Python `jsonschema`)
-except for the two `author_endorsement` placeholders. `TODO(CKL)` and `TODO(Dario)` comments in the
-file mark what is left; those values stay `TEMPLATE` so that the validator keeps reporting them.
+except for the two `author_endorsement` placeholders, filled on 2026-11-23. The `TODO(CKL)` comments
+were removed on 2026-12-02; the `TODO(Dario)` comment (pinning) is left.
 
-- [ ] `sources[0].author_endorsement`, `sources[1].author_endorsement` — **CKL**.
-- [ ] `classification.arxiv`: `math.DG` and `math.FA` (CKL-JS is cross-listed there) entered — **CKL**
-      to confirm.
-- [ ] `sources[*].contributors`, people in `acknowledgements` — **CKL**, optional.
+- [x] `sources[0].author_endorsement`, `sources[1].author_endorsement`: `endorsed`. (2026-11-23)
+- [x] `classification.arxiv`: `math.DG` and `math.FA` (CKL-JS is cross-listed there), confirmed. (2026-11-23)
+- [x] `sources[*].contributors`, further people in `acknowledgements`: optional, none added.
+      (2026-12-02)
 - [x] `related_formalizations`: the companion `hn-isoperimetry-palomar` (`other`) and
       `h1-isoperimetry-palomar` (`independent`). (2026-11-18) Pin the ids to commits once public — **Dario**.
 - [x] `review.status: agent-reviewed`, reviewers = the fresh model review passes (Dario, 2026-10-29); <!-- private-refs: ok -->
@@ -61,10 +62,8 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       `review.notes`, `alignment` (11 entries, incl. the four `JacobiSpectrum` theorems),
       `acknowledgements` (tools). (2026-10-29)
 - [x] `project.license: "Apache-2.0"` matches `LICENSE`. (2026-10-29)
-- [ ] `ruby scripts/validate-formalization.rb` (Ruby 3.3.12, run in a container, 2026-11-09): passes
-      every check except the three deferred `TEMPLATE` values (`sources[0..1].author_endorsement`,
-      `automation.methods[0].prompting_notes`). The licence detection of CI (`licensee`) reports
-      exactly `Apache-2.0`.
+- [x] `ruby scripts/validate-formalization.rb` and the licence detection (`licensee`, exactly
+      `Apache-2.0`) pass in CI at `3bd778a` (2026-11-23, run 45165904389).
 
 ## 4. Licence and repository contents
 
@@ -83,7 +82,8 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       adapted, the role of AI and of human review, fidelity gaps and scope limits. The README has
       most of it; the "How this formalization was made" paragraph is still to be agreed (models,
       names) and must say that the statements were reviewed by humans, if they were.
-- [ ] README "Status" section is dated 2026-10-28; refresh at freeze.
+- [x] README: outdated remarks removed from the "Status" and "How this formalization was made"
+      sections. (2026-12-02)
 
 ## 6. Authorship
 
@@ -91,8 +91,8 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
       formalization of their two papers (CKL-JS, CKL-RIG); the source papers keep their authors in
       `sources[*].authors`. Record it in `project.authors`, `project.responsible_maintainers`, and in
       the form ("responsible author or maintainer").
-- [ ] Whether Chen, Kao or Lien are listed as `sources[*].contributors` or reviewers, and the
-      `author_endorsement` values: their call.
+- [x] `author_endorsement`: `endorsed` (2026-11-23). Chen, Kao and Lien are not listed as
+      `sources[*].contributors` or reviewers.
 
 ## 7. GitHub, CI and release
 
@@ -119,6 +119,10 @@ file mark what is left; those values stay `TEMPLATE` so that the validator keeps
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
       <https://submit.palomar-registry.org/>; prove write access (GitHub sign-in); keep the status
       page link. A revision needs a new submission at a new SHA.
+
+Update (2026-11-23): GitHub Actions are enabled; at `3bd778a` the metadata, README-link and
+build-and-comparator jobs pass (run 45165904389) and the docs job is skipped. It must be green again
+on the final commit.
 
 ## 8. Build and verification cost (2026-11-15)
 

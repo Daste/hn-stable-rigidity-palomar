@@ -4,10 +4,6 @@
 # lists described as required must remain nonempty.
 version: "v0.4"
 
-# TODO markers: "TODO(CKL)" are for W.-C. Chen, W.-T. Kao and C.-K. Lien to
-# fill in; "TODO(Dario)" are for the formalizer. Their values are left as
-# TEMPLATE on purpose, so that the validator keeps reporting them.
-
 project:
   name: "Stable rigidity and Jacobi spectrum of Pansu spheres in the Heisenberg groups"
   description: |-
@@ -83,8 +79,6 @@ sources:
   # background, or other.
   # Authors are bibliographic authors. Contributors record other source roles,
   # with one name and free-form role such as editor or problem-proposer.
-  # TODO(CKL): add `contributors` to either source if you want other roles
-  # recorded (otherwise leave the field out).
   - title: "Stable Rigidity in the Heisenberg Groups"
     authors:
       - "Wei-Chun Chen"
@@ -259,8 +253,6 @@ fidelity:
     docs/statement-review.md.
 
 review:
-  # TODO(CKL): if you review the statement surface, add yourselves to
-  # reviewers, say what was checked in notes, and update status.
   status: "agent-reviewed" # private-refs: ok
   reviewers:
     - "fresh model review passes (Claude Opus 5.5) that saw only the statement surface, the README and the preprints" # private-refs: ok
@@ -379,7 +371,6 @@ alignment:
         infinitesimal translation K_v + cT. Rotations about the t-axis have
         speed 0.
 
-# TODO(CKL): add people you want credited.
 acknowledgements: >-
   Lean 4 and Mathlib; lake comparator with the nanoda and con-ron kernels;
   the Palomar formalization template. W.-C. Chen, W.-T. Kao and C.-K. Lien

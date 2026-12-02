@@ -31,7 +31,7 @@ keep their own licences.
 - `PansuC2/Spectrum/Surface.lean`: the definitions of the spectral part of `Challenge.lean`
   (namespace `JacobiSpectrum`); `PansuC2/Spectrum/Main.lean` its three theorems;
   `PansuC2/Spectrum/Bridge.lean` the internal link between the two halves of the surface (below).
-- `comparator.json`, `formalization.yaml`: Palomar metadata (`formalization.yaml` still has `TEMPLATE` values).
+- `comparator.json`, `formalization.yaml`: Palomar metadata.
 
 ## Structure of the development
 
@@ -181,7 +181,7 @@ definitions local to the module. They are ordinary theorems of the development, 
   (`ballONB_addHaar_eq_volume`); this normalization matters for the identity with `P''(0)`, whereas the
   counting function does not depend on it.
 
-## Status (2026-10-28)
+## Status
 
 * **Jacobi spectrum, advertised and proved** (namespace `JacobiSpectrum`; `Challenge.lean` ↔
   `Solution.lean`, comparator passes): **CKL-JS Theorem 1.3**, in the counting formulation.
@@ -239,7 +239,7 @@ definitions local to the module. They are ordinary theorems of the development, 
 * **Chart model.** The modules under `PansuC2.C2_rigidity_general` (namespace `PansuC2`, Lean module
   system, Lean v4.35.0-rc2 / Mathlib v4.35.0-rc2). Their docstrings cite the corresponding results of CKL-JS and CKL-RIG
   by their printed numbers or, for lemmas of the development's own proof, describe the statement they formalize.
-* **T1 bridge** (`PansuC2/T1/`, 23 files, ~4.2k lines): connects the ordinary definitions of the surface
+* **T1 bridge** (`PansuC2/T1/`, 23 files, ~4.3k lines): connects the ordinary definitions of the surface
   to the chart functionals. Main intermediate results, all for an *arbitrary* atlas of `∂Ω` with
   a partition of unity (`HPerimeterData`) and an arbitrary basis of the chart space:
   * `exists_isDefFun`: a domain with `C²` boundary has a global `C²` defining function `ρ`
@@ -269,8 +269,8 @@ definitions local to the module. They are ordinary theorems of the development, 
   `a ∈ ℍⁿ`, `r > 0`, `a · δ_r(𝔅)` is volume-preserving stable (proof `PansuC2.MB.pansu_stable`,
   `PansuC2/T2/PansuStable.lean`). Route: direct proof of `Q ≥ 0` on the volume
   constraint by slice averaging, a CR Poincaré inequality on `S^{2n−1}` and explicit 1D ground states,
-  instead of the source's Friedrichs form and full Jacobi spectrum. Done (steps R1–R3, R6, R5, ~5.5k lines,
-  `PansuC2/T2/`, nothing advertised yet):
+  instead of the source's Friedrichs form and full Jacobi spectrum. Done (steps R1–R3, R6, R5,
+  `PansuC2/T2/`):
   * R3, `Radial.lean`: the zonal Poincaré inequality `zonal_poincare`
     (`(k+1)∫cos^kF² ≤ ∫cos^kF'²` if `∫cos^kF = 0`, ground-state identity), the dilation pairing
     `zonalForm_dil_left` (CKL-JS (5.7) on the constant angular sector) and
@@ -363,7 +363,7 @@ definitions local to the module. They are ordinary theorems of the development, 
 | CKL-RIG Proposition 2.1 and CKL-JS Corollary 3.2 in the meridian chart (`H₀ = 2n`, `q = (2n−2)sec²u`, `σ_H = cos^{2n}u du dω`) | `PansuC2.MB.model_H0C_merid`, `model_qC_merid`, `sigmaH_merid` | proved, intermediate |
 | separation: bounded nonempty open `Ω` with `∂Ω = a · δ_r 𝒮` is `a · δ_r 𝔅` (implicit in CKL-RIG Thm 1.1) | `StableRigidity.eq_transDil_pansuBall_of_frontier` (proof `PansuC2.Sep.eq_transDil_pansuBall_of_frontier`) | advertised, proved |
 | CKL-RIG Thm 1.1 (i) ⇔ (ii) | `StableRigidity.stable_iff_pansu` (proof `PansuC2.Sep.stable_iff_pansu`) | advertised, proved |
-| CKL-RIG Thm 1.1 (ii) ⇔ (iii) | — (the stationarity notion will be added with T3) | T3 |
+| CKL-RIG Thm 1.1 (ii) ⇔ (iii) | — | not formalized |
 
 ### Deviations from the source (statement surface)
 
@@ -387,7 +387,7 @@ definitions local to the module. They are ordinary theorems of the development, 
   (relevant for the converse direction T2). As a hypothesis of `stable_rigidity` they are not used by
   the proof.
 * **No stationarity notion on the surface.** `IsVolumePreservingStationary` was removed from
-  `Challenge.lean`/`Surface.lean` (2026-10-21, it was unused); it will return with T3 ((iii)).
+  `Challenge.lean`/`Surface.lean` (2026-10-21, it was unused); (iii) is not formalized.
 * **Variations.** `IsVolumePreservingVariation Ω Ψ`: `(τ, p) ↦ Ψ_τ(p)` jointly `C^∞` on `ℝ × ℍⁿ`,
   `Ψ₀ = Id`, `|Ψ_τ Ω| = |Ω|` for `τ` near `0`. The source asks for a family of diffeomorphisms of a fixed
   neighbourhood; for jointly smooth families with `Ψ₀ = Id` this holds near `Ω̄` for small `|τ|`, and only
@@ -414,8 +414,9 @@ The formalization was produced with Claude Opus 5.5 (Anthropic) in two stages. F
 detailed LaTeX note working out the arguments of CKL-JS and CKL-RIG was written with the model, with
 editorial guidance by Dario Sterzi. Then the Lean development was autoformalized from that note. The
 note is not part of this repository; the docstrings cite the preprints CKL-JS and CKL-RIG directly.
-The statements of `Challenge.lean` were checked against CKL-RIG Theorem 1.1 by separate review
-passes (see `formalization.yaml`, still to be completed).
+The statements of `Challenge.lean` were checked against CKL-RIG and CKL-JS (arXiv v1) by fresh model <!-- private-refs: ok -->
+review passes, plus targeted checks by hand and sanity lemmas in Lean (`docs/statement-review.md`); the
+proofs are checked by `lake comparator`.
 
 ## Checks
 
