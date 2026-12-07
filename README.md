@@ -8,8 +8,14 @@ Lean 4 + Mathlib formalization, intended for submission to the
   Pansu sphere (with multiplicities, index one, nullity 2n + 1);
 - W.-C. Chen, W.-T. Kao, C.-K. Lien, *Stable rigidity in the Heisenberg groups*, arXiv:2610.03900
   (**CKL-RIG**): for n ≥ 2, the C² boundary of a bounded nonempty open set in ℍⁿ is volume-preserving
-  stable iff it is a Pansu sphere up to left translation and dilation (and iff it is stationary with
-  index one).
+  stable iff it is a Pansu sphere up to left translation and dilation (Theorem 1.1, (i) ⇔ (ii); the
+  paper also proves that both are equivalent to being stationary with index one, (iii), which is not
+  formalized here).
+
+Versions: the formalization follows the arXiv v1 versions of CKL-JS and CKL-RIG. The authors plan to
+combine their companion preprints on the isoperimetric problem, CKL-N1 (arXiv:2610.07632), CKL-QR
+(arXiv:2610.03904) and CKL-ISO (arXiv:2610.03905), into a single paper, a revised version of
+arXiv:2610.07632, and to withdraw CKL-QR and CKL-ISO; CKL-JS and CKL-RIG are not affected.
 
 This repository started from `PalomarRegistry/PalomarTemplate`.
 

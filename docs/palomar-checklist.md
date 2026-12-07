@@ -20,11 +20,12 @@ mechanical and need the people named.
 - [x] `lake build` succeeds (all targets, 9108 jobs); the only `sorry` are the 11 deliberate ones in
       `Challenge.lean`; no `axiom`, `native_decide` or `implemented_by` in the development.
       (2026-11-15; re-run after every change to the sources)
-- [x] `Challenge.lean`: 310 lines, 17.6 KiB (preferred review surface: 300 lines and 32 KiB; hard
-      limits: 1,000 lines and 100 KiB). Imports only `Mathlib`. (2026-10-29)
+- [x] `Challenge.lean`: 315 lines, 17.9 KiB (preferred review surface: 300 lines and 32 KiB; hard
+      limits: 1,000 lines and 100 KiB). Imports only `Mathlib`. (2026-12-07)
 - [x] `(cd docbuild && lake build PansuC2:docs)` with the CI environment (`MATHLIB_NO_CACHE_ON_UPDATE=1`,
       `DISABLE_EQUATIONS=1`, `DOCGEN_SRC=github`) succeeds (27336 jobs, 2 h 15 min on 6 cores: doc-gen4
-      documents all of Mathlib, which the library imports). (2026-11-09)
+      documents all of Mathlib, which the library imports). (2026-11-09) Re-run at `1af4553` with
+      `DOCGEN_SRC=file`, as in CI: succeeds (18420 jobs, incremental). (2026-12-06)
 
 ## 2. Comparator and axioms
 
@@ -39,7 +40,8 @@ mechanical and need the people named.
       accepts 71,721 declarations, nanoda, Lean kernel); `#print axioms`: only `propext`,
       `Classical.choice`, `Quot.sound` for all 11 theorems.
 - [ ] Re-run both on the final commit. (The CI build and comparator job passed at `3bd778a`, 2026-11-23,
-      run 45165904389.)
+      run 45165904389, and at `1af4553`, 2026-12-02, run 46894708999; local re-run at `1af4553`,
+      2026-12-06: "Your solution is okay!".)
 
 ## 3. `formalization.yaml`
 
@@ -71,7 +73,7 @@ were removed on 2026-12-02; the `TODO(Dario)` comment (pinning) is left.
       `NOTICE`; SPDX `Apache-2.0` equals `project.license`. (2026-10-29)
 - [x] The preprints (`papers/`) and local notes are not tracked. (2026-10-29)
 - [ ] Fresh sweep of the tracked files for private references just before the final commit
-      (the pre-commit hook checks only added lines).
+      (the pre-commit hook checks only added lines). Last sweep: clean at `1af4553` (2026-12-07).
 - [x] The working plan (outdated) is removed from the repository; the docstrings and the README no longer refer to it. (2026-11-15)
 
 ## 5. README and narrative
@@ -87,18 +89,18 @@ were removed on 2026-12-02; the `TODO(Dario)` comment (pinning) is left.
 
 ## 6. Authorship
 
-- [ ] **Decision, agreed with Chen–Kao–Lien:** Dario Sterzi is author and maintainer of this
+- [x] **Decision, agreed with Chen–Kao–Lien:** Dario Sterzi is author and maintainer of this
       formalization of their two papers (CKL-JS, CKL-RIG); the source papers keep their authors in
-      `sources[*].authors`. Record it in `project.authors`, `project.responsible_maintainers`, and in
-      the form ("responsible author or maintainer").
+      `sources[*].authors`. Recorded in `project.authors` and `project.responsible_maintainers`
+      (2026-12-07); to be repeated in the form ("responsible author or maintainer").
 - [x] `author_endorsement`: `endorsed` (2026-11-23). Chen, Kao and Lien are not listed as
       `sources[*].contributors` or reviewers.
 
 ## 7. GitHub, CI and release
 
-- [x] `Daste/hn-stable-rigidity-palomar` exists, is private, and GitHub Actions are disabled
-      (`actions/permissions: enabled=false`). (2026-10-29)
-- [ ] CI (`.github/workflows/ci.yml`, from the Palomar template; Palomar itself does not require
+- [x] `Daste/hn-stable-rigidity-palomar` exists and is private (2026-10-29); GitHub Actions are
+      enabled (since 2026-11-23).
+- [x] CI (`.github/workflows/ci.yml`, from the Palomar template; Palomar itself does not require
       submitter CI, it runs its own public verification workflow): re-enable with
       `gh api -X PUT repos/Daste/hn-stable-rigidity-palomar/actions/permissions -F enabled=true`
       only after the local checks pass; it was red before (Lean step: cause unknown; docs job hit
@@ -113,16 +115,20 @@ were removed on 2026-12-02; the `TODO(Dario)` comment (pinning) is left.
       build succeeds locally). The docs job is now `continue-on-error` (Palomar builds its own
       documentation); the thread cap is dropped. 2026-11-14: the failing spawns are the `git` calls of
       `DOCGEN_SRC=github` (reproduced locally in the companion repository, where `DOCGEN_SRC=file`
-      builds); CI now uses `DOCGEN_SRC=file`.
+      builds); CI now uses `DOCGEN_SRC=file`. Green at `3bd778a` (2026-11-23) and `1af4553` (2026-12-02,
+      run 46894708999); the docs job runs only by hand. The 2026-12-02 run warned of 41 MB free disk on
+      the runner: if a run dies in the comparator step ("The hosted runner lost communication"), add the
+      "Free disk space on the runner" step of the companion repository (there it fixed this failure).
 - [ ] Make the repository public (Palomar fetches only public commits; the repository, the commit
-      and the submission ID become public at verification). **Decision**: Dario.
+      and the submission ID become public at verification). **Decision**: Dario. This repository is
+      submitted first, before `hn-isoperimetry-palomar` (decided 2026-12-07).
 - [ ] Push the final snapshot; copy the full 40-character SHA (`git rev-parse HEAD`); submit at
       <https://submit.palomar-registry.org/>; prove write access (GitHub sign-in); keep the status
-      page link. A revision needs a new submission at a new SHA.
+      page link. A revision needs a new submission at a new SHA. CI must be green on that commit.
 
 Update (2026-11-23): GitHub Actions are enabled; at `3bd778a` the metadata, README-link and
-build-and-comparator jobs pass (run 45165904389) and the docs job is skipped. It must be green again
-on the final commit.
+build-and-comparator jobs pass (run 45165904389) and the docs job is skipped. Green again at `1af4553`
+(2026-12-02, run 46894708999). It must be green again on the final commit.
 
 ## 8. Build and verification cost (2026-11-15)
 

@@ -1,7 +1,3 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# formalization.yaml v0.4. Replace every TEMPLATE value before submitting.
-# Replace a placeholder list with [] only when its adjacent comment permits it;
-# lists described as required must remain nonempty.
 version: "v0.4"
 
 project:
@@ -30,6 +26,11 @@ project:
       3) h1-isoperimetry-palomar, the sharp isoperimetric inequality, n = 1
            CKL-N1 - "The Sharp Isoperimetric Inequality in the First Heisenberg Group", arXiv:2610.07632
 
+    The preprints are cited in their arXiv v1 versions. The authors plan to
+    combine CKL-N1, CKL-QR and CKL-ISO into a single paper, a revised version
+    of arXiv:2610.07632, and to withdraw CKL-QR and CKL-ISO; the v1 versions
+    remain accessible on arXiv.
+
     This repository formalizes CKL-RIG Theorem 1.1, (i) <=> (ii), following its
     proof (Sections 2-4 and the appendices), and CKL-JS Theorem 1.3, computing
     the counting function from an explicit orthogonal basis of eigenfunctions
@@ -50,35 +51,17 @@ project:
 
     The formalization was entirely AI-driven; all descriptions of inner details
     beyond the statements in Challenge.lean might be partially mistaken.
-  # Required nonempty list of name strings or mappings with a nonempty name.
-  # Agreed with Chen-Kao-Lien: Dario Sterzi is author and responsible
-  # maintainer of this formalization; the source papers keep their authors in
-  # sources[*].authors.
   authors:
     - "Dario Sterzi"
-  # Required root licence. Keep this in sync with the Apache-2.0 LICENSE file.
   license: "Apache-2.0"
-  # Required nonempty list of name strings or mappings with a nonempty name.
   responsible_maintainers:
     - "Dario Sterzi"
 
 classification:
-  # Use 1–2 official arXiv identifiers such as math.LO and 1–8 five-character
-  # MSC 2020 identifiers such as 03B35.
-  # math.DG as for both preprints; math.FA as for CKL-JS, which is
-  # cross-listed there.
   arxiv: ["math.DG", "math.FA"]
-  # Union of the codes printed in the two preprints: CKL-RIG "Primary 53C17,
-  # 53C24; Secondary 49Q10, 53C42", CKL-JS "Primary 53C17, 49Q10; Secondary
-  # 35P15, 32V20".
   msc2020: ["53C17", "53C24", "49Q10", "53C42", "35P15", "32V20"]
 
 sources:
-  # Sources must be nonempty. Every source needs a title and relationship; the
-  # relationship must be exactly formalizes, adapts, independently-proves,
-  # background, or other.
-  # Authors are bibliographic authors. Contributors record other source roles,
-  # with one name and free-form role such as editor or problem-proposer.
   - title: "Stable Rigidity in the Heisenberg Groups"
     authors:
       - "Wei-Chun Chen"
@@ -126,8 +109,6 @@ sources:
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
     author_endorsement: "endorsed"
 
-# TODO(Dario): pin the ids to the submitted commits once the repositories are
-# public.
 related_formalizations:
   - id: "https://github.com/Daste/hn-isoperimetry-palomar"
     title: "The sharp isoperimetric inequality in the Heisenberg groups H^n, n >= 2"
@@ -159,16 +140,15 @@ status:
     surface (proved internally for velocities vanishing near the poles, see
     review notes), and the operator-theoretic inputs of the counting formulation (Glazman lemma,
     CKL-JS Proposition 4.3), which are quoted.
-  # Count the proof development, excluding Challenge.lean's deliberate sorry.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: []
 
 automation:
   methods:
-    - method: "agent" # private-refs: ok
-      models: ["Claude Opus 5.5 (Anthropic)"] # private-refs: ok
-      framework: "Claude Code" # private-refs: ok
+    - method: "agent"
+      models: ["Claude Opus 5.5 (Anthropic)"]
+      framework: "Claude Code"
       tool_setup: >-
         Interactive command-line coding assistant with shell access, Lake and
         the Lean language server; occasional subagents for independent proofs;
@@ -183,7 +163,7 @@ automation:
           clean-up between 2026-11-09 and 2026-11-15 (proof simplification,
           module splitting, CI) is not separately recorded; after it the
           repository has about 52,000 lines of Lean.
-        spend_usd: "subscription-based (Claude Max)" # private-refs: ok
+        spend_usd: "subscription-based (Claude Max)"
         hardware: "local Linux workstation for Lean builds (2 cores); model hosted by the provider"
       prompting_notes: >-
         A reworked LaTeX account of the preprints, with unduplicated and
@@ -217,7 +197,7 @@ automation:
         (2026-11-14 to 2026-11-15: removal of declarations outside the
         dependency closure of the Solution theorems, narrower imports, cheaper
         tactics); the Lean sources went from 56,620 to 51,601 lines (-9%).
-  spend_usd: "subscription-based (Claude Max)" # private-refs: ok
+  spend_usd: "subscription-based (Claude Max)"
   notes: >-
     Two stages. First, a detailed LaTeX note working out the arguments of
     CKL-JS and CKL-RIG was written with the model, with editorial guidance by
@@ -253,9 +233,9 @@ fidelity:
     docs/statement-review.md.
 
 review:
-  status: "agent-reviewed" # private-refs: ok
+  status: "agent-reviewed"
   reviewers:
-    - "fresh model review passes (Claude Opus 5.5) that saw only the statement surface, the README and the preprints" # private-refs: ok
+    - "fresh model review passes (Claude Opus 5.5) that saw only the statement surface, the README and the preprints"
   notes: >-
     The 36 definitions and 11 theorems of Challenge.lean were checked against
     CKL-RIG and CKL-JS (arXiv v1) by fresh review passes that saw only the
@@ -274,8 +254,6 @@ review:
     coordinates of CKL-JS Corollary 3.2).
 
 alignment:
-  # The surface has two namespaces, StableRigidity and JacobiSpectrum; the
-  # declarations below are fully qualified.
   namespace: "StableRigidity"
   statements:
     - source: "CKL-RIG (arXiv:2610.03900) Section 2.1, the unit Pansu ball and sphere"
