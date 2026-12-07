@@ -53,8 +53,8 @@ were removed on 2026-12-02; the `TODO(Dario)` comment (pinning) is left.
 - [x] `classification.arxiv`: `math.DG` and `math.FA` (CKL-JS is cross-listed there), confirmed. (2026-11-23)
 - [x] `sources[*].contributors`, further people in `acknowledgements`: optional, none added.
       (2026-12-02)
-- [x] `related_formalizations`: the companion `hn-isoperimetry-palomar` (`other`) and
-      `h1-isoperimetry-palomar` (`independent`). (2026-11-18) Pin the ids to commits once public — **Dario**.
+- [x] `related_formalizations`: omitted (2026-12-07), since the companion repositories are not yet
+      public; to be added in a later version of this entry once they are registered.
 - [x] `review.status: agent-reviewed`, reviewers = the fresh model review passes (Dario, 2026-10-29); <!-- private-refs: ok -->
       **CKL** to update if they review.
 - [x] `automation.methods[0].prompting_notes`: sample prompts and the trimming of the development. (2026-11-18)

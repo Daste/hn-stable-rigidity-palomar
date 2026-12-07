@@ -109,23 +109,6 @@ sources:
     license: "arXiv non-exclusive distribution licence 1.0 (http://arxiv.org/licenses/nonexclusive-distrib/1.0/)"
     author_endorsement: "endorsed"
 
-related_formalizations:
-  - id: "https://github.com/Daste/hn-isoperimetry-palomar"
-    title: "The sharp isoperimetric inequality in the Heisenberg groups H^n, n >= 2"
-    relationship: "other"
-    note: >-
-      Companion formalization of CKL-ISO and CKL-QR (arXiv:2610.03905,
-      arXiv:2610.03904). Its statement surface uses the definitions of this
-      repository up to the namespace; it is a separate Lean development, which
-      proves the parts of CKL-RIG and CKL-JS it needs in its own form and does
-      not import this repository.
-  - id: "https://github.com/alex890111kai-ship-it/h1-isoperimetry-palomar"
-    title: "The Sharp Isoperimetric Inequality in the First Heisenberg Group"
-    relationship: "independent"
-    note: >-
-      Formalization by W.-C. Chen, W.-T. Kao and C.-K. Lien of the case n = 1
-      (CKL-N1, arXiv:2610.07632); independent development.
-
 status:
   scope: >-
     Formalized and proved (n >= 2): CKL-RIG Theorem 1.1 (i) <=> (ii) for
